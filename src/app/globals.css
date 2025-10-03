@@ -4,17 +4,17 @@
 
 
 @theme {
-  --breakpoint-991: 991px;
-  --breakpoint-4xl: 1706.67px;
-  --color-primary: rgba(0, 0, 0, 1);
-  --color-secondary: rgba(139, 84, 48, 1);
-  --color-white: rgba(255, 255, 255, 1);
-  --color-black: rgba(0, 0, 0, 1);
-  --color-soft-gold: rgba(201, 155, 43, 0.1);
-  --color-btn: rgba(201, 155, 43, 1);
-  --color-gray: rgba(214, 214, 214, 1);
-  --color-drakgray: rgba(28, 18, 13, 0.5);
-  --color-gray-light: #f3f4f6;
+    --breakpoint-991: 991px;
+    --breakpoint-4xl: 1706.67px;
+    --color-primary: rgba(0, 0, 0, 1);
+    --color-secondary: rgba(139, 84, 48, 1);
+    --color-white: rgba(255, 255, 255, 1);
+    --color-black: rgba(0, 0, 0, 1);
+    --color-soft-gold: rgba(201, 155, 43, 0.1);
+    --color-btn: rgba(201, 155, 43, 1);
+    --color-gray: rgba(214, 214, 214, 1);
+    --color-drakgray: rgba(28, 18, 13, 0.5);
+    --color-gray-light: #f3f4f6;
 }
 
 * {
@@ -185,6 +185,7 @@ body {
     background-color: var(--color-white);
     z-index: -1;
     transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
 }
 
 .site_btn:hover::before {
