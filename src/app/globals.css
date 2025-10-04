@@ -15,6 +15,9 @@
     --color-gray: rgba(214, 214, 214, 1);
     --color-drakgray: rgba(28, 18, 13, 0.5);
     --color-gray-light: #f3f4f6;
+    --color-red: rgba(255, 0, 0, 1);
+    --color-gray-bg: rgba(243, 243, 243, 1);
+
 }
 
 * {
@@ -102,7 +105,7 @@ body {
     }
 }
 
-/* section*/
+/* section details*/
 .sec-details {
     font-size: 16px;
     font-weight: 400;
@@ -135,10 +138,19 @@ body {
 
 /* page header main title */
 .page-m-title {
-    font-size: 60px;
-    letter-spacing: 3px;
+    font-size: 48px;
+    letter-spacing: 2px;
     color: var(--color-white);
     font-weight: 600;
+}
+
+@media(min-width:768px) {
+    .page-m-title {
+        font-size: 60px;
+        letter-spacing: 3px;
+        color: var(--color-white);
+        font-weight: 600;
+    }
 }
 
 @media(min-width:1536px) {

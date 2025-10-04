@@ -1,10 +1,47 @@
 import React from "react";
 
+type CoreItem = {
+  id: number;
+  year: string;
+  title: string;
+  description: string;
+};
+
+const CORE_ITEMS: CoreItem[] = [
+  {
+    id: 1,
+    year: "2022",
+    title: "Company Founded",
+    description:
+      "Launched with a vision to bring premium food and beverage brands to India.",
+  },
+  {
+    id: 2,
+    year: "2023",
+    title: "Expanded Product Range",
+    description:
+      "Introduced new global brands, strengthening our portfolio and reach.",
+  },
+  {
+    id: 3,
+    year: "2024",
+    title: "New Partnerships",
+    description:
+      "Built strategic alliances to ensure smooth distribution and customer satisfaction.",
+  },
+  {
+    id: 4,
+    year: "2025",
+    title: "Major Milestone",
+    description:
+      "Achieved nationwide presence with trusted brands and efficient supply chain.",
+  },
+];
+
 export default function AboutUs() {
   return (
     <>
       {/* banner section */}
-
       <section
         className="py-10 md:py-20"
         style={{
@@ -17,8 +54,8 @@ export default function AboutUs() {
         <div className="absolute inset-0 bg-black/60 z-0"></div>
         <div className="container">
           <div className="text-center text-white z-20 relative">
-            <h1 className="page-m-title pb-10">About </h1>
-            <div className="text-white text-xl 4xl:text-2xl tracking-normal font-light leading-relaxed">
+            <h1 className="page-m-title ">About </h1>
+            <div className="text-white text-sm sm:text-lg md:text-xl  4xl:text-2xl tracking-normal font-light leading-relaxed">
               <p className=" py-5 ">
                 Founded in 2002, Saksham is a leading importer and distributor
                 of premium food and beverage brands in India. With a vision to
@@ -44,7 +81,6 @@ export default function AboutUs() {
       </section>
 
       {/* our team section  */}
-
       <section className="py-10 md:py-20 bg-soft-gold">
         <div className="container ">
           <div className="text-center  2xl:max-w-5xl 4xl:max-w-6xl mx-auto pb-4">
@@ -74,17 +110,16 @@ export default function AboutUs() {
       </section>
 
       {/* our network section */}
-
       <section className="md:py-20 py-10 ">
         <div className="container">
           <div className="mb-8 md:mb-12 text-center">
             <h2 className="sec-title text-center ">Our Network</h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            <div className="bg-white p-6  shadow-lg hover:shadow-lg transition">
-              <div className="w-12 h-12 flex items-center justify-center bg-btn text-white rounded-full mb-4">
-                ⚖️
+          <div className="grid  grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-4 md:gap-8">
+            <div className="bg-white p-3 sm:p-6  shadow-lg hover:shadow-lg transition">
+              <div className="w-12 h-12 md:h-16 md:w-16 flex items-center justify-center bg-btn text-white rounded-full mb-4">
+                <img src="/assets/images/integrity.png" alt="global" />
               </div>
               <h3 className=" text-xl md:text-2xl font-bold text-black mb-2">
                 Integrity
@@ -95,9 +130,9 @@ export default function AboutUs() {
               </p>
             </div>
 
-            <div className="bg-white p-6  shadow-lg hover:shadow-lg transition">
-              <div className="w-12 h-12 flex items-center justify-center bg-btn text-white rounded-full mb-4">
-                🏅
+            <div className="bg-white p-3 sm:p-6  shadow-lg hover:shadow-lg transition">
+              <div className="w-12 h-12 md:h-16 md:w-16 flex items-center justify-center bg-btn text-white rounded-full mb-4">
+                <img src="/assets/images/Quality.png" alt="global" />
               </div>
               <h3 className=" text-xl md:text-2xl font-bold text-black mb-2">
                 Quality
@@ -108,9 +143,9 @@ export default function AboutUs() {
               </p>
             </div>
 
-            <div className="bg-white p-6  shadow-lg hover:shadow-lg transition">
-              <div className="w-12 h-12 flex items-center justify-center bg-btn text-white rounded-full mb-4">
-                💡
+            <div className="bg-white p-3 sm:p-6  shadow-lg hover:shadow-lg transition">
+              <div className="w-12 h-12 md:h-16 md:w-16 flex items-center justify-center bg-btn text-white rounded-full mb-4">
+                <img src="/assets/images/innovation.png" alt="global" />
               </div>
               <h3 className=" text-xl md:text-2xl font-bold text-black mb-2">
                 Innovation
@@ -121,9 +156,9 @@ export default function AboutUs() {
               </p>
             </div>
 
-            <div className="bg-white p-6  shadow-lg hover:shadow-lg transition">
-              <div className="w-12 h-12 flex items-center justify-center bg-btn text-white rounded-full mb-4">
-                🤝
+            <div className="bg-white p-3 sm:p-6  shadow-lg hover:shadow-lg transition">
+              <div className="w-12 h-12 md:h-16 md:w-16 flex items-center justify-center bg-btn text-white rounded-full mb-4">
+                <img src="/assets/images/partnerships.png" alt="global" />
               </div>
               <h3 className=" text-xl md:text-2xl font-bold text-black mb-2">
                 Partnerships
@@ -166,7 +201,7 @@ export default function AboutUs() {
 
             {/* Right: Framed Image */}
             <div className="lg:col-span-5 flex justify-center lg:justify-end">
-              <div className="relative w-full max-w-sm md:max-w-md">             
+              <div className="relative w-full max-w-sm md:max-w-md">
                 <div className="border-b-2 border-r-2 border-btn pr-6 pb-6">
                   <div className="overflow-hidden">
                     <img
@@ -176,14 +211,59 @@ export default function AboutUs() {
                     />
                   </div>
                 </div>
-            
               </div>
             </div>
           </div>
         </div>
       </section>
-{/* our core value section */}
 
+      {/* Our Core Values */}
+      <section className="py-12 md:py-20">
+        <div className="container">
+          <div className="text-center pb-8 md:pb-12">
+            <h2 className="sec-title">Our Core Values</h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-8 items-start">
+            {CORE_ITEMS.map((item) => (
+              <div key={item.id} className="flex justify-center items-start">
+                <div className="relative">
+                  {/* outer gold ring */}
+                  <div
+                    className="rounded-full border-4 md:border-6 lg:border-8 border-btn p-4 md:p-6 lg:p-8"
+                    style={{
+                      boxShadow:
+                        "0 6px 0 rgba(186, 138, 40, 0.06), inset 0 -8px 24px rgba(0,0,0,0.03)",
+                    }}
+                  >
+                    {/* inner white circle */}
+                    <div
+                      className="rounded-full bg-white w-44 h-44 md:w-48 md:h-48 4xl:w-52 4xl:h-52 flex flex-col items-center justify-center text-center"
+                      style={{
+                        boxShadow: "0px 4px 20px 0px rgba(0, 0, 0, 0.25)",
+                      }}
+                    >
+                      <div className="text-2xl md:text-3xl lg:text-4xl font-semibold tracking-[5px] text-black">
+                        {item.year}
+                      </div>
+
+                      <div className="mt-2 px-4">
+                        <div className="text-sm md:text-base font-semibold text-black">
+                          {item.title}
+                        </div>
+
+                        <p className="text-xs md:text-sm text-black mt-2 leading-tight">
+                          {item.description}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
     </>
   );
 }
