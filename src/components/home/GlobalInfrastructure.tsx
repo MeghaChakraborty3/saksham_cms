@@ -1,76 +1,115 @@
 "use client";
+import { HomeSection } from "@/app/page";
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 
-interface GlobalCard {
-  title: string;
-  button: string;
-  img: string;
-  link: string;
-  size: string;
+// interface GlobalCard {
+//   title: string;
+//   button: string;
+//   img: string;
+//   link: string;
+//   size: string;
+// }
+
+// const golobCard: GlobalCard[] = [
+//   {
+//     title: "BEVERAGE STUDIO",
+//     button: "Book a Session",
+//     img: "/assets/images/beverage.png",
+//     link: "#",
+//     size: "col-span-1 row-span-1 md:row-span-2",
+//   },
+//   {
+//     title: "DISTRIBUTION CENTER",
+//     button: "View Locations",
+//     img: "/assets/images/distribution.png",
+//     link: "#",
+//     size: "col-span-1 row-span-1",
+//   },
+//   {
+//     title: "EXPERT ASSISTANCE",
+//     button: "Connect With Us",
+//     img: "/assets/images/assistance.jpg",
+//     link: "#",
+//     size: "col-span-1 row-span-1",
+//   },
+// ];
+
+interface GlobalProps {
+  data: HomeSection | undefined;
 }
 
-const golobCard: GlobalCard[] = [
-  {
-    title: "BEVERAGE STUDIO",
-    button: "Book a Session",
-    img: "/assets/images/beverage.png",
-    link: "#",
-    size: "col-span-1 row-span-1 md:row-span-2",
-  },
-  {
-    title: "DISTRIBUTION CENTER",
-    button: "View Locations",
-    img: "/assets/images/distribution.png",
-    link: "#",
-    size: "col-span-1 row-span-1",
-  },
-  {
-    title: "EXPERT ASSISTANCE",
-    button: "Connect With Us",
-    img: "/assets/images/assistance.jpg",
-    link: "#",
-    size: "col-span-1 row-span-1",
-  },
-];
+export default function GlobalInfrastructure({ data }: GlobalProps) {
+  if (!data || !data.subsections?.length) {
+    return null;
+  }
 
-export default function GlobalInfrastructure() {
+
+  const getSizeClass = (index: number) => {
+    const sizes = [
+      "col-span-1 row-span-1 md:row-span-2",
+      "col-span-1 row-span-1",
+      "col-span-1 row-span-1",
+    ];
+    return sizes[index] || "col-span-1 row-span-1";
+  };
+
   return (
-    <section className="py-10 md:py-20 ">
-      <div className="container">
+    <section className="py-10 md:py-20 bg-white">
+      <div className="container mx-auto px-4">
+        {/* Section Title & Description */}
         <div className="text-center max-w-4xl mx-auto pb-8 md:pb-12">
-          <h2 className="sec-title">Global infrastructure</h2>
-          <p className="sec-details">
-            Our strong infrastructure ensures quality, consistency, and
-            world-class service — from expert guidance to modern facilities.
-          </p>
+          <h2 className="sec-title text-2xl md:text-4xl font-semibold text-gray-800">{data.title}</h2>
+          <div
+            className="sec-details mt-4 text-gray-600"
+            dangerouslySetInnerHTML={{ __html: data.shortDescription || "" }}
+          />
         </div>
+
+
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 auto-rows-[200px] 2xl:auto-rows-[300px] 4xl:auto-rows-[400px]">
-          {golobCard.map((card, i) => (
-            <div
-              key={i}
-              className={`relative rounded-xl overflow-hidden shadow-lg group flex items-center justify-center text-white ${card.size}`}
-            >
-              <Image
-                src={card.img}
-                alt={card.title}
-                fill
-                className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                style={{ objectPosition: "center" }}
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-              />
-              <div className="absolute inset-0 bg-black/40"></div>
-              <div className="relative text-center">
-                <h2 className="text-lg md:text-xl font-bold mb-8 tracking-widest">
-                  {card.title}
-                </h2>
-                <Link href={card.link} className="site_btn">
-                  {card.button}
-                </Link>
+          {data.subsections.map((card, i) => {
+
+            const buttonMatch = card.description?.match(/<p[^>]*>(.*?)<\/p>/);
+            const buttonText = buttonMatch ? buttonMatch[1] : "Learn More";
+
+            return (
+              <div
+                key={card.id}
+                className={`relative rounded-xl overflow-hidden shadow-lg group flex items-center justify-center text-white ${getSizeClass(i)}`}
+              >
+                {/* Background Image */}
+                {card.image && (
+                  <Image
+                    src={card.image}
+                    alt={card.title || "Card Image"}
+                    fill
+                    className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    style={{ objectPosition: "center" }}
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    quality={85}
+                  />
+                )}
+
+                {/* Overlay */}
+                <div className="absolute inset-0 bg-black/40"></div>
+
+                {/* Content */}
+                <div className="relative text-center z-10 p-6">
+                  <h3 className="text-lg md:text-xl font-bold mb-6 tracking-widest">
+                    {card.title}
+                  </h3>
+                  <Link
+                    href={card.slug ? `/${card.slug}` : "#"}
+                    className="site_btn"
+                  >
+                    {buttonText}
+                  </Link>
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

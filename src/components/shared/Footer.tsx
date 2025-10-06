@@ -4,25 +4,56 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Instagram, Facebook, Linkedin } from 'lucide-react';
 
-const Footer = () => {
+interface SubSection {
+  title: string;
+  cta?: string;
+}
+
+interface Section {
+  id: number;
+  title: string;
+  slug: string;
+  image?: string;
+  shortDescription?: string;
+  subsections?: SubSection[];
+}
+
+interface FooterProps {
+  data: Section[]; 
+}
+
+const Footer = ({ data }: FooterProps) => {
+  if (!data || !Array.isArray(data)) return null;
+
+  
+  const logoSection = data.find((s) => s.slug === 'footer-logo-2');
+  const quickLinks = data.find((s) => s.slug === 'quick-links-2');
+  const contacts = data.find((s) => s.slug === 'contacts-2');
+  const legal = data.find((s) => s.slug === 'legal-2');
+
   return (
     <section
       className="pb-10"
       style={{
-        background: "rgba(139, 84, 48, 1)",
+        background: 'rgba(139, 84, 48, 1)',
       }}
     >
       <div className="container">
-        {/* Footer Links */}
+        {/* Footer Sections */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 md:gap-8 py-10 text-white">
+          
+          {/* Footer Logo */}
           <div>
-            <Image
-              src="/assets/images/white-logo.png"
-              alt="Logo"
-              width={240}
-              height={60}
-              className="h-auto w-32 sm:w-40 md:w-60"
-            />
+            {logoSection?.image && (
+              <Image
+                src={logoSection.image}
+                alt={logoSection.title || 'Footer Logo'}
+                width={240}
+                height={60}
+                className="h-auto w-32 sm:w-40 md:w-60"
+              />
+            )}
+
             <div className="flex space-x-2 mt-4">
               {[Facebook, Linkedin, Instagram].map((Icon, idx) => (
                 <Link
@@ -36,43 +67,46 @@ const Footer = () => {
             </div>
           </div>
 
+          {/* Quick Links */}
           <div>
             <h2 className="text-lg sm:text-xl md:text-2xl font-semibold mb-3 md:mb-6">
-              Quick Links
+              {quickLinks?.title}
             </h2>
             <ul className="space-y-1 text-base md:text-lg 4xl:text-xl">
-              <li className="mb-2">
-                <Link href="#">About</Link>
-              </li>
-              <li className="mb-2">
-                <Link href="#">Brands</Link>
-              </li>
-              <li className="mb-2">
-                <Link href="#">Contacts</Link>
-              </li>
+              {quickLinks?.subsections?.map((link, idx) => (
+                <li key={idx} className="mb-2">
+                  <Link href={link.cta || '#'}>{link.title}</Link>
+                </li>
+              ))}
             </ul>
           </div>
 
+          {/* Contacts */}
           <div>
             <h2 className="text-lg sm:text-xl md:text-2xl font-semibold mb-3 md:mb-6">
-              Contacts
+              {contacts?.title}
             </h2>
-            <p className="text-base md:text-lg 4xl:text-xl mb-2">Mumbai, 711482</p>
-            <p className="text-base md:text-lg 4xl:text-xl mb-2">Ph- 98765 43210</p>
-            <p className="text-base md:text-lg 4xl:text-xl mb-2">Email- info@sakshamfoods.com</p>
+            {contacts?.shortDescription ? (
+              <div
+                className="text-base md:text-lg 4xl:text-xl space-y-2"
+                dangerouslySetInnerHTML={{ __html: contacts.shortDescription }}
+              />
+            ) : (
+              <p>No contact info available.</p>
+            )}
           </div>
 
+          {/* Legal */}
           <div>
             <h2 className="text-lg sm:text-xl md:text-2xl font-semibold mb-3 md:mb-6">
-              Legal
+              {legal?.title}
             </h2>
             <ul className="space-y-1 text-base md:text-lg 4xl:text-xl">
-              <li className="mb-2">
-                <Link href="#">Privacy Policy</Link>
-              </li>
-              <li className="mb-2">
-                <Link href="#">Terms</Link>
-              </li>
+              {legal?.subsections?.map((link, idx) => (
+                <li key={idx} className="mb-2">
+                  <Link href={link.cta || '#'}>{link.title}</Link>
+                </li>
+              ))}
             </ul>
           </div>
         </div>

@@ -1,44 +1,62 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
+// import { fetchLogoImage } from '@/services/home.service';
 
 
 interface MenuLink {
-    name: string;
+    id: number;
+    title: string;
     href: string;
 }
 
-const menuLinksLeft: MenuLink[] = [
-    { name: 'About Us', href: '#' },
-    { name: 'Brands', href: '#' },
-    { name: 'Beverage Studio', href: '#' },
-    { name: 'Distributors', href: '#' },
-];
+interface NavbarProps {
+    leftMenu: MenuLink[];
+    rightMenu: MenuLink[];
+}
 
-const menuLinksRight: MenuLink[] = [
-    { name: 'B2B Shop', href: '#' },
-    { name: 'Career', href: '#' },
-    { name: 'News & Events', href: '#' },
-    { name: 'Contact Us', href: '#' },
-];
+// const menuLinksLeft: MenuLink[] = [
+//     { name: 'About Us', href: '#' },
+//     { name: 'Brands', href: '#' },
+//     { name: 'Beverage Studio', href: '#' },
+//     { name: 'Distributors', href: '#' },
+// ];
 
-export default function Navbar() {
+// const menuLinksRight: MenuLink[] = [
+//     { name: 'B2B Shop', href: '#' },
+//     { name: 'Career', href: '#' },
+//     { name: 'News & Events', href: '#' },
+//     { name: 'Contact Us', href: '#' },
+// ];
+
+export default function Navbar({ leftMenu, rightMenu }: NavbarProps) {
     const [isOpen, setIsOpen] = useState<boolean>(false);
+    // console.log(leftMenu, "&&&&&&&&&&&&&&&&&&")
+
+    // useEffect(() => {
+    //     try {
+    //         const response = fetchLogoImage();
+    //         console.log(response, "LLLLLLLLLLLLLLLLLLL")
+    //     } catch (error) {
+    //        console.error("Error fetching logo data:", error); 
+    //     }
+        
+    // }, []);
 
     return (
         <nav className="w-full shadow-sm bg-white sticky top-0 z-50 py-4">
             <div className="mx-auto flex justify-between items-center relative container">
                 {/* Left Menu (Desktop) */}
                 <ul className="hidden lg:flex flex-row justify-between  text-secondary absolute left-4 w-[40%]">
-                    {menuLinksLeft.map((link) => (
+                    {leftMenu.map((link) => (
                         <li
-                            key={link.name}
+                            key={link.id}
                             className="hover:text-primary cursor-pointer  text-base  xl:text-lg 4xl:!text-2xl font-medium"
                         >
-                            <Link href={link.href}>{link.name}</Link>
+                            <Link href={link.href}>{link.title}</Link>
                         </li>
                     ))}
                 </ul>
@@ -59,12 +77,12 @@ export default function Navbar() {
 
                 {/* Right Menu (Desktop) */}
                 <ul className="hidden lg:flex flex-row justify-between  text-secondary absolute right-4 w-[40%]">
-                    {menuLinksRight.map((link) => (
+                    {rightMenu.map((link) => (
                         <li
-                            key={link.name}
+                            key={link.id}
                             className="hover:text-primary cursor-pointer sm  xl:text-lg 4xl:!text-2xl font-medium"
                         >
-                            <Link href={link.href}>{link.name}</Link>
+                            <Link href={link.href}>{link.title}</Link>
                         </li>
                     ))}
                 </ul>
@@ -86,9 +104,9 @@ export default function Navbar() {
                     }`}
             >
                 <ul className="flex flex-col space-y-6 px-6 pt-10 text-secondary font-medium  text-xl md:text-2xl">
-                    {[...menuLinksLeft, ...menuLinksRight].map((link) => (
-                        <li key={link.name} className="hover:text-primary cursor-pointer">
-                            <Link href={link.href}>{link.name}</Link>
+                    {[...leftMenu, ...rightMenu].map((link, index) => (
+                        <li key={index} className="hover:text-primary cursor-pointer">
+                            <Link href={link.href}>{link.title}</Link>
                         </li>
                     ))}
                 </ul>
