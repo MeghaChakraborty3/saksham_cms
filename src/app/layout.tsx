@@ -4,7 +4,7 @@ import "./globals.css";
 import Navbar from "@/components/shared/Navbar";
 import Footer from "@/components/shared/Footer";
 import { fetchFooterData, fetchLeftMenuData, fetchRightMenuData } from "@/services/home.service";
-// import { fetchLogoImage } from "@/services/home.service";
+import { fetchLogoImage } from "@/services/home.service";
 
 const prompt = Prompt({
   subsets: ["latin"],
@@ -22,13 +22,15 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  // let logoData = null;
-  //  try {
-  //       logoData = await fetchLogoImage("general");
-  //   } catch (error) {
-  //       console.error("Error fetching logo data:", error);
-  //   }
-  //   console.log(logoData, "^^^^^^^^^^^^^^^")
+  let logoData = null;
+  try {
+    const response = await fetchLogoImage("general");
+    const settingsArray = response?.settings || [];
+    logoData = settingsArray.find((i: { name: string }) => i.name === "Logo");
+  } catch (error) {
+    console.error("Error fetching logo data:", error);
+  }
+  // console.log(logoData, "^^^^^^^^^^^^^^^")
   let leftMenuItems = [];
   let rightMenuItems = [];
 
@@ -60,7 +62,7 @@ export default async function RootLayout({
       <body
         className={`${prompt.variable} antialiased`}
       >
-        <Navbar leftMenu={leftMenuItems} rightMenu={rightMenuItems} />
+        <Navbar leftMenu={leftMenuItems} rightMenu={rightMenuItems} logoUrl={logoData?.value}/>
         {children}
         <Footer data={footerData} />
       </body>

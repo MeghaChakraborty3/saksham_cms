@@ -10,8 +10,8 @@ export const fetchBannerData = async (uid: string) => {
     return response.data
 }
 
-export const fetchLogoImage = async () => {
-    const response = await axiosInterceptorInstance.get(`/settings`);
+export const fetchLogoImage = async (slug: string) => {
+    const response = await axiosInterceptorInstance.get(`/settings/${slug}`);
     return response.data
 }
 

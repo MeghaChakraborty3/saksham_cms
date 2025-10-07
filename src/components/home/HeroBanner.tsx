@@ -49,7 +49,7 @@ const HeroBanner = async () => {
       style={{
         // backgroundImage: "url('/assets/images/herro_banner.jpg')",
         backgroundImage: `url(${
-          banner.mobileImage || banner.desktopImage || "/assets/images/herro_banner.jpg"
+          banner.desktopImage || banner.mobileImage || "/assets/images/herro_banner.jpg"
         })`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',

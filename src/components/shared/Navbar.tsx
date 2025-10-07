@@ -16,6 +16,7 @@ interface MenuLink {
 interface NavbarProps {
     leftMenu: MenuLink[];
     rightMenu: MenuLink[];
+    logoUrl: string;
 }
 
 // const menuLinksLeft: MenuLink[] = [
@@ -32,7 +33,7 @@ interface NavbarProps {
 //     { name: 'Contact Us', href: '#' },
 // ];
 
-export default function Navbar({ leftMenu, rightMenu }: NavbarProps) {
+export default function Navbar({ leftMenu, rightMenu, logoUrl }: NavbarProps) {
     const [isOpen, setIsOpen] = useState<boolean>(false);
     // console.log(leftMenu, "&&&&&&&&&&&&&&&&&&")
 
@@ -65,7 +66,7 @@ export default function Navbar({ leftMenu, rightMenu }: NavbarProps) {
                 <div className="flex-shrink-0 lg:mx-auto">
                     <Link href="/" className="block">
                         <Image
-                            src="/assets/images/brand-logo.png"
+                            src= {logoUrl || "/assets/images/brand-logo.png"}
                             alt="Sakshm Logo"
                             width={160}
                             height={60}
