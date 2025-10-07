@@ -24,7 +24,7 @@ const logos: Logo[] = [
 
 export default function OurBrands() {
   return (
-    <section className="bg-soft-gold py-10 md:py-20">
+    <section className="bg-soft-gold py-10 md:py-20  brands">
         <div className="container mx-auto px-4">
           <div className="text-center max-w-4xl mx-auto pb-8 md:pb-12">
             <h2 className="sec-title">Our Imported Brands</h2>

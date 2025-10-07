@@ -13,7 +13,7 @@ interface MenuLink {
 const menuLinksLeft: MenuLink[] = [
   { name: "About Us", href: "about-us" },
   { name: "Brands", href: "brand-list" },
-  { name: "Beverage Studio", href: "#" },
+  { name: "Beverage Studio", href: "beverage-studio" },
   { name: "Distributors", href: "distributors" },
 ];
 
