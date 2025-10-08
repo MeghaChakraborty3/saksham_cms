@@ -78,7 +78,7 @@ export default function FilterBar() {
     <>
       <header className="w-full  bg-white shadow-sm">
         <div
-          ref={containerRef}
+        
           className="container flex items-center justify-between gap-4"
         >
           {/* Logo */}

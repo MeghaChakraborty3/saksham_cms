@@ -19,7 +19,7 @@ const menuLinksLeft: MenuLink[] = [
 
 const menuLinksRight: MenuLink[] = [
   { name: "B2B Shop", href: "#" },
-  { name: "Career", href: "#" },
+  { name: "Career", href: "career" },
   { name: "News & Events", href: "news-events" },
   { name: "Contact Us", href: "#" },
 ];
@@ -35,7 +35,7 @@ export default function Navbar() {
           {menuLinksLeft.map((link) => (
             <li
               key={link.name}
-              className="hover:text-primary cursor-pointer  text-base  xl:text-lg 4xl:!text-2xl font-medium"
+              className="hover:text-primary cursor-pointer  text-base  xl:text-lg 4xl:!text-22 font-medium"
             >
               <Link href={link.href}>{link.name}</Link>
             </li>
@@ -61,7 +61,7 @@ export default function Navbar() {
           {menuLinksRight.map((link) => (
             <li
               key={link.name}
-              className="hover:text-primary cursor-pointer sm  xl:text-lg 4xl:!text-2xl font-medium"
+              className="hover:text-primary cursor-pointer sm  xl:text-lg 4xl:!text-22 font-medium"
             >
               <Link href={link.href}>{link.name}</Link>
             </li>
@@ -85,7 +85,7 @@ export default function Navbar() {
           isOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
-        <ul className="flex flex-col space-y-6 px-6 pt-10 text-secondary font-medium  text-xl md:text-2xl">
+        <ul className="flex flex-col space-y-6 px-6 pt-10 text-secondary font-medium  text-base md:text-22">
           {[...menuLinksLeft, ...menuLinksRight].map((link) => (
             <li key={link.name} className="hover:text-primary cursor-pointer">
               <Link href={link.href}>{link.name}</Link>

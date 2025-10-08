@@ -103,11 +103,14 @@ const BeverageStudio = () => {
             <h2 className="sec-title">Gallery</h2>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-3 md:gap-6">
             {items.map((it, idx) => (
-              <article key={idx} className="group">
+              <article
+                key={idx}
+                className="group border-2 border-btn rounded-sm bg-white"
+              >
                 <div
-                  className="overflow-hidden rounded-sm border-2 border-btn"
+                  className="overflow-hidden  "
                   style={{ background: "#f8f3ec" }}
                 >
                   <div className="relative h-56 sm:h-64 md:h-80  4xl:!h-100">
@@ -132,151 +135,169 @@ const BeverageStudio = () => {
       </section>
 
       {/* booking a sesion section */}
-<section className="py-12 bg-white">
-  <div className="container">
-    <div className="pb-8 md:pb-12 ">
-      <h2 className="sec-title">Book A Tasting Session</h2>
-    </div>
+      <section className="md:py-20 py-10 bg-white">
+        <div className="container">
+          <div className="pb-8 md:pb-12 ">
+            <h2 className="sec-title">Book A Tasting Session</h2>
+          </div>
+          <div className="bg-gray-bg rounded-lg py-6 md:py-10  md:px-8 px-4">
+            <form className="space-y-4 md:space-y-10" action="#" method="post">
+              <div>
+                <label htmlFor="name" className="sr-only">
+                  Enter Name
+                </label>
+                <input
+                  id="name"
+                  name="name"
+                  placeholder="Enter Name"
+                  className="w-full px-4 py-3 rounded-md border   border-gray bg-white text-base 4xl:!text-lg focus:outline-none"
+                  type="text"
+                />
+              </div>
 
-    <div className="bg-gray-50 rounded-lg p-6 md:p-8 ">
-      <form className="space-y-6" action="#" method="post">
-        <div>
-          <label htmlFor="name" className="sr-only">
-            Enter Name
-          </label>
-          <input
-            id="name"
-            name="name"
-            placeholder="Enter Name"
-            className="w-full px-4 py-3 rounded-md border border-gray-200 bg-white text-sm focus:outline-none"
-            type="text"
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-14">
+                <div>
+                  <label htmlFor="email" className="sr-only">
+                    Enter Email
+                  </label>
+                  <input
+                    id="email"
+                    name="email"
+                    placeholder="Enter Email"
+                    className="w-full px-4 py-3 rounded-md border   border-gray bg-white text-base 4xl:!text-lg focus:outline-none"
+                    type="email"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="phone" className="sr-only">
+                    Enter Phone No
+                  </label>
+                  <input
+                    id="phone"
+                    name="phone"
+                    placeholder="Enter Phone No"
+                    className="w-full px-4 py-3 rounded-md border   border-gray bg-white text-base 4xl:!text-lg focus:outline-none"
+                    type="tel"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-14">
+                <div className="lg:col-span-1">
+                  <label htmlFor="business" className="sr-only">
+                    Business / Outlet Name
+                  </label>
+                  <input
+                    id="business"
+                    name="business"
+                    placeholder="Business / Outlet Name"
+                    className="w-full px-4 py-3 rounded-md border   border-gray bg-white text-base 4xl:!text-lg focus:outline-none"
+                    type="text"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="date" className="sr-only">
+                    Date
+                  </label>
+                  <div className="relative">
+                    <input
+                      id="date"
+                      name="date"
+                      type="date"
+                      placeholder="date"
+                      className="w-full px-4 py-3 rounded-md border   border-gray bg-white text-base 4xl:!text-lg focus:outline-none"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label htmlFor="time" className="sr-only">
+                    Time
+                  </label>
+                  <div className="relative">
+                    <input
+                      id="time"
+                      name="time"
+                      type="time"
+                        placeholder="time"
+                      className="w-full px-4 py-3 rounded-md border   border-gray bg-white text-base 4xl:!text-lg focus:outline-none"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <label htmlFor="notes" className="sr-only">
+                  Notes
+                </label>
+                <textarea
+                  id="notes"
+                  name="notes"
+                  placeholder="Type here"
+                  className="w-full px-4 py-3 rounded-md border   border-gray bg-white text-base 4xl:!text-lg focus:outline-none resize-none"
+                ></textarea>
+              </div>
+
+              <div className="mx-auto max-w-100 md:pt-10">
+                <button
+                  type="button"
+                  className="text-base 4xl:!text-lg w-full rounded py-3 font-medium text-white bg-btn cursor-pointer transition hover:shadow-md"
+                  style={{ boxShadow: "rgba(201, 139, 43, 0.18) 0px 4px 8px" }}
+                >
+                  Login
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      {/* booking section */}
+
+      <section className="relative">
+        <div className="absolute inset-0">
+          <div
+            className="h-full w-full bg-center bg-cover"
+            style={{
+              backgroundImage: "url('/assets/images/bevrage-book.png')",
+            }}
+            aria-hidden="true"
           />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div>
-            <label htmlFor="email" className="sr-only">
-              Enter Email
-            </label>
-            <input
-              id="email"
-              name="email"
-              placeholder="Enter Email"
-              className="w-full px-4 py-3 rounded-md border border-gray-200 bg-white text-sm focus:outline-none"
-              type="email"
-            />
-          </div>
+        {/* Dark overlay */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.65) 50%, rgba(0,0,0,0.6) 100%)",
+          }}
+          aria-hidden="true"
+        />
 
-          <div>
-            <label htmlFor="phone" className="sr-only">
-              Enter Phone No
-            </label>
-            <input
-              id="phone"
-              name="phone"
-              placeholder="Enter Phone No"
-              className="w-full px-4 py-3 rounded-md border border-gray-200 bg-white text-sm focus:outline-none"
-              type="tel"
-            />
-          </div>
-        </div>
+        {/* Content */}
+        <div className="relative z-10 py-20   md:py-36 4xl:!py-44">
+          <div className="container">
+            <div className="text-center">
+              <h2 className="sec-title !text-white">
+                Join The Beverage Experience
+              </h2>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-          <div className="lg:col-span-1">
-            <label htmlFor="business" className="sr-only">
-              Business / Outlet Name
-            </label>
-            <input
-              id="business"
-              name="business"
-              placeholder="Business / Outlet Name"
-              className="w-full px-4 py-3 rounded-md border border-gray-200 bg-white text-sm focus:outline-none"
-              type="text"
-            />
-          </div>
+              <p className="sec-details !text-white mt-4">
+                Be part of our exclusive tasting and training sessions.
+              </p>
 
-          <div>
-            <label htmlFor="date" className="sr-only">
-              Date
-            </label>
-            <div className="relative">
-              <input
-                id="date"
-                name="date"
-                type="date"
-                className="w-full px-4 py-3 rounded-md border border-gray-200 bg-white text-sm focus:outline-none"
-              />
-
-              <span className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-5 w-5"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                >
-                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                  <path d="M16 2v4M8 2v4M3 10h18"></path>
-                </svg>
-              </span>
-            </div>
-          </div>
-
-          <div>
-            <label htmlFor="time" className="sr-only">
-              Time
-            </label>
-            <div className="relative">
-              <input
-                id="time"
-                name="time"
-                type="time"
-                className="w-full px-4 py-3 rounded-md border border-gray-200 bg-white text-sm focus:outline-none"
-              />
-
-              <span className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-5 w-5"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                >
-                  <circle cx="12" cy="12" r="9"></circle>
-                  <path d="M12 7v6l4 2"></path>
-                </svg>
-              </span>
+              <div className="mt-8 flex justify-center">
+                <a href="/book">
+                  <a className="site_btn">Book Now</a>
+                </a>
+              </div>
             </div>
           </div>
         </div>
-
-        <div>
-          <label htmlFor="notes" className="sr-only">
-            Notes
-          </label>
-          <textarea
-            id="notes"
-            name="notes"
-            placeholder="Type here"
-            className="w-full px-4 py-3 rounded-md border border-gray-200 bg-white text-sm focus:outline-none resize-none"
-          ></textarea>
-        </div>
-
-        <div className="flex justify-center">
-          <button
-            type="submit"
-            className="mt-2 w-1/3 md:w-1/4 bg-amber-600 hover:bg-amber-700 text-white font-medium px-4 py-2 rounded-md shadow"
-          >
-            Reserve My Spot
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-</section>
-
+      </section>
     </>
   );
 };
