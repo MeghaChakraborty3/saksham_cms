@@ -1,51 +1,112 @@
+import Distribution from "@/components/about/Distribution";
+import OurCoreSection from "@/components/about/OurCoreSection";
+import OurNetwork from "@/components/about/OurNetwork";
+import OurTeamSection from "@/components/about/OurTeamSection";
+import { fetchAboutData } from "@/services/about.service";
 import React from "react";
 
-type CoreItem = {
+interface PageData {
+  title?: string;
+  description?: string;
+  cover_image_url?: string;
+}
+
+export interface Subsection {
   id: number;
-  year: string;
   title: string;
   description: string;
-};
+  image: string;
+}
 
-const CORE_ITEMS: CoreItem[] = [
-  {
-    id: 1,
-    year: "2022",
-    title: "Company Founded",
-    description:
-      "Launched with a vision to bring premium food and beverage brands to India.",
-  },
-  {
-    id: 2,
-    year: "2023",
-    title: "Expanded Product Range",
-    description:
-      "Introduced new global brands, strengthening our portfolio and reach.",
-  },
-  {
-    id: 3,
-    year: "2024",
-    title: "New Partnerships",
-    description:
-      "Built strategic alliances to ensure smooth distribution and customer satisfaction.",
-  },
-  {
-    id: 4,
-    year: "2025",
-    title: "Major Milestone",
-    description:
-      "Achieved nationwide presence with trusted brands and efficient supply chain.",
-  },
-];
+export interface AboutSection {
+  id: number;
+  website_id: number;
+  page_id: number;
+  sequence: number;
+  title: string;
+  shortDescription: string;
+  longDescription: string;
+  image: string;
+  tumbImage: string | null;
+  bannerImage: string | null;
+  file: string | null;
+  slug: string;
+  metaTitle: string;
+  metaKeyword: string;
+  metaDescription: string;
+  status: "active" | "inactive";
+  createdAt: string;
+  updatedAt: string;
+  cta: string;
+  subsections: Subsection[];
+}
 
-export default function AboutUs() {
+interface AboutResponse {
+  pagedata?: PageData;
+  pageItemdataWithSubsection?: AboutSection[];
+}
+
+// type CoreItem = {
+//   id: number;
+//   year: string;
+//   title: string;
+//   description: string;
+// };
+
+// const CORE_ITEMS: CoreItem[] = [
+//   {
+//     id: 1,
+//     year: "2022",
+//     title: "Company Founded",
+//     description:
+//       "Launched with a vision to bring premium food and beverage brands to India.",
+//   },
+//   {
+//     id: 2,
+//     year: "2023",
+//     title: "Expanded Product Range",
+//     description:
+//       "Introduced new global brands, strengthening our portfolio and reach.",
+//   },
+//   {
+//     id: 3,
+//     year: "2024",
+//     title: "New Partnerships",
+//     description:
+//       "Built strategic alliances to ensure smooth distribution and customer satisfaction.",
+//   },
+//   {
+//     id: 4,
+//     year: "2025",
+//     title: "Major Milestone",
+//     description:
+//       "Achieved nationwide presence with trusted brands and efficient supply chain.",
+//   },
+// ];
+
+export default async function AboutUs() {
+  let aboutPageData: PageData | null = null;
+  let aboutSubsectionData: AboutSection[] = [];
+  try {
+    const response: AboutResponse = await fetchAboutData("b9314c29-6ad8-4439-83f9-88b53e15b037");
+    aboutPageData = response?.pagedata ?? null;
+    aboutSubsectionData = response?.pageItemdataWithSubsection ?? [];
+    // console.log(response);
+  } catch (error) {
+    console.error("Error fetching about us data:", error);
+  }
+
+  const teamData = aboutSubsectionData.find((i) => i.slug === "our-team-2");
+  const networkData = aboutSubsectionData.find((i) => i.slug === "our-network-2");
+  const distributionData = aboutSubsectionData.find((i) => i.slug === "distribution-center-kundli-2");
+  const coreValueData = aboutSubsectionData.find((i) => i.slug === "our-core-values-2");
   return (
     <>
       {/* banner section */}
       <section
         className="py-10 md:py-20"
         style={{
-          backgroundImage: "url('/assets/images/about_us_banner.png')",
+          backgroundImage: `url(${aboutPageData?.cover_image_url ?? '/assets/images/about_us_banner.png'})`,
           backgroundSize: "cover",
           backgroundPosition: "center",
           position: "relative",
@@ -54,9 +115,9 @@ export default function AboutUs() {
         <div className="absolute inset-0 bg-black/60 z-0"></div>
         <div className="container">
           <div className="text-center text-white z-20 relative">
-            <h1 className="page-m-title ">About </h1>
-            <div className="text-white text-sm sm:text-lg md:text-xl  4xl:text-2xl tracking-normal font-light leading-relaxed">
-              <p className=" py-5 ">
+            <h1 className="page-m-title ">{aboutPageData?.title} </h1>
+            <div className="text-white text-sm sm:text-lg md:text-xl  4xl:text-2xl tracking-normal font-light leading-relaxed" dangerouslySetInnerHTML={{ __html: aboutPageData?.description || '' }} />
+            {/* <p className=" py-5 ">
                 Founded in 2002, Saksham is a leading importer and distributor
                 of premium food and beverage brands in India. With a vision to
                 bring world-class products to Indian consumers, we proudly
@@ -74,14 +135,14 @@ export default function AboutUs() {
                 Headquartered in Delhi, with offices in Gurgaon and Mumbai,
                 Saksham continues to expand its portfolio, bringing authentic
                 international flavors closer to India every day.
-              </p>
-            </div>
+              </p> */}
+            {/* </div> */}
           </div>
         </div>
       </section>
 
       {/* our team section  */}
-      <section className="py-10 md:py-20 bg-soft-gold">
+      {/* <section className="py-10 md:py-20 bg-soft-gold">
         <div className="container ">
           <div className="text-center  2xl:max-w-5xl 4xl:max-w-6xl mx-auto pb-4">
             <h2 className="sec-title">Our Team</h2>
@@ -107,10 +168,11 @@ export default function AboutUs() {
             />
           </div>
         </div>
-      </section>
+      </section> */}
+      {teamData && <OurTeamSection data={teamData} />}
 
       {/* our network section */}
-      <section className="md:py-20 py-10 ">
+      {/* <section className="md:py-20 py-10 ">
         <div className="container">
           <div className="mb-8 md:mb-12 text-center">
             <h2 className="sec-title text-center ">Our Network</h2>
@@ -170,13 +232,14 @@ export default function AboutUs() {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
+      {networkData && <OurNetwork data={networkData} />}
 
       {/* Distribution Center */}
-      <section className="bg-soft-gold md:py-24 py-12">
+      {/* <section className="bg-soft-gold md:py-24 py-12">
         <div className="container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            {/* Left: Text */}
+            
             <div className="lg:col-span-7">
               <div className="pb-8 md:pb-12">
                 <h2 className="sec-title">
@@ -199,7 +262,7 @@ export default function AboutUs() {
               </button>
             </div>
 
-            {/* Right: Framed Image */}
+          
             <div className="lg:col-span-5 flex justify-center lg:justify-end">
               <div className="relative w-full max-w-sm md:max-w-md">
                 <div className="border-b-2 border-r-2 border-btn pr-6 pb-6">
@@ -215,10 +278,11 @@ export default function AboutUs() {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
+      {distributionData && <Distribution data={distributionData} />}
 
       {/* Our Core Values */}
-      <section className="py-12 md:py-20">
+      {/* <section className="py-12 md:py-20">
         <div className="container">
           <div className="text-center pb-8 md:pb-12">
             <h2 className="sec-title">Our Core Values</h2>
@@ -228,7 +292,7 @@ export default function AboutUs() {
             {CORE_ITEMS.map((item) => (
               <div key={item.id} className="flex justify-center items-start">
                 <div className="relative">
-                  {/* outer gold ring */}
+                 
                   <div
                     className="rounded-full border-4 md:border-6 lg:border-8 border-btn p-4 md:p-6 lg:p-8"
                     style={{
@@ -236,7 +300,7 @@ export default function AboutUs() {
                         "0 6px 0 rgba(186, 138, 40, 0.06), inset 0 -8px 24px rgba(0,0,0,0.03)",
                     }}
                   >
-                    {/* inner white circle */}
+                    
                     <div
                       className="rounded-full bg-white w-44 h-44 md:w-48 md:h-48 4xl:w-52 4xl:h-52 flex flex-col items-center justify-center text-center"
                       style={{
@@ -263,7 +327,8 @@ export default function AboutUs() {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
+      {coreValueData && <OurCoreSection data={coreValueData} />}
     </>
   );
 }
