@@ -17,6 +17,8 @@
     --color-gray-light: #f3f4f6;
     --color-red: rgba(255, 0, 0, 1);
     --color-gray-bg: rgba(243, 243, 243, 1);
+    --dark-sea-green: rgba(182, 211, 191, 1);
+    --dark-green: rgba(0, 68, 21, 1);
 
 }
 
@@ -227,22 +229,23 @@ body {
 }
 
 /* swiper button */
-.swiper-pagination-bullet {
+
+.brands .swiper-pagination-bullet {
     width: 15px !important;
     height: 15px !important;
     background: rgba(139, 84, 48, 0.70) !important;
 }
 
-.swiper-pagination-bullet-active {
+.brands .swiper-pagination-bullet-active {
     background: rgba(201, 155, 43, 1) !important;
 }
 
-.swiper-slide {
+.brands .swiper-slide {
     margin-right: 20px !important;
 }
 
 @media(min-width:640px) {
-    .swiper-slide {
+    .brands .swiper-slide {
         margin-right: 50px !important;
     }
 }

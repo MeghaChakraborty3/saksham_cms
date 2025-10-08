@@ -82,6 +82,7 @@ const BrandDetails = () => {
             </section>
 
             {/* === Discover More Section === */}
+            
             <section className="py-10 md:py-20">
                 <div
                     className="py-10 bg-center bg-cover border-2 border-btn mx-auto"
