@@ -23,8 +23,6 @@
      --text-22: 22px;  
      --color-off-white: rgba(246, 246, 246, 1);
 
-    
-
 }
 
 * {
@@ -42,8 +40,12 @@ body {
     padding: 0;
 }
 
-/* custom container control */
+::-webkit-slider-thumb{
+    background-color: var(--color-btn);
+    
+}
 
+/* custom container control */
 .container {
     max-width: 1320px;
     width: 100%;
@@ -180,6 +182,7 @@ body {
 /* site button */
 
 .site_btn {
+    cursor: pointer;
     font-weight: 400;
     display: inline-block;
     position: relative;

@@ -3,6 +3,9 @@ import { Prompt } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/shared/Navbar";
 import Footer from "@/components/shared/Footer";
+import "swiper/css";
+import "swiper/css/navigation";
+import "swiper/css/pagination";
 
 const prompt = Prompt({
   subsets: ["latin"],

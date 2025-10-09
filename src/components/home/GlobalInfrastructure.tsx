@@ -24,15 +24,9 @@ const golobCard: GlobalCard[] = [
     button: "View Locations",
     img: "/assets/images/distribution.png",
     link: "#",
-    size: "col-span-1 row-span-1",
+    size: "col-span-1 row-span-1 md:row-span-2",
   },
-  {
-    title: "EXPERT ASSISTANCE",
-    button: "Connect With Us",
-    img: "/assets/images/assistance.jpg",
-    link: "#",
-    size: "col-span-1 row-span-1",
-  },
+ 
 ];
 
 export default function GlobalInfrastructure() {

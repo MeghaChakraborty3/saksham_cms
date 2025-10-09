@@ -1,3 +1,4 @@
+import Image from "next/image";
 import React from "react";
 
 type CoreItem = {
@@ -100,10 +101,12 @@ export default function AboutUs() {
           </div>
 
           <div className=" pt-8 md:pt-15">
-            <img
+            <Image
               src="/assets/images/our-team.jpg"
               alt="our_team"
-              className="mx-auto border-4 border-btn rounded-3xl"
+              className="mx-auto border-4 border-btn rounded-3xl "
+              height={400}
+              width={600}
             />
           </div>
         </div>

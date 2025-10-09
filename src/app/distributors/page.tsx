@@ -34,7 +34,7 @@ export default function Distributors() {
         <div className="container h-full">
           <div className="h-full relative z-10 flex flex-col items-center justify-center text-center text-white">
             <h1 className="page-m-title">Distributors</h1>
-            <p className="mt-4 text-sm sm:text-lg md:text-xl 4xl:text-2xl tracking-normal font-light leading-relaxed">
+            <p className="mt-4 text-sm sm:text-lg md:text-xl 4xl!:text-2xl tracking-normal font-light leading-relaxed">
               Partner with Saksham to bring premium food & beverage brands
               across India.
             </p>
@@ -305,7 +305,7 @@ export default function Distributors() {
               <div className="col-span-1 md:col-span-2 flex justify-center">
                 <button
                   type="submit"
-                  className="w-full sm:w-72 md:w-80 lg:w-96 bg-btn text-white text-base font-medium px-6 py-3 rounded-md shadow-md hover:shadow-lg transition transform "
+                  className="w-full sm:w-72 md:w-80 lg:w-96 bg-btn text-white text-base  md:tex-lg 4xl:!text-xl font-medium px-6 py-3 rounded-md shadow-md hover:shadow-lg transition transform cursor-pointer "
                 >
                   Reserve My Spot
                 </button>
@@ -334,10 +334,10 @@ export default function Distributors() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
             {/* Card 1 */}
             <div className="bg-black/50 border-2 border-btn rounded-lg p-6 text-left hover:bg-black/70 transition">
-              <h3 className="text-lg md:text-xl font-medium tracking-wide mb-3 text-white">
+              <h3 className="text-lg md:text-xl 4xl:!text-22 font-medium tracking-wide mb-3 text-white">
                 Strong Nationwide Distribution Network
               </h3>
-              <p className="text-gray-200 text-sm md:text-base 4xl:text-xl leading-relaxed  font-light">
+              <p className="text-gray-200 text-sm md:text-base 4xl:!text-xl leading-relaxed  font-light">
                 Our extensive logistics and warehousing facilities ensure
                 smooth, timely, and reliable delivery across India.
               </p>
@@ -345,10 +345,10 @@ export default function Distributors() {
 
             {/* Card 2 */}
             <div className="bg-black/50 border-2 border-btn rounded-lg p-6 text-left hover:bg-black/70 transition">
-              <h3 className="text-lg md:text-xl font-medium tracking-wide mb-3 text-white">
+              <h3 className="text-lg md:text-xl 4xl:!text-22 font-medium tracking-wide mb-3 text-white">
                 Trusted by Premium Global Brands
               </h3>
-              <p className="text-gray-200 text-sm md:text-base 4xl:text-xl leading-relaxed  font-light">
+              <p className="text-gray-200 text-sm md:text-base 4xl:!text-xl leading-relaxed  font-light">
                 Leading international food & beverage brands rely on Saksham for
                 their exclusive distribution in the Indian market.
               </p>
@@ -356,10 +356,10 @@ export default function Distributors() {
 
             {/* Card 3 */}
             <div className="bg-black/50 border-2 border-btn rounded-lg p-6 text-left hover:bg-black/70 transition">
-              <h3 className="text-lg md:text-xl font-medium tracking-wide mb-3 text-white">
+              <h3 className="text-lg md:text-xl 4xl:!text-22 font-medium tracking-wide mb-3 text-white">
                 Long-term Growth Partnerships
               </h3>
-              <p className="text-gray-200 text-sm md:text-base 4xl:text-xl leading-relaxed  font-light">
+              <p className="text-gray-200 text-sm md:text-base 4xl:!text-xl leading-relaxed  font-light">
                 We believe in building lasting relationships, offering marketing
                 support, training, and strategic growth opportunities.
               </p>
@@ -367,10 +367,10 @@ export default function Distributors() {
 
             {/* Card 4 */}
             <div className="bg-black/50 border-2 border-btn rounded-lg p-6 text-left hover:bg-black/70 transition">
-              <h3 className="text-lg md:text-xl font-medium tracking-wide mb-3 text-white">
+              <h3 className="text-lg md:text-xl 4xl:!text-22 font-medium tracking-wide mb-3 text-white">
                 Over 400+ SKUs and Expanding
               </h3>
-              <p className="text-gray-200 text-sm md:text-base 4xl:text-xl leading-relaxed  font-light">
+              <p className="text-gray-200 text-sm md:text-base 4xl:!text-xl leading-relaxed  font-light">
                 A wide and growing portfolio of world-class products, giving
                 distributors the advantage of choice and market demand.
               </p>
