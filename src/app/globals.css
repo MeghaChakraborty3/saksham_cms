@@ -19,6 +19,11 @@
     --color-gray-bg: rgba(243, 243, 243, 1);
     --dark-sea-green: rgba(182, 211, 191, 1);
     --dark-green: rgba(0, 68, 21, 1);
+    --color-light-dark:rgba(102, 102, 102, 1);
+     --text-22: 22px;  
+     --color-off-white: rgba(246, 246, 246, 1);
+
+    
 
 }
 
@@ -114,6 +119,7 @@ body {
     color: var(--color-primary);
     margin-bottom: 10px;
     line-height: 140%;
+       letter-spacing: 1px;
 }
 
 @media(min-width:768px) {
@@ -123,7 +129,7 @@ body {
         color: var(--color-primary);
         margin-bottom: 10px;
         line-height: 140%;
-        letter-spacing: 1%;
+     
     }
 }
 
@@ -134,7 +140,7 @@ body {
         color: var(--color-primary);
         margin-bottom: 10px;
         line-height: 140%;
-        letter-spacing: 1%;
+     
     }
 }
 
@@ -212,23 +218,23 @@ body {
 
 @media(min-width:768px) {
     .site_btn {
-        font-size: 18px;
+        font-size: 16px;
     }
 }
 
 @media(min-width:1536px) {
     .site_btn {
-        font-size: 20px;
+        font-size: 18px;
     }
 }
 
 @media(min-width:1706.67px) {
     .site_btn {
-        font-size: 24px;
+        font-size: 22px;
     }
 }
 
-/* swiper button */
+/* brands swiper button */
 
 .brands .swiper-pagination-bullet {
     width: 15px !important;

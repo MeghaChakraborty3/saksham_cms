@@ -13,51 +13,34 @@ interface MenuLink {
     href: string;
 }
 
-interface NavbarProps {
-    leftMenu: MenuLink[];
-    rightMenu: MenuLink[];
-    logoUrl: string;
-}
+const menuLinksLeft: MenuLink[] = [
+    { name: "About Us", href: "about-us" },
+    { name: "Brands", href: "brand-list" },
+    { name: "Beverage Studio", href: "beverage-studio" },
+    { name: "Distributors", href: "distributors" },
+];
 
-// const menuLinksLeft: MenuLink[] = [
-//     { name: 'About Us', href: '#' },
-//     { name: 'Brands', href: '#' },
-//     { name: 'Beverage Studio', href: '#' },
-//     { name: 'Distributors', href: '#' },
-// ];
+const menuLinksRight: MenuLink[] = [
+    { name: "B2B Shop", href: "#" },
+    { name: "Career", href: "career" },
+    { name: "News & Events", href: "news-events" },
+    { name: "Contact Us", href: "#" },
+];
 
-// const menuLinksRight: MenuLink[] = [
-//     { name: 'B2B Shop', href: '#' },
-//     { name: 'Career', href: '#' },
-//     { name: 'News & Events', href: '#' },
-//     { name: 'Contact Us', href: '#' },
-// ];
-
-export default function Navbar({ leftMenu, rightMenu, logoUrl }: NavbarProps) {
+export default function Navbar() {
     const [isOpen, setIsOpen] = useState<boolean>(false);
-    // console.log(leftMenu, "&&&&&&&&&&&&&&&&&&")
-
-    // useEffect(() => {
-    //     try {
-    //         const response = fetchLogoImage();
-    //         console.log(response, "LLLLLLLLLLLLLLLLLLL")
-    //     } catch (error) {
-    //        console.error("Error fetching logo data:", error); 
-    //     }
-        
-    // }, []);
 
     return (
         <nav className="w-full shadow-sm bg-white sticky top-0 z-50 py-4">
             <div className="mx-auto flex justify-between items-center relative container">
                 {/* Left Menu (Desktop) */}
                 <ul className="hidden lg:flex flex-row justify-between  text-secondary absolute left-4 w-[40%]">
-                    {leftMenu.map((link) => (
+                    {menuLinksLeft.map((link) => (
                         <li
-                            key={link.id}
-                            className="hover:text-primary cursor-pointer  text-base  xl:text-lg 4xl:!text-2xl font-medium"
+                            key={link.name}
+                            className="hover:text-primary cursor-pointer  text-base  xl:text-lg 4xl:!text-22 font-medium"
                         >
-                            <Link href={link.href}>{link.title}</Link>
+                            <Link href={link.href}>{link.name}</Link>
                         </li>
                     ))}
                 </ul>
@@ -66,7 +49,7 @@ export default function Navbar({ leftMenu, rightMenu, logoUrl }: NavbarProps) {
                 <div className="flex-shrink-0 lg:mx-auto">
                     <Link href="/" className="block">
                         <Image
-                            src= {logoUrl || "/assets/images/brand-logo.png"}
+                            src="/assets/images/brand-logo.png"
                             alt="Sakshm Logo"
                             width={160}
                             height={60}
@@ -78,12 +61,12 @@ export default function Navbar({ leftMenu, rightMenu, logoUrl }: NavbarProps) {
 
                 {/* Right Menu (Desktop) */}
                 <ul className="hidden lg:flex flex-row justify-between  text-secondary absolute right-4 w-[40%]">
-                    {rightMenu.map((link) => (
+                    {menuLinksRight.map((link) => (
                         <li
-                            key={link.id}
-                            className="hover:text-primary cursor-pointer sm  xl:text-lg 4xl:!text-2xl font-medium"
+                            key={link.name}
+                            className="hover:text-primary cursor-pointer sm  xl:text-lg 4xl:!text-22 font-medium"
                         >
-                            <Link href={link.href}>{link.title}</Link>
+                            <Link href={link.href}>{link.name}</Link>
                         </li>
                     ))}
                 </ul>
@@ -104,10 +87,10 @@ export default function Navbar({ leftMenu, rightMenu, logoUrl }: NavbarProps) {
                 className={`lg:hidden fixed left-0 h-full w-full bg-white shadow-lg transform transition-transform duration-300 ease-in-out z-40 ${isOpen ? "translate-x-0" : "-translate-x-full"
                     }`}
             >
-                <ul className="flex flex-col space-y-6 px-6 pt-10 text-secondary font-medium  text-xl md:text-2xl">
-                    {[...leftMenu, ...rightMenu].map((link, index) => (
-                        <li key={index} className="hover:text-primary cursor-pointer">
-                            <Link href={link.href}>{link.title}</Link>
+                <ul className="flex flex-col space-y-6 px-6 pt-10 text-secondary font-medium  text-base md:text-22">
+                    {[...menuLinksLeft, ...menuLinksRight].map((link) => (
+                        <li key={link.name} className="hover:text-primary cursor-pointer">
+                            <Link href={link.href}>{link.name}</Link>
                         </li>
                     ))}
                 </ul>
