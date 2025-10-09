@@ -29,3 +29,8 @@ export const fetchFooterData = async (uid: string) => {
     const response = await axiosInterceptorInstance.get(`/page/fetch-single-page/${uid}`);
     return response.data
 }
+
+export const fetchTestimonialData = async () => {
+    const response = await axiosInterceptorInstance.get(`/testimonial/fetch-testimonial`);
+    return response.data
+}
