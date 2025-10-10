@@ -29,18 +29,14 @@ export default function Career() {
         </div>
       </section>
 
-
       {/* join section */}
-      <JoinSaksham/>
-
+      <JoinSaksham />
 
       {/* career section */}
 
       <section className="bg-soft-gold  py-5 md:py-10">
         <div className="container mx-auto px-6">
-          <h2 className="sec-title">
-            Wherever You Are In Your Career
-          </h2>
+          <h2 className="sec-title">Wherever You Are In Your Career</h2>
           <div className="grid lg:grid-cols-12 gap-10 items-start  mt-4 md:mt-8 4xl:!mt-15">
             <div className="lg:col-span-7">
               <ul className=" mt-4 md:mt-10 space-y-2 md:space-y-4">
@@ -83,9 +79,7 @@ export default function Career() {
       <section className=" bg-soft-gold py-5 md:py-10">
         <div className="container mx-auto px-6 lg:px-12">
           <div className="max-w-4xl">
-            <h2 className="sec-title">
-              You Belong at Shaksham
-            </h2>
+            <h2 className="sec-title">You Belong at Shaksham</h2>
             <p className="sec-details">
               Every individual brings a unique story, talent, and perspective.
               At Shaksham, we nurture an environment where everyone feels

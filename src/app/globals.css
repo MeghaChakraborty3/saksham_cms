@@ -121,7 +121,7 @@ body {
     color: var(--color-primary);
     margin-bottom: 10px;
     line-height: 140%;
-       letter-spacing: 1px;
+    letter-spacing: 1px;
 }
 
 @media(min-width:768px) {
@@ -178,7 +178,6 @@ body {
         letter-spacing: 10px;
     }
 }
-
 /* site button */
 
 .site_btn {
@@ -195,8 +194,6 @@ body {
     z-index: 1;
     transition: color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
-
-
 .site_btn::before {
     content: "";
     position: absolute;
@@ -237,8 +234,7 @@ body {
     }
 }
 
-/* brands swiper button */
-
+/* brands swiper button */ 
 .brands .swiper-pagination-bullet {
     width: 15px !important;
     height: 15px !important;

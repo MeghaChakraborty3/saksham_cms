@@ -82,7 +82,7 @@ export default function FilterBar() {
           className="container flex items-center justify-between gap-4"
         >
           {/* Logo */}
-          <div className="flex-shrink-0 w-36">
+          <div className="flex-shrink-0 w-25 md:w-36">
             <Image
               src="/assets/images/teisseire-logo.png"
               alt="logo"
@@ -288,7 +288,7 @@ export default function FilterBar() {
                       <div className="flex items-center justify-between">
                         <a
                           href={cat.href}
-                          className="text-base font-medium text-gray-800"
+                          className="text-base font-medium text-black"
                           onClick={(e) => {
                             if (hasItems) {
                               e.preventDefault();

@@ -1,573 +1,256 @@
 "use client";
-import React, { useRef, useState, useEffect } from "react";
+
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Autoplay } from "swiper/modules";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import "swiper/css";
-import "swiper/css/navigation";
-import FilterBar from "@/components/shared/FilterBar";
+import { ChevronDown } from "lucide-react";
 
-type Slide = { id: number; src: string; alt?: string };
-type Product = { name: string; img: string; link: string };
-type Category = {
-  id: number;
-  logoSrc: string;
-  title: string;
-  productSrcs: string[];
-  href?: string;
-  bgColor?: string;
+// === Types ===
+interface Brand {
+  image: string;
+  logo: string;
+  link: string;
+}
+
+type FilterKey = "Category" | "Brand" | "Location";
+
+interface Filters {
+  [key: string]: string[];
+}
+
+// === Static Data (Exactly Like Yours) ===
+const brands: Brand[] = [
+  {
+    image: "/assets/images/brand(1).png",
+    logo: "/assets/images/loreto_logo.png",
+    link: "",
+  },
+  {
+    image: "/assets/images/brand(2).jpg",
+    logo: "/assets/images/loreto_logo.png",
+    link: "https://example.com/brand2",
+  },
+  {
+    image: "/assets/images/brand(3).jpg",
+    logo: "/assets/images/loreto_logo.png",
+    link: "https://example.com/brand3",
+  },
+  {
+    image: "/assets/images/brand(4).jpg",
+    logo: "/assets/images/loreto_logo.png",
+    link: "https://example.com/brand4",
+  },
+  {
+    image: "/assets/images/brand(5).jpg",
+    logo: "/assets/images/loreto_logo.png",
+    link: "https://example.com/brand5",
+  },
+  {
+    image: "/assets/images/brand(6).jpg",
+    logo: "/assets/images/loreto_logo.png",
+    link: "https://example.com/brand6",
+  },
+  {
+    image: "/assets/images/brand(7).jpg",
+    logo: "/assets/images/loreto_logo.png",
+    link: "https://example.com/brand7",
+  },
+  {
+    image: "/assets/images/brand(8).png",
+    logo: "/assets/images/loreto_logo.png",
+    link: "https://example.com/brand8",
+  },
+  {
+    image: "/assets/images/brand(9).jpg",
+    logo: "/assets/images/loreto_logo.png",
+    link: "https://example.com/brand9",
+  },
+  {
+    image: "/assets/images/brand(10).jpg",
+    logo: "/assets/images/loreto_logo.png",
+    link: "https://example.com/brand10",
+  },
+  {
+    image: "/assets/images/brand(11).jpg",
+    logo: "/assets/images/loreto_logo.png",
+    link: "https://example.com/brand11",
+  },
+  {
+    image: "/assets/images/brand(12).png",
+    logo: "/assets/images/loreto_logo.png",
+    link: "https://example.com/brand12",
+  },
+  {
+    image: "/assets/images/brand(13).jpg",
+    logo: "/assets/images/loreto_logo.png",
+    link: "https://example.com/brand13",
+  },
+  {
+    image: "/assets/images/brand(14).png",
+    logo: "/assets/images/loreto_logo.png",
+    link: "https://example.com/brand14",
+  },
+  {
+    image: "/assets/images/brand(15).jpg",
+    logo: "/assets/images/loreto_logo.png",
+    link: "https://example.com/brand15",
+  },
+];
+
+const filters: Filters = {
+  Category: ["Fashion", "Electronics", "Beauty", "Sports"],
+  Brand: ["Loreto", "Zara", "Nike", "Apple"],
+  Location: ["Delhi", "Mumbai", "Bangalore", "Kolkata"],
 };
 
-const slides: Slide[] = [
-  { id: 1, src: "/assets/images/distributor.jpg", alt: "Slide 1" },
-  { id: 2, src: "/assets/images/brand-banner.jpg", alt: "Slide 2" },
-  { id: 3, src: "/assets/images/brand-banner.jpg", alt: "Slide 3" },
-];
-
-const videoSrc = "/assets/videos/testimonial.mp4";
-const poster = "/assets/images/video_banner.jpg";
-
-const products: Product[] = [
-  {
-    name: "BASIL",
-    img: "/assets/images/discover (1).png",
-    link: "/product/basil",
-  },
-  {
-    name: "BLACKBERRY",
-    img: "/assets/images/discover (2).png",
-    link: "/product/blackberry",
-  },
-  {
-    name: "BUBBLE GUM",
-    img: "/assets/images/discover (3).png",
-    link: "/product/bubble-gum",
-  },
-  {
-    name: "BLUEBERRY",
-    img: "/assets/images/discover (4).png",
-    link: "/product/blueberry",
-  },
-  {
-    name: "STRAWBERRY",
-    img: "/assets/images/discover (1).png",
-    link: "/product/strawberry",
-  },
-  {
-    name: "MANGO",
-    img: "/assets/images/discover (2).png",
-    link: "/product/mango",
-  },
-  {
-    name: "LIME",
-    img: "/assets/images/discover (3).png",
-    link: "/product/lime",
-  },
-];
-
-const sampleCategories: Category[] = [
-  {
-    id: 1,
-    logoSrc: "/assets/images/MATHIEU.png",
-    title: "SYRUPS",
-    productSrcs: ["/assets/images/remix1.png"],
-    href: "#",
-  },
-  {
-    id: 2,
-    logoSrc: "/assets/images/MATHIEU.png",
-    title: "PUREES",
-    productSrcs: ["/assets/images/remix1.png"],
-    href: "#",
-  },
-  {
-    id: 3,
-    logoSrc: "/assets/images/MATHIEU.png",
-    title: "REMIX",
-    productSrcs: ["/assets/images/remix1.png"],
-    href: "#",
-  },
-  {
-    id: 4,
-    logoSrc: "/assets/images/MATHIEU.png",
-    title: "SAUCES",
-    productSrcs: ["/assets/images/remix1.png"],
-    href: "#",
-  },
-  {
-    id: 5,
-    logoSrc: "/assets/images/MATHIEU.png",
-    title: "COCKTAIL",
-    productSrcs: ["/assets/images/remix1.png"],
-    href: "#",
-  },
-  {
-    id: 6,
-    logoSrc: "/assets/images/MATHIEU.png",
-    title: "FLAVORS",
-    productSrcs: ["/assets/images/remix1.png"],
-    href: "#",
-  },
-  {
-    id: 7,
-    logoSrc: "/assets/images/MATHIEU.png",
-    title: "SAUCES",
-    productSrcs: ["/assets/images/remix1.png"],
-    href: "#",
-  },
-  {
-    id: 8,
-    logoSrc: "/assets/images/MATHIEU.png",
-    title: "DRINK MIXERS",
-    productSrcs: ["/assets/images/remix1.png"],
-    href: "#",
-  },
-];
-
 export default function BrandList() {
-  // video refs & state
-  const videoRef = useRef<HTMLVideoElement | null>(null);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [hovered, setHovered] = useState(false);
-  const controlVisible = !isPlaying || (isPlaying && hovered);
+  const [openDropdown, setOpenDropdown] = useState<FilterKey | null>(null);
+  const [isSmallScreen, setIsSmallScreen] = useState<boolean>(false);
+  const [visibleCards, setVisibleCards] = useState<number[]>([]);
 
-  // Swiper refs for navigation (unique per slider)
-  const mainPrev = useRef<HTMLButtonElement | null>(null);
-  const mainNext = useRef<HTMLButtonElement | null>(null);
-  const discoverPrev = useRef<HTMLButtonElement | null>(null);
-  const discoverNext = useRef<HTMLButtonElement | null>(null);
-
+  // Handle screen resize
   useEffect(() => {
-    return () => {
-      if (videoRef.current && !videoRef.current.paused)
-        videoRef.current.pause();
-    };
+    const handleResize = () => setIsSmallScreen(window.innerWidth < 768);
+    handleResize();
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  const togglePlay = async () => {
-    const v = videoRef.current;
-    if (!v) return;
-    try {
-      if (v.paused) {
-        await v.play();
-        setIsPlaying(true);
-      } else {
-        v.pause();
-        setIsPlaying(false);
-      }
-    } catch (err) {
-      console.warn("Playback prevented:", err);
-    }
-  };
+  // IntersectionObserver for staggered animation on scroll
+  useEffect(() => {
+    const observers: IntersectionObserver[] = [];
+    const cards = document.querySelectorAll(".brand-card");
 
-  const onKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === " " || e.key === "Enter") {
-      e.preventDefault();
-      togglePlay();
-    }
+    cards.forEach((card, index) => {
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            setTimeout(() => {
+              setVisibleCards((prev) => [...new Set([...prev, index])]);
+            }, index * 200); // Stagger effect
+          } else {
+            setVisibleCards((prev) => prev.filter((i) => i !== index));
+          }
+        },
+        { threshold: 0.3 }
+      );
+      observer.observe(card);
+      observers.push(observer);
+    });
+
+    return () => observers.forEach((obs) => obs.disconnect());
+  }, []);
+
+  const toggleDropdown = (filter: FilterKey) => {
+    setOpenDropdown(openDropdown === filter ? null : filter);
   };
 
   return (
-    <>
-      {/* ---------- Slider Section ---------- */}
+    <div className="w-full min-h-screen bg-soft-gold">
+      {/* === Banner Section === */}
       <section
-        className="relative w-full group cursor-pointer"
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
+        className="relative w-full h-40 md:h-80 bg-center flex items-center justify-center"
+        style={{
+          backgroundImage: "url('/assets/images/brand_banner.jpg')",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
+        }}
       >
-        <Swiper
-          modules={[Navigation, Autoplay]}
-          slidesPerView={1}
-          navigation={{
-            prevEl: mainPrev.current || undefined,
-            nextEl: mainNext.current || undefined,
-          }}
-          onBeforeInit={(swiper) => {
-            // bind refs after init
-            // @ts-ignore
-            if (swiper.params.navigation) {
-              // @ts-ignore
-              swiper.params.navigation.prevEl = mainPrev.current;
-              // @ts-ignore
-              swiper.params.navigation.nextEl = mainNext.current;
-            }
-          }}
-          autoplay={{ delay: 4000, disableOnInteraction: false }}
-          loop
-          speed={800}
-          className="w-full h-[260px] sm:h-[360px] md:h-[500px] lg:h-[640px]"
-        >
-          {slides.map((s) => (
-            <SwiperSlide key={s.id}>
-              <div className="relative w-full h-full">
-                <Image
-                  src={s.src}
-                  alt={s.alt || `slide-${s.id}`}
-                  fill
-                  priority={s.id === 1}
-                  sizes="100vw"
-                  style={{ objectFit: "cover" }}
-                />
-              </div>
-            </SwiperSlide>
-          ))}
-        </Swiper>
-
-        {/* Arrows visible on all devices */}
-        <button
-          ref={mainPrev}
-          className="absolute top-1/2 left-3 -translate-y-1/2 z-20 flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 bg-white/80 hover:bg-white text-black cursor-pointer rounded-full shadow-lg transition-all duration-300"
-          aria-label="Previous"
-        >
-          <ChevronLeft size={20} />
-        </button>
-
-        <button
-          ref={mainNext}
-          className="absolute top-1/2 right-3 -translate-y-1/2 z-20 flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 bg-white/80 hover:bg-white text-black cursor-pointer rounded-full shadow-lg transition-all duration-300"
-          aria-label="Next"
-        >
-          <ChevronRight size={20} />
-        </button>
-      </section>
-
-      {/* filter section */}
-
-      <FilterBar />
-
-      {/* product box section */}
-
-      <section className="py-10 bg-soft-gold">
-        <div className="container">
-          <div className="grid grid-cols-2 xl:gap-10 md:gap-6 gap-4">
-            <div className="rounded-lg overflow-hidden">
-              <img
-                src="assets/images/product-box-1.png"
-                className="h-auto w-full"
-                alt="Brand Box 1"
-              />
-            </div>
-            <div className="rounded-lg overflow-hidden">
-              <img
-                src="assets/images/product-box-1.png"
-                className="h-auto w-full"
-              ></img>
-            </div>
-          </div>
+        <div className="absolute inset-0 bg-black/50" />
+        <div className="relative z-10 text-center">
+          <h1 className="page-m-title text-white">Brands</h1>
         </div>
       </section>
 
-      {/* ---------- Video Section  ---------- */}
-      <section
-        className="py-10 bg-soft-gold"
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
-      >
-        <div className="container">
-          <div
-            role="button"
-            tabIndex={0}
-            aria-pressed={isPlaying}
-            onClick={() => togglePlay()}
-            onKeyDown={onKeyDown}
-            className="relative rounded-xl overflow-hidden bg-gray-100 border border-gray-200 shadow-sm focus:outline-none focus:ring-2 focus:ring-btn"
-            style={{ cursor: "pointer" }}
-          >
-            <video
-              ref={videoRef}
-              src={videoSrc}
-              poster={poster}
-              className="w-full h-[220px] sm:h-[320px] md:h-[420px] lg:h-[520px] object-cover"
-              playsInline
-              preload="metadata"
-            />
-
-            {/* subtle dark overlay */}
-            <div className="absolute inset-0 bg-black/20 pointer-events-none" />
-
-            {/* Center play/pause control */}
-            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-              <div
-                onClick={(e) => {
-                  e.stopPropagation();
-                  togglePlay();
-                }}
-                className={`pointer-events-auto select-none flex items-center justify-center transition-opacity duration-150 ${
-                  controlVisible ? "opacity-100" : "opacity-0"
-                }`}
-              >
-                <div
-                  style={{
-                    width: 88,
-                    height: 88,
-                    borderRadius: "50%",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    background: "rgba(255, 255, 255, 0.12)",
-                    border: "8px solid rgba(255, 255, 255, 0.9)",
-                    boxShadow: "0 10px 30px rgba(0, 0, 0, 0.25)",
-                    backdropFilter: "blur(4px)",
-                  }}
-                >
-                  <div
-                    style={{
-                      width: 72,
-                      height: 72,
-                      borderRadius: "50%",
-                      background:
-                        "linear-gradient(180deg, rgba(246, 246, 246, 0.3) 0%, rgba(144, 144, 144, 0.3) 100%)",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      boxShadow: "inset 0 0 8px rgba(255,255,255,0.4)",
-                      backdropFilter: "blur(4px)",
-                    }}
-                  >
-                    {isPlaying ? (
-                      // Pause icon
-                      <svg
-                        width="24"
-                        height="24"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <rect
-                          x="6"
-                          y="5"
-                          width="3.8"
-                          height="14"
-                          rx="0.6"
-                          fill="#ffffff"
-                        />
-                        <rect
-                          x="14.2"
-                          y="5"
-                          width="3.8"
-                          height="14"
-                          rx="0.6"
-                          fill="#ffffff"
-                        />
-                      </svg>
-                    ) : (
-                      // Play icon
-                      <svg
-                        width="28"
-                        height="28"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <path d="M5 3v18l15-9L5 3z" fill="#ffffff" />
-                      </svg>
-                    )}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* === Discover More Section === */}
-      <section className="py-5 bg-soft-gold">
-        <div
-          className="py-10 bg-center bg-cover mx-auto  border-btn border-2"
-          style={{ backgroundImage: "url('/assets/images/discover_bg.png')" }}
-        >
-          <div className="container">
-            <div className="pb-6">
-              <h2 className="text-2xl  md:text-[40px] text-secondary font-semibold tracking-[2px]">
-                Our Best Seller
-              </h2>
-            </div>
-
-            <div className="relative flex flex-col items-center py-3 xl:py-10">
-              <Swiper
-                modules={[Navigation, Autoplay]}
-                spaceBetween={20}
-                slidesPerView={2}
-                navigation={{
-                  prevEl: discoverPrev.current || undefined,
-                  nextEl: discoverNext.current || undefined,
-                }}
-                onBeforeInit={(swiper) => {
-                  if (swiper.params.navigation) {
-                    // @ts-ignore
-                    swiper.params.navigation.prevEl = discoverPrev.current;
-                    // @ts-ignore
-                    swiper.params.navigation.nextEl = discoverNext.current;
-                  }
-                }}
-                autoplay={{ delay: 3000, disableOnInteraction: false }}
-                loop
-                breakpoints={{
-                  320: { slidesPerView: 2, spaceBetween: 15 },
-                  640: { slidesPerView: 2, spaceBetween: 20 },
-                  768: { slidesPerView: 4, spaceBetween: 20 },
-                  1024: { slidesPerView: 6, spaceBetween: 25 },
-                }}
-                className="w-full"
-              >
-                {products.map((item, index) => (
-                  <SwiperSlide key={index}>
-                    <Link
-                      href={item.link}
-                      className="flex flex-col items-center text-center group"
-                    >
-                      <div className="w-full max-w-[220px]">
-                        <Image
-                          src={item.img}
-                          alt={item.name}
-                          width={300}
-                          height={240}
-                          className="max-h-60 w-full object-contain transition-transform duration-300 group-hover:scale-105"
-                        />
-                      </div>
-                      <p className="mt-4 text-lg font-medium text-secondary">
-                        {item.name} <span className="text-lg">›</span>
-                      </p>
-                    </Link>
-                  </SwiperSlide>
-                ))}
-              </Swiper>
-
-              {/* Desktop Arrows - positioned outside Swiper */}
-              <div className="hidden xl:flex justify-between w-full absolute top-1/2 -translate-y-1/2 z-20">
-                <button
-                  ref={discoverPrev}
-                  className="bg-btn shadow-lg rounded-full p-3 cursor-pointer focus:outline-none"
-                >
-                  <ChevronLeft className="w-6 h-6 text-white" />
-                </button>
-                <button
-                  ref={discoverNext}
-                  className="bg-btn shadow-lg rounded-full p-3 cursor-pointer focus:outline-none"
-                >
-                  <ChevronRight className="w-6 h-6 text-white" />
-                </button>
-              </div>
-
-              {/* Mobile Arrows - below Slider */}
-              <div className="flex justify-center gap-4 mt-6 xl:hidden">
-                <button
-                  ref={discoverPrev}
-                  className="bg-btn shadow-lg rounded-full p-3 focus:outline-none"
-                >
-                  <ChevronLeft className="w-5 h-5 text-white" />
-                </button>
-                <button
-                  ref={discoverNext}
-                  className="bg-btn shadow-lg rounded-full p-3 focus:outline-none"
-                >
-                  <ChevronRight className="w-5 h-5 text-white" />
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/*  Category section */}
-      <section className="py-5 bg-soft-gold">
+      {/* === Featured Brands Section === */}
+      <section id="brands-section" className="md:py-20 py-10">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-2  md:grid-cols-4 gap-3 sm:gap-6  md:gap-10">
-            {sampleCategories.map((c) => (
-              <article
-                key={c.id}
-                className="relative rounded-2xl overflow-hidden bg-[var(--dark-sea-green)]"
-                aria-labelledby={`cat-${c.id}`}
-              >
-                {/* Top logo area */}
-                <div className="pt-6 pb-2 flex justify-center items-end">
-                  <img
-                    src="assets/images/border.png"
-                    className="h-15 w-20 pb-5"
-                  ></img>
-                  <div className="relative w-full h-24 sm:h-30 xl:h-40">
-                    <Image
-                      src={c.logoSrc}
-                      alt={`${c.title} logo`}
-                      fill
-                      className="object-contain object-center"
-                    />
-                  </div>
-                  <img
-                    src="assets/images/border.png"
-                    className="h-15 w-20  pb-5"
-                  ></img>
-                </div>
+          <div className="pb-0 sm:pb-4">
+            <div className="flex items-center justify-center">
+              <hr className="flex-1 border-t border-gray mx-4 hidden sm:block" />
+              <h2 className="sec-title text-center mb-12">Featured Brands</h2>
+              <hr className="flex-1 border-t border-gray mx-4 hidden sm:block" />
+            </div>
+          </div>
 
-                {/* Title */}
-                <h3
-                  id={`cat-${c.id}`}
-                  className="text-center text-xl  md:text-3xl !4xl:text-[40px] font-semibold text-[var(--dark-green)] tracking-wide"
-                >
-                  {c.title}
-                </h3>
-
-                {/* Product visuals */}
-                <div className="flex items-center justify-center gap-3  px-2 py-3 md:px-4 md:py-6">
-                  {c.productSrcs.slice(0, 3).map((p, idx) => (
-                    <div
-                      key={idx}
-                      className="relative w-full h-30 sm:h-40 xl:h-60"
-                    >
-                      <Image
-                        src={p}
-                        alt={`${c.title} product ${idx + 1}`}
-                        fill
-                        className="object-contain object-center"
-                      />
-                    </div>
-                  ))}
-                </div>
-
-                {/* Shop All button */}
-                <div className="px-4 pb-6 flex justify-center">
-                  <a
-                    href={c.href ?? "#"}
-                    className=" text-xs  4xl:text-xl uppercase bg-white/90 border text-btn border-btn px-4 py-2 rounded-md shadow-sm hover:bg-white transition"
-                    aria-label={`Shop all ${c.title}`}
+          {/* Filters */}
+          <div className="flex flex-wrap justify-center gap-4 mb-12 relative">
+            {Object.keys(filters).map((filter) => {
+              const key = filter as FilterKey;
+              return (
+                <div key={filter} className="relative">
+                  <button
+                    type="button"
+                    onClick={() => toggleDropdown(key)}
+                    className="relative text-base  md:text-lg 4xl:!text-xl inline-flex items-center bg-white border rounded-md border-btn px-4 py-2 cursor-pointer shadow-sm text-btn hover:bg-gray-100 focus:outline-none"
                   >
-                    Shop All
-                  </a>
-                </div>
+                    <span className="mr-2">{filter}</span>
+                    <ChevronDown size={18} />
+                  </button>
 
-                {/* Decorative side stripe */}
-                <div className="pointer-events-none absolute left-0 top-0 h-full w-3 flex flex-col justify-center gap-2 opacity-60">
-                  <span className="block w-2 h-10 border-btn rounded-r-md mx-0"></span>
+                  {openDropdown === key && (
+                    <ul className="absolute top-full left-0 w-40 bg-white border border-gray shadow-md mt-1 z-20 rounded-md text-sm md:text-base 4xl:!text-lg ">
+                      {filters[key].map((option, idx) => (
+                        <li
+                          key={idx}
+                          className="px-4 py-2 hover:bg-gray-100 text-black rounded-md cursor-pointer"
+                          onClick={() => setOpenDropdown(null)}
+                        >
+                          {option}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
-              </article>
+              );
+            })}
+          </div>
+
+          {/* Brands Grid */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 md:gap-6">
+            {brands.map((brand, index) => (
+              <Link
+                key={index}
+                href={brand.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="brand-card relative group aspect-square overflow-hidden shadow-md bg-white cursor-pointer"
+              >
+                <Image
+                  src={brand.image}
+                  alt={`Brand ${index + 1}`}
+                  width={300}
+                  height={300}
+                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
+                  unoptimized // because images are local
+                />
+
+                <div
+                  className={`absolute inset-0 flex items-center justify-center transition-opacity duration-1000 ease-in-out
+                    ${
+                      isSmallScreen
+                        ? visibleCards.includes(index)
+                          ? "opacity-100"
+                          : "opacity-0"
+                        : "opacity-0 group-hover:opacity-100"
+                    }`}
+                  style={{ background: "rgba(201, 155, 43, 0.8)" }}
+                >
+                  <Image
+                    src={brand.logo}
+                    alt={`Logo ${index + 1}`}
+                    width={200}
+                    height={60}
+                    className="max-w-[70%] max-h-[70%] object-contain drop-shadow-sm transition-all duration-1000 ease-in-out"
+                    unoptimized
+                  />
+                </div>
+              </Link>
             ))}
           </div>
         </div>
       </section>
-
-      {/* image box section */}
-      <section className="py-5 bg-soft-gold">
-        <div className="container">
-          <div className="grid grid-cols-2 xl:gap-10 md:gap-6 gap-4">
-            <div className="rounded-lg overflow-hidden">
-              <img
-                src="assets/images/brand_box1.png"
-                className="h-auto w-full"
-                alt="Brand Box 1"
-              />
-            </div>
-            <div className="rounded-lg overflow-hidden">
-              <img
-                src="assets/images/brand_box2.png"
-                className="h-auto w-full"
-                alt="Brand Box 2"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-    </>
+    </div>
   );
 }
