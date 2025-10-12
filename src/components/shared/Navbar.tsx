@@ -24,7 +24,7 @@ const menuLinksRight: MenuLink[] = [
     { name: "B2B Shop", href: "#" },
     { name: "Career", href: "career" },
     { name: "News & Events", href: "news-events" },
-    { name: "Contact Us", href: "#" },
+    { name: "Contact Us", href: "contact-us" },
 ];
 
 export default function Navbar() {
