@@ -1,6 +1,7 @@
 import JoinSaksham from "@/components/career/JoinSaksham";
 import BelongStats from "@/components/shared/BelongState";
 import Image from "next/image";
+import Link from "next/link";
 import React from "react";
 
 export default function Career() {
@@ -22,9 +23,9 @@ export default function Career() {
             </p>
           </div>
           <div className="mt-8 flex justify-center">
-            <a href="" className="site_btn border-2 hover:border-btn ">
+            <Link href="" className="site_btn border-2 hover:border-btn ">
               Search Open Role
-            </a>
+            </Link>
           </div>
         </div>
       </section>
@@ -114,7 +115,7 @@ export default function Career() {
                     </p>
 
                     <div className="mt-6">
-                      <a
+                      <Link
                         href="#"
                         className="inline-flex items-center gap-2 rounded-md border border-btn bg-off-white hover:shadow-md  px-5 py-3 4xl:!px-6 4xl:!py-4 text-sm md:text-base 4xl:!text-xl font-medium text-btn transition"
                         aria-label="Learn more about Shaksham"
@@ -136,7 +137,7 @@ export default function Career() {
                             d="M9 5l7 7-7 7"
                           />
                         </svg>
-                      </a>
+                      </Link>
                     </div>
                   </div>
                 </div>
@@ -163,7 +164,7 @@ export default function Career() {
                       </p>
 
                       <div className="mt-6">
-                        <a
+                        <Link
                           href="#"
                           className="inline-flex items-center gap-2 rounded-md border border-btn bg-off-white hover:shadow-md  px-5 py-3 4xl:!px-6 4xl:!py-4 text-sm md:text-base 4xl:!text-xl font-medium text-btn transition"
                           aria-label="Learn more about Shaksham"
@@ -185,7 +186,7 @@ export default function Career() {
                               d="M9 5l7 7-7 7"
                             />
                           </svg>
-                        </a>
+                        </Link>
                       </div>
                     </div>
                   </div>
@@ -212,7 +213,7 @@ export default function Career() {
                         </p>
 
                         <div className="mt-6">
-                          <a
+                          <Link
                             href="#"
                             className="inline-flex items-center gap-2 rounded-md border border-btn bg-off-white hover:shadow-md  px-5 py-3 4xl:!px-6 4xl:!py-4 text-sm md:text-base 4xl:!text-xl font-medium text-btn transition"
                             aria-label="Learn more about Shaksham"
@@ -234,7 +235,7 @@ export default function Career() {
                                 d="M9 5l7 7-7 7"
                               />
                             </svg>
-                          </a>
+                          </Link>
                         </div>
                       </div>
                     </div>
@@ -267,7 +268,7 @@ export default function Career() {
                     </p>
 
                     <div className="mt-6">
-                      <a
+                      <Link
                         href="#"
                         className="inline-flex items-center gap-2 rounded-md border border-btn bg-off-white hover:shadow-md  px-5 py-3 4xl:!px-6 4xl:!py-4 text-sm md:text-base 4xl:!text-xl font-medium text-btn transition"
                         aria-label="Learn more about Shaksham"
@@ -291,7 +292,7 @@ export default function Career() {
                             d="M9 5l7 7-7 7"
                           />
                         </svg>
-                      </a>
+                      </Link>
                     </div>
                   </div>
                 </div>
@@ -320,7 +321,7 @@ export default function Career() {
                       </p>
 
                       <div className="mt-6">
-                        <a
+                        <Link
                           href="#"
                           className="inline-flex items-center gap-2 rounded-md border border-btn bg-off-white hover:shadow-md  px-5 py-3 4xl:!px-6 4xl:!py-4 text-sm md:text-base 4xl:!text-xl font-medium text-btn transition"
                           aria-label="Learn more about Shaksham"
@@ -344,7 +345,7 @@ export default function Career() {
                               d="M9 5l7 7-7 7"
                             />
                           </svg>
-                        </a>
+                        </Link>
                       </div>
                     </div>
                   </div>
@@ -371,7 +372,7 @@ export default function Career() {
                         </p>
 
                         <div className="mt-6">
-                          <a
+                          <Link
                             href="#"
                             className="inline-flex items-center gap-2 rounded-md border border-btn bg-off-white hover:shadow-md  px-5 py-3 4xl:!px-6 4xl:!py-4 text-sm md:text-base 4xl:!text-xl font-medium text-btn transition"
                             aria-label="Learn more about Shaksham"
@@ -393,7 +394,7 @@ export default function Career() {
                                 d="M9 5l7 7-7 7"
                               />
                             </svg>
-                          </a>
+                          </Link>
                         </div>
                       </div>
                     </div>

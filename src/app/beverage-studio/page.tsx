@@ -1,3 +1,4 @@
+import Link from "next/link";
 import React from "react";
 
 type GalleryItem = {
@@ -53,9 +54,9 @@ const BeverageStudio = () => {
               </p>
 
               <div className="mt-6">
-                <a href="#" className="site_btn">
+                <Link href="#" className="site_btn">
                   Book a Session
-                </a>
+                </Link>
               </div>
             </div>
           </div>
@@ -221,7 +222,7 @@ const BeverageStudio = () => {
                       id="time"
                       name="time"
                       type="time"
-                        placeholder="time"
+                      placeholder="time"
                       className="w-full px-4 py-3 rounded-md border   border-gray bg-white text-base 4xl:!text-lg focus:outline-none"
                     />
                   </div>
@@ -290,9 +291,9 @@ const BeverageStudio = () => {
               </p>
 
               <div className="mt-8 flex justify-center">
-                <a href="/book">
-                  <a className="site_btn">Book Now</a>
-                </a>
+                <Link href="/book" className="site_btn">
+                  Book Now
+                </Link>
               </div>
             </div>
           </div>

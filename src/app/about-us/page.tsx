@@ -1,4 +1,6 @@
+
 import Image from "next/image";
+import Link from "next/link";
 import React from "react";
 
 type CoreItem = {
@@ -95,9 +97,9 @@ export default function AboutUs() {
             </p>
           </div>
           <div className="text-center">
-            <a className="site_btn hover:border-btn border-2" href="#">
+            <Link className="site_btn hover:border-btn border-2" href="#">
               Join Our Team
-            </a>
+            </Link>
           </div>
 
           <div className=" pt-8 md:pt-15">

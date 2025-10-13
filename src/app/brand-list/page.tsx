@@ -23,12 +23,12 @@ const brands: Brand[] = [
   {
     image: "/assets/images/brand(1).png",
     logo: "/assets/images/loreto_logo.png",
-    link: "",
+    link: "brand-list/index.tsx",
   },
   {
     image: "/assets/images/brand(2).jpg",
     logo: "/assets/images/loreto_logo.png",
-    link: "https://example.com/brand2",
+    link: "brand-list/index.tsx",
   },
   {
     image: "/assets/images/brand(3).jpg",

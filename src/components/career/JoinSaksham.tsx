@@ -7,6 +7,7 @@ import { Pagination, Autoplay, Keyboard } from "swiper/modules";
 
 import "swiper/css";
 import "swiper/css/pagination";
+import { Link } from "lucide-react";
 
 type Slide = {
   id: number;
@@ -89,7 +90,7 @@ export default function JoinSaksham({
               slidesPerView={1}
               spaceBetween={20}
               loop={true}
-              loopedSlides={slides.length}
+            loopAdditionalSlides={slides.length}
               centeredSlides={false}
               pagination={{ el: ".custom-fraction", type: "fraction" }}
               keyboard={{ enabled: true }}
@@ -144,7 +145,7 @@ export default function JoinSaksham({
                           )}
                           {s.cta && (
                             <div className="mt-4">
-                              <a
+                              <Link
                                 className="inline-flex items-center gap-2 border border-btn px-4 py-2 text-base font-medium text-btn"
                                 href={s.cta.href}
                               >
@@ -158,7 +159,7 @@ export default function JoinSaksham({
                                 >
                                   <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
                                 </svg>
-                              </a>
+                              </Link>
                             </div>
                           )}
                         </div>

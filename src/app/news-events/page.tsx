@@ -1,5 +1,6 @@
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 
 interface EventItem {
   id: string | number;
@@ -212,12 +213,12 @@ export default function NewsEvents() {
                   </div>
 
                   <div className="mt-auto">
-                    <a
+                    <Link
                       href={ev.href ?? "#"}
                       className="inline-block bg-btn text-white px-4 py-2 rounded text-base md:text-lg font-medium hover:shadow-md transition"
                     >
                       Read More
-                    </a>
+                    </Link>
                   </div>
                 </div>
               </article>
@@ -271,12 +272,12 @@ export default function NewsEvents() {
                   </div>
 
                   <div className="mt-auto">
-                    <a
+                    <Link
                       href={launch.href ?? "#"}
                       className="inline-block bg-btn text-white px-4 py-2 rounded text-base md:text-lg font-medium hover:shadow-md transition"
                     >
                       Read More
-                    </a>
+                    </Link>
                   </div>
                 </div>
               </article>
@@ -328,12 +329,12 @@ export default function NewsEvents() {
                     )}
 
                     <div className="mt-4 md:mt-8">
-                      <a
+                      <Link
                         href={item.href ?? "#"}
                         className="site_btn hover:border-btn border-2"
                       >
                         View Gallery
-                      </a>
+                      </Link>
                     </div>
                   </div>
 

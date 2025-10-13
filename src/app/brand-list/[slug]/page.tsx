@@ -557,13 +557,13 @@ export default function BrandList() {
                 </div>
 
                 <div className="px-4 pb-6 flex justify-center">
-                  <a
+                  <Link
                     href={c.href ?? "#"}
                     className="text-xs 4xl:text-xl uppercase bg-white/90 border text-btn border-btn px-4 py-2 rounded-md shadow-sm hover:bg-white transition"
                     aria-label={`Shop all ${c.title}`}
                   >
                     Shop All
-                  </a>
+                  </Link>
                 </div>
 
                 <div className="pointer-events-none absolute left-0 top-0 h-full w-3 flex flex-col justify-center gap-2 opacity-60">
