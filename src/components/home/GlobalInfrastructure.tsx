@@ -7,7 +7,7 @@ import React from "react";
 // interface GlobalCard {
 //   title: string;
 //   button: string;
-//   img: string;
+//   img: string;`
 //   link: string;
 //   size: string;
 // }

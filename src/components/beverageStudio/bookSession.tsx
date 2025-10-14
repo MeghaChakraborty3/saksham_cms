@@ -1,9 +1,19 @@
-import { BeverageSection } from '@/app/beverage-studio/page';
-import Image from 'next/image';
-import React from 'react';
+"use client";
+import React, { useEffect, useState } from "react";
+import { fetchDistributorNetworkDetails, submitDistributorNetwork } from "@/services/distributor.service";
 
-export default function Gallery({ data }: { data: BeverageSection | undefined }) {
-    if (!data) return null;
+interface Field {
+    label: string;
+    name: string;
+    type: string;
+    placeholder?: string;
+    required?: boolean;
+    options?: any;
+}
+
+
+export default function BookSession({ uid }: { uid: string }) {
+
 
 
 

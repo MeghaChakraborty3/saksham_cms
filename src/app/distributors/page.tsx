@@ -3,6 +3,8 @@ import React from "react";
 import { fetchDistributorData, fetchSingleTestimonial } from "@/services/distributor.service";
 import ClientTestimonial from "@/components/distributors/clientTestimonial"; // ✅ Capitalized
 import PartnerWithUs from "@/components/distributors/partnerWithUs"; // ✅ Capitalized
+import DistributorNetwork from "@/components/distributors/distributorNetwork";
+import OurCatalogue from "@/components/distributors/catalogue";
 
 interface PageData {
   title?: string;
@@ -46,7 +48,6 @@ export interface DistributorSection {
     title: string;
   }[];
 }
-
 interface DistributorResponse {
   pagedata?: PageData;
   pageItemdataWithSubsection?: DistributorSection[];
@@ -83,12 +84,11 @@ export default async function Distributors() {
   }
 
   const partnerWithUsData = distributorSectionData.find((i) => i.slug === "why-partner-with-us-2");
-  console.log(partnerWithUsData, "partnerData")
+
 
   try {
     const response = await fetchSingleTestimonial("c033808a-6ae5-47a8-b53c-9bb57909688b");
     testimonialData = response?.singleTestimonialData ?? [];
-    console.log("Fetched testimonial data:", testimonialData);
   } catch (error) {
     console.error("Error fetching testimonial data:", error);
   }
@@ -121,9 +121,10 @@ export default async function Distributors() {
       </section>
 
       {/* ✅ Testimonial section */}
+      <OurCatalogue uid="c71bcefa-97fc-47f2-8485-4156c54d4380" />
       {testimonialData.length > 0 && <ClientTestimonial data={testimonialData} />}
-
       {partnerWithUsData && <PartnerWithUs data={partnerWithUsData} />}
+      <DistributorNetwork uid="76fc7a52-9ad5-4a0f-ae22-8e204074da67" />
 
     </>
   );

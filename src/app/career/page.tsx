@@ -1,3 +1,6 @@
+import JoinSaksham from "@/components/career/JoinSaksham";
+import BelongStats from "@/components/shared/BelongState";
+import Image from "next/image";
 import React from "react";
 
 export default function Career() {
@@ -5,13 +8,13 @@ export default function Career() {
     <>
       {/* herro section */}
 
-      <section className="bg-soft-gold  md:py-20 py-10">
+      <section className="bg-soft-gold py-10 md:py-20 ">
         <div className="container">
           <div className="max-w-4xl mx-auto text-center">
             <h1 className="sec-title">
               Join the Team Creating Flavourful Impact.
             </h1>
-            <p className="sec-details pt-10">
+            <p className="sec-details pt-4 md:pt-10">
               At Saksham, we’re more than a company—we’re crafting India’s first
               Gourmet Food & Beverage platform where you can dream bigger,
               innovate freely, grow as a team, and be the true recipe behind our
@@ -26,16 +29,17 @@ export default function Career() {
         </div>
       </section>
 
+      {/* join section */}
+      <JoinSaksham />
+
       {/* career section */}
 
-      <section className="bg-soft-gold  py-10">
+      <section className="bg-soft-gold  py-5 md:py-10">
         <div className="container mx-auto px-6">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-semibold text-secondary tracking-wide">
-            Wherever You Are In Your Career
-          </h2>
-          <div className="grid lg:grid-cols-12 gap-8 items-start pt-15 md:pt-10">
+          <h2 className="sec-title">Wherever You Are In Your Career</h2>
+          <div className="grid lg:grid-cols-12 gap-10 items-start  mt-4 md:mt-8 4xl:!mt-15">
             <div className="lg:col-span-7">
-              <ul className="mt-10 space-y-4">
+              <ul className=" mt-4 md:mt-10 space-y-2 md:space-y-4">
                 <li className="text-lg md:text-lg 4xl:!text-22 font-medium text-black">
                   Early Career Professionals
                 </li>
@@ -58,7 +62,7 @@ export default function Career() {
               </p>
 
               <div className="mt-6 w-full">
-                <img
+                <Image
                   src="/assets/images/career_about.jpg"
                   alt="People collaborating over coffee and laptops"
                   width={900}
@@ -71,16 +75,16 @@ export default function Career() {
         </div>
       </section>
 
-      <section className="bg-[#f7efe5] py-16 md:py-24">
+      {/* belong section */}
+      <section className=" bg-soft-gold py-5 md:py-10">
         <div className="container mx-auto px-6 lg:px-12">
           <div className="max-w-4xl">
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-semibold text-secondary tracking-wide">
-              Emotional & Mental
-            </h2>
-
-            <p className="mt-4 text-lg md:text-lg 4xl:!text-22 font-medium text-black">
-              We care for your well-being with continuous support for mental
-              health, balance, and overall wellness.
+            <h2 className="sec-title">You Belong at Shaksham</h2>
+            <p className="sec-details">
+              Every individual brings a unique story, talent, and perspective.
+              At Shaksham, we nurture an environment where everyone feels
+              respected, valued, and empowered to grow—because together, we
+              thrive as one team.
             </p>
           </div>
 
@@ -89,19 +93,21 @@ export default function Career() {
             {/* Block 1 (image left, text right) */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
               <div className="lg:col-span-5  ">
-                <div className="flex flex-col gap-10">
+                <div className="flex flex-col gap-4 md:gap-10">
                   <div>
-                    <img
+                    <Image
                       src="/assets/images/shakshaym-career.jpg"
                       alt="Community"
+                      width={900}
+                      height={600}
                       className="object-cover w-full h-150"
                     />
                   </div>
                   <div>
-                    <h3 className="mt-3 text-xl md:text-2xl font-semibold text-black">
+                    <h3 className=" text-xl md:text-2xl font-semibold text-black">
                       Connected
                     </h3>
-                    <p className="mt-3 text-light-dark text-lg md:text-xl leading-relaxed">
+                    <p className="mt-3 text-light-dark text-lg 4xl:!text-xl leading-relaxed">
                       We believe in building genuine bonds—fostering trust,
                       teamwork, and a sense of belonging for everyone at
                       Shaksham.
@@ -110,7 +116,7 @@ export default function Career() {
                     <div className="mt-6">
                       <a
                         href="#"
-                        className="inline-flex items-center gap-2 rounded-md border border-btn bg-off-white hover:shadow-md  px-6 py-4 text-sm md:text-base 4xl:!text-xl font-medium text-btn transition"
+                        className="inline-flex items-center gap-2 rounded-md border border-btn bg-off-white hover:shadow-md  px-5 py-3 4xl:!px-6 4xl:!py-4 text-sm md:text-base 4xl:!text-xl font-medium text-btn transition"
                         aria-label="Learn more about Shaksham"
                       >
                         <span className="leading-none">Learn more</span>
@@ -137,20 +143,20 @@ export default function Career() {
               </div>
 
               <div className="lg:col-span-7 ">
-                <div className="flex flex-col gap-50">
-                  <div className="flex flex-col gap-10">
+                <div className="flex flex-col gap-10 md:gap-30 4xl!:gap-50">
+                  <div className="flex flex-col gap-4 md:gap-10">
                     <div>
                       <img
                         src="/assets/images/shakshaym-career.jpg"
                         alt="Community"
-                        className="object-cover w-full h-70"
+                        className="object-cover w-full h-70 4xl:!h-100"
                       />
                     </div>
                     <div>
-                      <h3 className="mt-3 text-xl md:text-2xl font-medium text-black">
+                      <h3 className="text-xl md:text-2xl font-medium text-black">
                         Join a Supportive Team
                       </h3>
-                      <p className="mt-3 text-light-dark text-lg md:text-xl leading-relaxed">
+                      <p className="mt-3 text-light-dark text-base sm:text-lg 4xl:!text-xl leading-relaxed">
                         Our collaborative environment ensures everyone has a
                         voice and space to grow. We celebrate diverse
                         perspectives and encourage continuous learning.
@@ -159,7 +165,7 @@ export default function Career() {
                       <div className="mt-6">
                         <a
                           href="#"
-                          className="inline-flex items-center gap-2 rounded-md border border-btn bg-off-white hover:shadow-md  px-6 py-4 text-sm md:text-base 4xl:!text-xl font-medium text-btn transition"
+                          className="inline-flex items-center gap-2 rounded-md border border-btn bg-off-white hover:shadow-md  px-5 py-3 4xl:!px-6 4xl:!py-4 text-sm md:text-base 4xl:!text-xl font-medium text-btn transition"
                           aria-label="Learn more about Shaksham"
                         >
                           <span className="leading-none">Learn more</span>
@@ -185,19 +191,21 @@ export default function Career() {
                   </div>
 
                   <div>
-                    <div className="flex flex-col gap-10">
+                    <div className="flex flex-col gap-4 md:gap-10">
                       <div>
-                        <img
+                        <Image
                           src="/assets/images/shakshaym-career.jpg"
                           alt="Community"
-                          className="object-cover w-full h-70"
+                          width={900}
+                          height={600}
+                          className="object-cover w-full h-70 4xl:!h-100"
                         />
                       </div>
                       <div className="">
-                        <h3 className="mt-3 text-xl md:text-2xl font-medium text-black">
+                        <h3 className=" text-xl md:text-2xl font-medium text-black">
                           Physical
                         </h3>
-                        <p className="mt-3 text-light-dark text-lg md:text-xl leading-relaxed">
+                        <p className="mt-3 text-light-dark text-base sm:text-lg 4xl:!text-xl leading-relaxed">
                           We promote a healthy lifestyle with initiatives that
                           nurture your strength, energy, and overall physical
                           well-being.
@@ -206,7 +214,7 @@ export default function Career() {
                         <div className="mt-6">
                           <a
                             href="#"
-                            className="inline-flex items-center gap-2 rounded-md border border-btn bg-off-white hover:shadow-md  px-6 py-4 text-sm md:text-base 4xl:!text-xl font-medium text-btn transition"
+                            className="inline-flex items-center gap-2 rounded-md border border-btn bg-off-white hover:shadow-md  px-5 py-3 4xl:!px-6 4xl:!py-4 text-sm md:text-base 4xl:!text-xl font-medium text-btn transition"
                             aria-label="Learn more about Shaksham"
                           >
                             <span className="leading-none">Learn more</span>
@@ -238,19 +246,21 @@ export default function Career() {
             {/* Block 2 (image left, text right) */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
               <div className="lg:col-span-5  ">
-                <div className="flex flex-col gap-10">
+                <div className="flex flex-col gap-4 md:gap-10">
                   <div>
-                    <img
+                    <Image
                       src="/assets/images/purposful.jpg"
                       alt="Community"
+                      width={900}
+                      height={600}
                       className="object-cover w-full h-150"
                     />
                   </div>
                   <div>
-                    <h3 className="mt-3 text-xl md:text-2xl font-semibold text-black">
+                    <h3 className=" text-xl md:text-2xl font-semibold text-black">
                       Purposeful
                     </h3>
-                    <p className="mt-3 text-light-dark text-lg md:text-xl leading-relaxed">
+                    <p className="mt-3 text-light-dark  text-base sm:text-lg 4xl:!text-xl leading-relaxed">
                       At Saksham, we align every role with a greater
                       purpose—empowering our people, customers, and communities
                       to grow together.
@@ -259,7 +269,7 @@ export default function Career() {
                     <div className="mt-6">
                       <a
                         href="#"
-                        className="inline-flex items-center gap-2 rounded-md border border-btn bg-off-white hover:shadow-md  px-6 py-4 text-sm md:text-base 4xl:!text-xl font-medium text-btn transition"
+                        className="inline-flex items-center gap-2 rounded-md border border-btn bg-off-white hover:shadow-md  px-5 py-3 4xl:!px-6 4xl:!py-4 text-sm md:text-base 4xl:!text-xl font-medium text-btn transition"
                         aria-label="Learn more about Shaksham"
                       >
                         <span className="leading-none">
@@ -288,20 +298,22 @@ export default function Career() {
               </div>
 
               <div className="lg:col-span-7 ">
-                <div className="flex flex-col gap-50">
-                  <div className="flex flex-col gap-10">
+                <div className="flex flex-col  gap-10 md:gap-30 4xl!:gap-50">
+                  <div className="flex flex-col gap-4 md:gap-10">
                     <div>
-                      <img
+                      <Image
                         src="/assets/images/employee.jpg"
                         alt="Community"
-                        className="object-cover w-full h-70"
+                        width={900}
+                        height={600}
+                        className="object-cover w-full h-70 4xl:!h-100"
                       />
                     </div>
                     <div>
-                      <h3 className="mt-3 text-xl md:text-2xl font-medium text-black">
+                      <h3 className=" text-xl md:text-2xl font-medium text-black">
                         Financial
                       </h3>
-                      <p className="mt-3 text-light-dark text-lg md:text-xl leading-relaxed">
+                      <p className="mt-3 text-light-dark text-base sm:text-lg 4xl:!text-xl leading-relaxed">
                         At Saksham, we value your contributions by offering
                         competitive rewards and benefits designed to support
                         your goals and lifestyle.
@@ -310,10 +322,12 @@ export default function Career() {
                       <div className="mt-6">
                         <a
                           href="#"
-                          className="inline-flex items-center gap-2 rounded-md border border-btn bg-off-white hover:shadow-md  px-6 py-4 text-sm md:text-base 4xl:!text-xl font-medium text-btn transition"
+                          className="inline-flex items-center gap-2 rounded-md border border-btn bg-off-white hover:shadow-md  px-5 py-3 4xl:!px-6 4xl:!py-4 text-sm md:text-base 4xl:!text-xl font-medium text-btn transition"
                           aria-label="Learn more about Shaksham"
                         >
-                          <span className="leading-none">Explore learning & development</span>
+                          <span className="leading-none">
+                            Explore learning & development
+                          </span>
 
                           <svg
                             aria-hidden="true"
@@ -336,19 +350,21 @@ export default function Career() {
                   </div>
 
                   <div>
-                    <div className="flex flex-col gap-10">
+                    <div className="flex flex-col gap-4 md:gap-10">
                       <div>
-                        <img
+                        <Image
                           src="/assets/images/financial.jpg"
                           alt="Community"
-                          className="object-cover w-full h-70"
+                          width={900}
+                          height={600}
+                          className="object-cover w-full h-70 4xl:!h-100"
                         />
                       </div>
                       <div className="">
-                        <h3 className="mt-3 text-xl md:text-2xl font-medium text-black">
-                      Financial
+                        <h3 className="text-xl md:text-2xl font-medium text-black">
+                          Financial
                         </h3>
-                        <p className="mt-3 text-light-dark text-lg md:text-xl leading-relaxed">
+                        <p className="mt-3 text-light-dark text-base sm:text-lg 4xl:!text-xl leading-relaxed">
                           We promote a healthy lifestyle with initiatives that
                           nurture your strength, energy, and overall physical
                           well-being.
@@ -357,7 +373,7 @@ export default function Career() {
                         <div className="mt-6">
                           <a
                             href="#"
-                            className="inline-flex items-center gap-2 rounded-md border border-btn bg-off-white hover:shadow-md  px-6 py-4 text-sm md:text-base 4xl:!text-xl font-medium text-btn transition"
+                            className="inline-flex items-center gap-2 rounded-md border border-btn bg-off-white hover:shadow-md  px-5 py-3 4xl:!px-6 4xl:!py-4 text-sm md:text-base 4xl:!text-xl font-medium text-btn transition"
                             aria-label="Learn more about Shaksham"
                           >
                             <span className="leading-none">See benefits</span>
@@ -388,6 +404,9 @@ export default function Career() {
           </div>
         </div>
       </section>
+
+      {/* belong number section */}
+      <BelongStats />
     </>
   );
 }

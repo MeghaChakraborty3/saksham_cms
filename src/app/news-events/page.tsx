@@ -62,6 +62,8 @@ export default async function NewsEvents() {
     const response: NewsEventsResponse = await fetchNewsEventData("2a895445-f9a5-435f-97b0-2f824fbb0511");
     newsEventsPageData = response?.pagedata ?? null;
     newsEventSectionData = response?.pageItemdataWithSubsection ?? [];
+    console.log(newsEventSectionData, "=========subsection data")
+
   } catch (error) {
     console.error("Error fetching distributor data:", error);
   }
@@ -109,11 +111,8 @@ export default async function NewsEvents() {
       {/* news & events */}
       {latestEventData && <LatestEvents data={latestEventData} />}
       {productLaunchData && <ProductLaunch data={productLaunchData} />}
-      {EventData && <Events data={EventData} />}
-
-
-
-
+      {/* {EventData && <Events data={EventData} />} */}
+      {newsEventSectionData && <Events data={newsEventSectionData} />}
       {/* Product Launch Highlights */}
 
     </>

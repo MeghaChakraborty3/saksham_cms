@@ -1,8 +1,10 @@
+
 import Distribution from "@/components/about/Distribution";
 import OurCoreSection from "@/components/about/OurCoreSection";
 import OurNetwork from "@/components/about/OurNetwork";
 import OurTeamSection from "@/components/about/OurTeamSection";
 import { fetchAboutData } from "@/services/about.service";
+import Image from "next/image";
 import React from "react";
 
 interface PageData {
@@ -161,10 +163,12 @@ export default async function AboutUs() {
           </div>
 
           <div className=" pt-8 md:pt-15">
-            <img
+            <Image
               src="/assets/images/our-team.jpg"
               alt="our_team"
-              className="mx-auto border-4 border-btn rounded-3xl"
+              className="mx-auto border-4 border-btn rounded-3xl "
+              height={400}
+              width={600}
             />
           </div>
         </div>

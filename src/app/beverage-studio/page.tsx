@@ -60,7 +60,6 @@ export default async function BeverageStudio() {
     beveragePageData = response?.pagedata ?? null;
     beverageSubsectionData = response?.pageItemdataWithSubsection ?? [];
 
-
   } catch (error) {
     console.error("Error fetching beverage  data:", error);
   }
@@ -114,19 +113,14 @@ export default async function BeverageStudio() {
 
       {aboutStudioData && <AboutStudio data={aboutStudioData} />}
 
-      {galleryData && <Gallery data={galleryData} />}
+      {/* {galleryData && <Gallery data={galleryData} />} */}
+      <Gallery data={beverageSubsectionData} />
+
 
       {beverageExperienceData && <BeverageExperience data={beverageExperienceData} />}
-
-
-
-
-
-
 
       {/* about studio */}
 
     </>
   );
 };
-

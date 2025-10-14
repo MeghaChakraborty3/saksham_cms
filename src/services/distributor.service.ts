@@ -11,3 +11,23 @@ export const fetchSingleTestimonial = async (uid: string) => {
     return response.data
 }
 
+export const fetchDistributorNetworkDetails = async (uid: string) => {
+    const response = await axiosInterceptorInstance.get(`/form/fields/${uid}`);
+    return response.data
+}
+
+export const submitDistributorNetwork = async (uid: string, data: Record<string, any>) => {
+    const response = await axiosInterceptorInstance.post(`/form/submit/${uid}`, data);
+    return response.data;
+};
+
+export const fetchCatalogueDetails = async (uid: string) => {
+    const response = await axiosInterceptorInstance.get(`/form/fields/${uid}`);
+    return response.data
+}
+
+export const submitCatalogue = async (uid: string, data: Record<string, any>) => {
+    const response = await axiosInterceptorInstance.post(`/form/submit/${uid}`, data);
+    return response.data;
+};
+
