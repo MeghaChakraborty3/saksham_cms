@@ -5,6 +5,7 @@ import OurNetwork from "@/components/about/OurNetwork";
 import OurTeamSection from "@/components/about/OurTeamSection";
 import { fetchAboutData } from "@/services/about.service";
 import Image from "next/image";
+import Link from "next/link";
 import React from "react";
 
 interface PageData {
@@ -157,9 +158,9 @@ export default async function AboutUs() {
             </p>
           </div>
           <div className="text-center">
-            <a className="site_btn hover:border-btn border-2" href="#">
+            <Link className="site_btn hover:border-btn border-2" href="#">
               Join Our Team
-            </a>
+            </Link>
           </div>
 
           <div className=" pt-8 md:pt-15">

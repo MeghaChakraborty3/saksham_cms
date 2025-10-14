@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 
 const categories = [
   { id: 1, title: "Home", href: "#" },
@@ -118,7 +119,7 @@ export default function FilterBar() {
                       }, CLOSE_DELAY);
                     }}
                   >
-                    <a
+                    <Link
                       href={cat.href}
                       className="inline-flex items-center text-base 4xl:text-xl px-2 py-2 whitespace-nowrap text-secondary hover:text-black font-medium"
                       onClick={(e) => {
@@ -144,7 +145,7 @@ export default function FilterBar() {
                           />
                         </svg>
                       )}
-                    </a>
+                    </Link>
 
                     {hasItems && (
                       <div
@@ -166,12 +167,12 @@ export default function FilterBar() {
                         <ul className="p-2 max-h-56 overflow-auto">
                           {cat.items!.map((it, i) => (
                             <li key={i}>
-                              <a
+                              <Link
                                 href="#"
                                 className="block px-3 py-2 text-black text-base !4xl:text-lg hover:bg-gray-100 rounded"
                               >
                                 {it}
-                              </a>
+                              </Link>
                             </li>
                           ))}
                         </ul>
@@ -286,7 +287,7 @@ export default function FilterBar() {
                   return (
                     <li key={cat.id} className="py-3">
                       <div className="flex items-center justify-between">
-                        <a
+                        <Link
                           href={cat.href}
                           className="text-base font-medium text-black"
                           onClick={(e) => {
@@ -302,7 +303,7 @@ export default function FilterBar() {
                           }}
                         >
                           {cat.title}
-                        </a>
+                        </Link>
 
                         {hasItems && (
                           <button
@@ -340,7 +341,7 @@ export default function FilterBar() {
                           <ul className="flex flex-col gap-2">
                             {cat.items!.map((it, i) => (
                               <li key={i}>
-                                <a
+                                <Link
                                   href="#"
                                   className="block px-3 py-2 text-sm rounded hover:bg-gray-50"
                                   onClick={() => {
@@ -349,7 +350,7 @@ export default function FilterBar() {
                                   }}
                                 >
                                   {it}
-                                </a>
+                                </Link>
                               </li>
                             ))}
                           </ul>

@@ -1,3 +1,6 @@
+import Gallery from "@/components/beverage-studio/gallery";
+import Image from "next/image";
+import Link from "next/link";
 import React from "react";
 import { fetchBeverageData } from "@/services/beverage.service";
 import AboutStudio from "@/components/beverageStudio/aboutStudio";
@@ -120,7 +123,6 @@ export default async function BeverageStudio() {
       {beverageExperienceData && <BeverageExperience data={beverageExperienceData} />}
 
       {/* about studio */}
-
     </>
   );
 };

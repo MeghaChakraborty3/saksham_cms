@@ -1,12 +1,11 @@
-
 "use client";
-import React, { useEffect, useRef } from "react";
+import React, { useRef, useState, useEffect } from "react";
 import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Pagination, Autoplay, Keyboard } from "swiper/modules";
+import { Autoplay, Keyboard } from "swiper/modules";
 
 import "swiper/css";
-import "swiper/css/pagination";
+import Link from "next/link";
 
 type Slide = {
   id: number;
@@ -54,23 +53,86 @@ export default function JoinSaksham({
   autoPlay?: boolean;
   autoPlayDelay?: number;
 }) {
-  // store swiper instance here
   const swiperRef = useRef<any | null>(null);
+  const [currentIndex, setCurrentIndex] = useState<number>(1);
+  const total = slides.length;
 
-  // helpers to move slides (safe-check instance)
+  const safeStartAutoplay = () => {
+    try {
+      if (swiperRef.current?.autoplay?.start)
+        swiperRef.current.autoplay.start();
+    } catch (e) {}
+  };
+  const safeStopAutoplay = () => {
+    try {
+      if (swiperRef.current?.autoplay?.stop) swiperRef.current.autoplay.stop();
+    } catch (e) {}
+  };
+
+  // Prev with correct wrap-around
   const goPrev = () => {
-    if (swiperRef.current && typeof swiperRef.current.slidePrev === "function") {
-      swiperRef.current.slidePrev();
+    const swiper = swiperRef.current;
+    if (!swiper) return;
+    const real =
+      typeof swiper.realIndex === "number"
+        ? swiper.realIndex
+        : swiper.activeIndex ?? 0;
+    const prevLogical = real - 1;
+    if (prevLogical < 0 && typeof swiper.slideToLoop === "function") {
+      swiper.slideToLoop(total - 1, 700, true);
+    } else {
+      swiper.slidePrev(700);
     }
+    if (autoPlay) safeStartAutoplay();
   };
+
+  // Next with correct wrap-around
   const goNext = () => {
-    if (swiperRef.current && typeof swiperRef.current.slideNext === "function") {
-      swiperRef.current.slideNext();
+    const swiper = swiperRef.current;
+    if (!swiper) return;
+    const real =
+      typeof swiper.realIndex === "number"
+        ? swiper.realIndex
+        : swiper.activeIndex ?? 0;
+    const nextLogical = real + 1;
+    if (nextLogical >= total && typeof swiper.slideToLoop === "function") {
+      swiper.slideToLoop(0, 700, true);
+    } else {
+      swiper.slideNext(700);
     }
+    if (autoPlay) safeStartAutoplay();
   };
+
+  const handleSwiperInit = (swiper: any) => {
+    swiperRef.current = swiper;
+    setCurrentIndex((swiper.realIndex ?? swiper.activeIndex) + 1);
+    if (autoPlay) setTimeout(() => safeStartAutoplay(), 50);
+  };
+
+  const handleSlideChange = (swiper: any) => {
+    setCurrentIndex((swiper.realIndex ?? swiper.activeIndex) + 1);
+    if (autoPlay) setTimeout(() => safeStartAutoplay(), 20);
+  };
+
+  // safety: ensure autoplay runs
+  useEffect(() => {
+    if (!autoPlay) {
+      safeStopAutoplay();
+      return;
+    }
+    safeStartAutoplay();
+    const checker = setInterval(() => {
+      if (!swiperRef.current) return;
+      const running = !!(
+        swiperRef.current.autoplay && swiperRef.current.autoplay.running
+      );
+      if (!running) safeStartAutoplay();
+    }, 2000);
+    return () => clearInterval(checker);
+  }, [autoPlay]);
 
   return (
-    <section className="py-12 md:py-16 bg-soft-gold">
+    <section className="py-5 md:py-20 bg-soft-gold">
       <div className="container">
         <div className="max-w-4xl pb-8 md:pb-12">
           <h2 className="sec-title">Why Join Saksham?</h2>
@@ -81,71 +143,76 @@ export default function JoinSaksham({
         </div>
 
         <div className="relative">
-          {/* Show next slide partially */}
+          {/* show next slide partially */}
           <div className="overflow-visible rounded-sm">
             <Swiper
-              modules={[Pagination, Autoplay, Keyboard]}
-              onSwiper={(s) => (swiperRef.current = s)}
+              modules={[Autoplay, Keyboard]}
+              onSwiper={handleSwiperInit}
+              onSlideChange={handleSlideChange}
               slidesPerView={1}
-              spaceBetween={20}
+              slidesPerGroup={1}
+              spaceBetween={0}
               loop={true}
-              loopedSlides={slides.length}
+              // modern loop clones
+              loopAdditionalSlides={slides.length}
               centeredSlides={false}
-              pagination={{ el: ".custom-fraction", type: "fraction" }}
               keyboard={{ enabled: true }}
               autoplay={
                 autoPlay
                   ? {
                       delay: autoPlayDelay,
                       disableOnInteraction: false,
-                      pauseOnMouseEnter: true,
+                      pauseOnMouseEnter: false,
+                      waitForTransition: false,
                     }
                   : false
               }
+              speed={700}
+              allowTouchMove={true}
+              grabCursor={true}
               breakpoints={{
                 1024: {
                   slidesPerView: 1.5,
                   spaceBetween: 32,
                 },
               }}
+              observer={true}
+              observeParents={true}
+              watchSlidesProgress={true}
+              watchOverflow={true}
             >
               {slides.map((s) => (
                 <SwiperSlide key={s.id} className="auto-slide">
-                  <div className="w-full shadow-sm">
+                  <div className="w-full ">
                     <div className="flex flex-col lg:flex-row items-stretch gap-6">
-                      {/* Image section */}
-                      <div className="w-full overflow-hidden shadow-sm">
+                      <div className="w-full overflow-hidden ">
                         <div className="relative w-full h-[220px] sm:h-[260px] md:h-[320px] lg:h-[420px]">
                           <Image
                             src={s.leftImage}
                             alt={s.title ?? ""}
                             fill
-                            style={{
-                              objectFit: "cover",
-                              objectPosition: "center",
-                            }}
+                            className="object-cover object-center"
                             sizes="(max-width: 1024px) 100vw, 66vw"
                           />
                         </div>
                       </div>
 
-                      {/* Text section */}
                       <div className="w-full flex items-center">
-                        <div className="max-w-md px-4 lg:px-0">
+                        <div className="max-w-md lg:px-6">
                           {s.title && (
                             <h3 className="mt-3 text-xl md:text-2xl font-semibold text-black">
                               {s.title}
                             </h3>
                           )}
                           {s.copy && (
-                            <p className="mt-3 text-sm md:text-base text-gray-700">
+                            <p className="mt-3 text-base md:text-lg text-drakgray">
                               {s.copy}
                             </p>
                           )}
                           {s.cta && (
                             <div className="mt-4">
-                              <a
-                                className="inline-flex items-center gap-2 border border-btn px-4 py-2 text-base font-medium text-btn"
+                              <Link
+                                className="inline-flex items-center gap-2 rounded-md border border-btn px-4 py-2 text-base font-medium text-btn"
                                 href={s.cta.href}
                               >
                                 {s.cta.label}
@@ -156,9 +223,13 @@ export default function JoinSaksham({
                                   stroke="currentColor"
                                   strokeWidth="1.6"
                                 >
-                                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                                  <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    d="M9 5l7 7-7 7"
+                                  />
                                 </svg>
-                              </a>
+                              </Link>
                             </div>
                           )}
                         </div>
@@ -170,80 +241,99 @@ export default function JoinSaksham({
             </Swiper>
           </div>
 
-          {/* Desktop arrows: right side */}
-          <div className="hidden md:flex absolute left-3/6 -bottom-20 transform -translate-y-1/2 items-center gap-3 z-20">
+          {/* Fraction + Arrows centered below */}
+          <div className="hidden md:flex absolute left-1/2 -bottom-16 transform -translate-x-1/2 items-center gap-3 z-20">
             <button
               onClick={goPrev}
               aria-label="Previous slide"
-              className="inline-flex items-center justify-center w-10 h-10 bg-btn text-white shadow-sm hover:brightness-95"
+              className="flex items-center justify-center w-10 h-12 bg-btn text-white shadow-sm hover:brightness-95 transition-all cursor-pointer"
             >
-              <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M15 18l-6-6 6-6" />
+              <svg
+                className="w-4 h-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M15 18l-6-6 6-6"
+                />
               </svg>
             </button>
 
-            <div className="custom-fraction text-sm text-black font-medium" />
+            <div className="min-w-[44px] text-sm md:text-base font-medium text-black text-center">
+              {currentIndex} / {total}
+            </div>
 
             <button
               onClick={goNext}
               aria-label="Next slide"
-              className="inline-flex items-center justify-center w-10 h-10 bg-btn text-white shadow-sm hover:brightness-95"
+              className="flex items-center justify-center w-10 h-12 bg-btn text-white shadow-sm hover:brightness-95 transition-all cursor-pointer"
             >
-              <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M9 18l6-6-6-6" />
+              <svg
+                className="w-4 h-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M9 18l6-6-6-6"
+                />
               </svg>
             </button>
           </div>
 
-          {/* Mobile arrows: center bottom */}
+          {/* Mobile arrows */}
           <div className="md:hidden mt-6 flex items-center justify-center gap-4">
             <button
               onClick={goPrev}
               aria-label="Previous slide"
-              className="inline-flex items-center justify-center w-9 h-9 bg-btn text-white shadow-sm"
+              className="inline-flex items-center justify-center w-9 h-9 bg-btn text-white shadow-sm cursor-pointer"
             >
-              <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M15 18l-6-6 6-6" />
+              <svg
+                className="w-4 h-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M15 18l-6-6 6-6"
+                />
               </svg>
             </button>
 
-            <div className="custom-fraction text-sm text-black font-medium" />
+            <div className="min-w-[44px] text-sm font-medium text-black text-center">
+              {currentIndex} / {total}
+            </div>
 
             <button
               onClick={goNext}
               aria-label="Next slide"
-              className="inline-flex items-center justify-center w-9 h-9 rounded-md bg-btn text-white shadow-sm"
+              className="inline-flex items-center justify-center w-9 h-9 bg-btn text-white shadow-sm cursor-pointer"
             >
-              <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M9 18l6-6-6-6" />
+              <svg
+                className="w-4 h-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M9 18l6-6-6-6"
+                />
               </svg>
             </button>
           </div>
-
-          <style jsx>{`
-            :global(.swiper-slide) {
-              display: flex;
-              align-items: stretch;
-              transition: transform 300ms ease;
-            }
-
-            :global(.auto-slide > div) {
-              width: 100%;
-            }
-
-            :global(.swiper-wrapper) {
-              align-items: stretch;
-            }
-
-            :global(.custom-fraction) {
-              min-width: 56px;
-              text-align: center;
-            }
-
-            .overflow-visible :global(.swiper-wrapper) {
-              overflow: visible;
-            }
-          `}</style>
         </div>
       </div>
     </section>

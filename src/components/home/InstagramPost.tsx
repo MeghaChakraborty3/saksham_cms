@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import { HomeSection } from '@/app/page';
 import { Instagram } from 'lucide-react';
@@ -14,7 +14,7 @@ interface Post {
 }
 
 interface PostProps {
-   data: HomeSection | undefined;
+  data: HomeSection | undefined;
 }
 
 const InstagramPost = ({ data }: PostProps) => {
@@ -28,7 +28,7 @@ const InstagramPost = ({ data }: PostProps) => {
       const urlMatch = item.description?.replace(/\s+/g, ' ').match(/<p[^>]*>(https?:\/\/[^\s<]+)<\/p>/i);
       const link = urlMatch ? urlMatch[1].trim() : 'https://instagram.com';
 
-    
+
       const src = item.image ? item.image.trim() : '/assets/images/placeholder.jpg';
 
       return {
@@ -42,7 +42,7 @@ const InstagramPost = ({ data }: PostProps) => {
 
   // Intersection Observer for mobile stagger effect
   useEffect(() => {
-     const elements = refs.current;
+    const elements = refs.current;
 
     const observer = new IntersectionObserver(
       (entries) => {
