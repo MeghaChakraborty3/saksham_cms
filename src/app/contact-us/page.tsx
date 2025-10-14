@@ -64,7 +64,7 @@ export default function ContactSection() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7">
-              <div className="w-full  overflow-hidden shadow-sm border border-gray h-50 md:h-[520px]">
+              <div className="w-full overflow-hidden shadow-sm border border-gray h-50 sm:h-80 lg:h-[570px]">
                 {/* Replace src with your Google Maps embed URL */}
                 <iframe
                   title="Saksham Location"
@@ -78,10 +78,10 @@ export default function ContactSection() {
             </div>
 
             {/* RIGHT: Contact Form (takes 5/12) */}
-            <div className="lg:col-span-5">
+            <div className="lg:col-span-5 lg:h-[570px] bg-white shadow-lg">
               <form
                 onSubmit={handleSubmit}
-                className="bg-white shadow-lg  p-8 md:p-10 space-y-6"
+                className="  p-8 md:p-10 space-y-6"
               >
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>

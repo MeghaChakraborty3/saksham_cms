@@ -101,7 +101,7 @@ export default function Career() {
                       alt="Community"
                       width={900}
                       height={600}
-                      className="object-cover w-full h-150"
+                      className="object-cover w-full h-70 md:h-100 4xl:!h-150"
                     />
                   </div>
                   <div>
@@ -144,7 +144,7 @@ export default function Career() {
               </div>
 
               <div className="lg:col-span-7 ">
-                <div className="flex flex-col gap-10 md:gap-30 4xl!:gap-50">
+                <div className="flex flex-col gap-10 lg:gap-30 4xl!:gap-50">
                   <div className="flex flex-col gap-4 md:gap-10">
                     <div>
                       <img
@@ -254,7 +254,7 @@ export default function Career() {
                       alt="Community"
                       width={900}
                       height={600}
-                      className="object-cover w-full h-150"
+                      className="object-cover w-full h-70 md:h-100 4xl:!h-150"
                     />
                   </div>
                   <div>
@@ -299,7 +299,7 @@ export default function Career() {
               </div>
 
               <div className="lg:col-span-7 ">
-                <div className="flex flex-col  gap-10 md:gap-30 4xl!:gap-50">
+                <div className="flex flex-col  gap-10 lg:gap-30 4xl!:gap-50">
                   <div className="flex flex-col gap-4 md:gap-10">
                     <div>
                       <Image

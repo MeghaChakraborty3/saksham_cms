@@ -49,7 +49,7 @@ export default function Navbar() {
           </div>
 
           {/* Desktop menu: RIGHT-aligned */}
-          <ul className="hidden lg:flex items-center gap-6 text-secondary ml-auto">
+          <ul className="hidden lg:flex items-center gap-4 xl:gap-6 text-secondary ml-auto">
             {combinedLinks.map((link) => (
               <li
                 key={link.name}

@@ -1,44 +1,19 @@
+import Gallery from "@/components/beverage-studio/gallery";
+import Image from "next/image";
 import Link from "next/link";
 import React from "react";
-
-type GalleryItem = {
-  src: string;
-  alt?: string;
-  title: string;
-};
-
-const items: GalleryItem[] = [
-  {
-    src: "assets/images/gallery(1).jpg",
-    alt: "Mixology",
-    title: "Mixology Training",
-  },
-  {
-    src: "assets/images/gallery(2).png",
-    alt: "Product Innovation",
-    title: "Product Innovation",
-  },
-  {
-    src: "assets/images/gallery(3).jpg",
-    alt: "Tasting Session",
-    title: "Tasting Session",
-  },
-  {
-    src: "assets/images/gallery(4).jpg",
-    alt: "Live Demonstrations",
-    title: "Live Demonstrations",
-  },
-];
 
 const BeverageStudio = () => {
   return (
     <>
       {/* hero section */}
       <section className="relative w-full h-[400px] md:h-[480px] lg:h-[500px] overflow-hidden">
-        <img
+        <Image
           src="/assets/images/beverage-banner.png"
           alt="Beverage Studio"
           className="absolute inset-0 w-full h-full object-cover"
+          height={500}
+          width={600}
         />
 
         <div className="absolute inset-0 bg-black/60" />
@@ -64,7 +39,7 @@ const BeverageStudio = () => {
       </section>
 
       {/* about studio */}
-      <section className="md:py-20 py-10 bg-soft-gold">
+      <section className="md:py-20 py-10 bg-white">
         <div className="container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             {/* Left column: heading + text */}
@@ -83,7 +58,7 @@ const BeverageStudio = () => {
             <div className="lg:col-span-5">
               <div className="w-full max-w-lg ml-auto">
                 <div className="overflow-hidden shadow-lg border border-black/5">
-                  <img
+                  <Image
                     src="/assets/images/about-stduio.jpg"
                     alt="Studio image"
                     width={900}
@@ -98,42 +73,7 @@ const BeverageStudio = () => {
       </section>
 
       {/* gallery section */}
-      <section className=" py-10 md:py-20 bg-soft-gold">
-        <div className="container mx-auto px-4">
-          <div className="pb-8 md:pb-12 text-center">
-            <h2 className="sec-title">Gallery</h2>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-3 md:gap-6">
-            {items.map((it, idx) => (
-              <article
-                key={idx}
-                className="group border-2 border-btn rounded-sm bg-white"
-              >
-                <div
-                  className="overflow-hidden  "
-                  style={{ background: "#f8f3ec" }}
-                >
-                  <div className="relative h-56 sm:h-64 md:h-80  4xl:!h-100">
-                    <img
-                      src={it.src}
-                      alt={it.alt ?? it.title}
-                      className="object-cover w-full h-full border-b-2 border-btn"
-                      loading="lazy"
-                    />
-                  </div>
-
-                  <div className="bg-white px-3 py-3 border-t border-btn text-center">
-                    <span className="text-base  md:text-lg  4xl:!text-2xl font-semibold text-black tracking-wide">
-                      {it.title}
-                    </span>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Gallery />
 
       {/* booking a sesion section */}
       <section className="md:py-20 py-10 bg-white">
