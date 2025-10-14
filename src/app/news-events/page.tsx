@@ -21,7 +21,7 @@ const SAMPLE_EVENTS: EventItem[] = [
     location: "New Delhi",
     date: "2025-03-09",
     imageSrc: "/assets/images/event-1.jpg",
-    href: "#",
+    href: "/news-events/1",
   },
   {
     id: 2,

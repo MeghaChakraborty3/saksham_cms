@@ -18,7 +18,7 @@ const menuLinksLeft: MenuLink[] = [
 ];
 
 const menuLinksRight: MenuLink[] = [
-  { name: "B2B Shop", href: "#" },
+  { name: "B2B Shop", href: "/newss-events" },
   { name: "Career", href: "career" },
   { name: "News & Events", href: "news-events" },
   { name: "Contact Us", href: "contact-us" },

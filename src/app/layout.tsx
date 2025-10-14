@@ -6,6 +6,9 @@ import Footer from "@/components/shared/Footer";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
+import "@fortawesome/fontawesome-svg-core/styles.css"; // only import once in app
+import { config } from "@fortawesome/fontawesome-svg-core";
+config.autoAddCss = false; // prevent fontawesome from adding CSS automatically
 
 const prompt = Prompt({
   subsets: ["latin"],
