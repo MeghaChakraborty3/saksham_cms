@@ -5,7 +5,7 @@ import { Pagination } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/pagination';
 import Image from 'next/image';
-import { HomeSection } from '@/app/page';
+import { HomeSection } from '@/types/home.type';
 
 interface BrandProps {
   data: HomeSection | undefined;

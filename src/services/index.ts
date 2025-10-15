@@ -14,7 +14,7 @@ const axiosInterceptorInstance = axios.create({
   },
 });
 
-axiosInterceptorInstance.interceptors.request.use((config) => {
+axiosInterceptorInstance.interceptors.request.use((config: any) => {
   const timeStamp = Math.floor(Date.now());
   const body = { timestamp: timeStamp };
 

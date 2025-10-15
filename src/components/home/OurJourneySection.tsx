@@ -1,6 +1,6 @@
 'use client';
 
-import { HomeSection } from '@/app/page';
+import { HomeSection } from '@/types/home.type';
 import React, { useRef, useEffect, useState } from 'react';
 
 interface JourneyStat {
@@ -66,27 +66,27 @@ const OurJourneySection = ({ data }: JourneyProps) => {
   const ref = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState<boolean>(false);
 
-  
+
   const stats: JourneyStat[] = React.useMemo(() => {
     if (!data?.subsections?.length) return [];
 
     return data.subsections.map((item) => {
-      
+
       const match = item.description?.match(/<p[^>]*>(\d+)<\/p>/i);
       const value = match ? parseInt(match[1], 10) : 0;
 
       return {
         value,
-        label: item.title, 
+        label: item.title,
       };
     });
   }, [data]);
 
-  
+
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => setInView(entry.isIntersecting),
-      { threshold: 0.5 } 
+      { threshold: 0.5 }
     );
 
     const currentRef = ref.current;

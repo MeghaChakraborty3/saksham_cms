@@ -147,7 +147,7 @@ export default function Career() {
                 <div className="flex flex-col gap-10 lg:gap-30 4xl!:gap-50">
                   <div className="flex flex-col gap-4 md:gap-10">
                     <div>
-                      <img
+                      <Image
                         src="/assets/images/shakshaym-career.jpg"
                         alt="Community"
                         className="object-cover w-full h-70 4xl:!h-100"

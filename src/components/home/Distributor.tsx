@@ -1,5 +1,5 @@
 "use client";
-import { HomeSection } from '@/app/page';
+import { HomeSection } from '@/types/home.type';
 import Link from 'next/link'
 import React from 'react'
 

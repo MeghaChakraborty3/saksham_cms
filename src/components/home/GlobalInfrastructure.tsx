@@ -1,5 +1,5 @@
 "use client";
-import { HomeSection } from "@/app/page";
+import { HomeSection } from "@/types/home.type";
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
@@ -7,7 +7,7 @@ import React from "react";
 // interface GlobalCard {
 //   title: string;
 //   button: string;
-//   img: string;
+//   img: string;`
 //   link: string;
 //   size: string;
 // }
