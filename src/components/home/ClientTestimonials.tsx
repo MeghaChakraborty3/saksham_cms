@@ -1,47 +1,22 @@
-'use client';
+"use client";
 
-import React, { useRef, useState } from 'react';
+import { ClientTestimonial } from "@/types/home.type";
+import React, { FC, useEffect, useRef, useState } from "react";
 
-// Define types
-interface Testimonial {
-  name: string;
-  role: string;
-  video: string;
-}
-
-const testimonials: Testimonial[] = [
-  {
-    name: "Rohit Mehra",
-    role: "Head, FreshMart",
-    video: "/assets/images/client(video1).mp4",
-  },
-  {
-    name: "Ananya Verma",
-    role: "Owner, Verma’s Café",
-    video: "/assets/images/client(video2).mp4",
-  },
-  {
-    name: "Karan Malhotra",
-    role: "Manager, UrbanEats",
-    video: "/assets/images/client(video3).mp4",
-  },
-  {
-    name: "Megha Kapoor",
-    role: "Chef, Kapoor Foods",
-    video: "/assets/images/client(video4).mp4",
-  },
-];
-
-const ClientTestimonials = () => {
+const ClientTestimonials: FC<{ data: ClientTestimonial[] }> = ({ data }) => {
   // Refs for video elements
   const videoRefs = useRef<HTMLVideoElement[]>([]);
-  const [playing, setPlaying] = useState<boolean[]>([true, true, true, true]);
+  const [isVisible, setIsVisible] = useState<boolean[]>([]);
+
+  useEffect(() => {
+    setIsVisible(Array(data.length).fill(false));
+  }, [data.length]);
 
   const handleVideoToggle = (idx: number) => {
     const ref = videoRefs.current[idx];
     if (!ref) return;
 
-    if (playing[idx]) {
+    if (isVisible[idx]) {
       ref.pause();
     } else {
       ref.play().catch((err) => {
@@ -49,10 +24,57 @@ const ClientTestimonials = () => {
       });
     }
 
-    setPlaying((prev) =>
+    setIsVisible((prev) =>
       prev.map((value, i) => (i === idx ? !value : value))
     );
   };
+
+  useEffect(() => {
+    videoRefs.current.forEach((video, idx) => {
+      if (video && isVisible[idx]) {
+        video.play().catch((err) => {
+          console.warn("Auto-play failed (muted is required):", err);
+        });
+      }
+    });
+  }, [isVisible]);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const idx = Number(entry.target.getAttribute("data-idx"));
+          if (entry.isIntersecting) {
+            setIsVisible((prev) => {
+              const newState = [...prev];
+              newState[idx] = true;
+              return newState;
+            });
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    videoRefs.current.forEach((video, idx) => {
+      if (video) {
+        video.parentElement?.setAttribute("data-idx", idx.toString());
+        observer.observe(video.parentElement!);
+      }
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      videoRefs.current.forEach((vid) => {
+        if (vid) vid.pause();
+      });
+    };
+  }, []);
+
+  if (data.length === 0) return null;
 
   return (
     <section className="bg-soft-gold py-10 md:py-20">
@@ -65,32 +87,37 @@ const ClientTestimonials = () => {
           </p>
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 lg:gap-4 xl:gap-8">
-          {testimonials.map((t, idx) => (
+          {data.map((t, idx) => (
             <div
               key={idx}
               className="bg-white shadow flex flex-col items-center"
             >
               <div className="relative w-full h-75 sm:h-80 md:h-100 4xl:!h-120">
                 <video
-                   ref={(el) => {
+                  ref={(el) => {
                     videoRefs.current[idx] = el!;
                   }}
-                  src={t.video}
-                  autoPlay
+                  src={t.video_url || "/assets/images/client(video4).mp4"}
+                  autoPlay={isVisible[idx]}
                   loop
                   muted
                   className="w-full h-full object-cover"
+                  preload="metadata"
                 />
                 <button
                   onClick={() => handleVideoToggle(idx)}
                   className="absolute top-2 right-2  hidden  px-3 py-1 rounded-full font-semibold shadow bg-white hover:bg-secondary hover:text-white transition"
                 >
-                  {playing[idx] ? "Pause" : "Play"}
+                  {isVisible[idx] ? "Pause" : "Play"}
                 </button>
               </div>
               <div className="p-4">
-              <h3 className="font-bold text-lg md:text-2xl text-black">{t.name}</h3>
-              <p className="text-darkgray text-base md:text-lg">{t.role}</p>
+                <h3 className="font-bold text-lg md:text-2xl text-black">
+                  {t.client_name}
+                </h3>
+                <p className="text-darkgray text-base md:text-lg">
+                  {t.client_designation}
+                </p>
               </div>
             </div>
           ))}
