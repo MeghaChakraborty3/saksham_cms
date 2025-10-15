@@ -158,9 +158,10 @@ export default function BrandList() {
   }, []);
 
   useEffect(() => {
+    const videoRefCurrent = videoRef.current
     return () => {
-      if (videoRef.current && !videoRef.current.paused)
-        videoRef.current.pause();
+      if (videoRefCurrent && !videoRefCurrent.paused)
+        videoRefCurrent.pause();
     };
   }, []);
 
@@ -320,9 +321,8 @@ export default function BrandList() {
                   e.stopPropagation();
                   togglePlay();
                 }}
-                className={`pointer-events-auto select-none flex items-center justify-center transition-opacity duration-150 ${
-                  controlVisible ? "opacity-100" : "opacity-0"
-                }`}
+                className={`pointer-events-auto select-none flex items-center justify-center transition-opacity duration-150 ${controlVisible ? "opacity-100" : "opacity-0"
+                  }`}
               >
                 <div
                   style={{

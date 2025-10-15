@@ -5,25 +5,44 @@ import Image from "next/image";
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { fetchBrandList } from "@/services/brands.service";
+interface Brand {
+    slug: string;
+    name: string;
+    image: string;
+    logo?: string;
+    city?: string;
+    category_json?: { name: string }[];
+    [key: string]: any; // keep other dynamic fields
+}
+
+interface Filters {
+    Category: string[];
+    Location: string[];
+}
+
+interface SelectedFilters {
+    Category: string | null;
+    Location: string | null;
+}
 
 export default function BrandListFilterWise() {
-    const [brands, setBrands] = useState([]);
-    const [filteredBrands, setFilteredBrands] = useState([]);
-    const [loading, setLoading] = useState(true);
+    const [brands, setBrands] = useState<Brand[]>([]);
+    const [filteredBrands, setFilteredBrands] = useState<Brand[]>([]);
+    const [loading, setLoading] = useState<boolean>(true);
 
-    const [filters, setFilters] = useState({
+    const [filters, setFilters] = useState<Filters>({
         Category: [],
         Location: [],
     });
 
-    const [selectedFilters, setSelectedFilters] = useState({
+    const [selectedFilters, setSelectedFilters] = useState<SelectedFilters>({
         Category: null,
         Location: null,
     });
 
-    const [openDropdown, setOpenDropdown] = useState(null);
-    const [isSmallScreen, setIsSmallScreen] = useState(false);
-    const [visibleCards, setVisibleCards] = useState([]);
+    const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+    const [isSmallScreen, setIsSmallScreen] = useState<boolean>(false);
+    const [visibleCards, setVisibleCards] = useState<number[]>([]);
 
     useEffect(() => {
         const getBrands = async () => {
@@ -31,21 +50,21 @@ export default function BrandListFilterWise() {
                 const res = await fetchBrandList();
                 console.log("Brands response:", res);
 
-                const brandList = res?.brands || res?.brandData || [];
+                const brandList: Brand[] = res?.brands || res?.brandData || [];
 
                 setBrands(brandList);
                 setFilteredBrands(brandList); // initial display
 
                 // 🔹 Derive filter data dynamically
-                const categories = [
+                const categories: string[] = [
                     ...new Set(
-                        brandList.flatMap((b) =>
+                        brandList.flatMap((b: Brand) =>
                             b.category_json?.map((c) => c.name.trim()) || []
                         )
                     ),
                 ];
-                const locations = [
-                    ...new Set(brandList.map((b) => b.city).filter(Boolean)),
+                const locations: string[] | any = [
+                    ...new Set(brandList.map((b) => b.city).filter(Boolean) || []),
                 ];
 
                 setFilters({
@@ -70,8 +89,7 @@ export default function BrandListFilterWise() {
         return () => window.removeEventListener("resize", handleResize);
     }, []);
 
-    // 🔹 When user selects a filter
-    const handleFilterSelect = (type, value) => {
+    const handleFilterSelect = (type: keyof SelectedFilters, value: string) => {
         setSelectedFilters((prev) => ({
             ...prev,
             [type]: prev[type] === value ? null : value, // toggle
@@ -79,28 +97,23 @@ export default function BrandListFilterWise() {
         setOpenDropdown(null);
     };
 
-    // 🔹 Apply filtering logic
     useEffect(() => {
         let filtered = brands;
 
         if (selectedFilters.Category) {
             filtered = filtered.filter((b) =>
-                b.category_json?.some(
-                    (c) => c.name.trim() === selectedFilters.Category
-                )
+                b.category_json?.some((c) => c.name.trim() === selectedFilters.Category)
             );
         }
 
         if (selectedFilters.Location) {
-            filtered = filtered.filter(
-                (b) => b.city === selectedFilters.Location
-            );
+            filtered = filtered.filter((b) => b.city === selectedFilters.Location);
         }
 
         setFilteredBrands(filtered);
     }, [selectedFilters, brands]);
 
-    const toggleDropdown = (key) => {
+    const toggleDropdown = (key: keyof Filters) => {
         setOpenDropdown(openDropdown === key ? null : key);
     };
 
@@ -124,12 +137,12 @@ export default function BrandListFilterWise() {
                         <div key={filterType} className="relative">
                             <button
                                 type="button"
-                                onClick={() => toggleDropdown(filterType)}
+                                onClick={() => toggleDropdown(filterType as keyof Filters)}
                                 className="relative text-base md:text-lg inline-flex items-center bg-white border rounded-md border-btn px-4 py-2 cursor-pointer shadow-sm text-btn hover:bg-gray-100 focus:outline-none"
                             >
                                 <span className="mr-2">
-                                    {selectedFilters[filterType]
-                                        ? `${filterType}: ${selectedFilters[filterType]}`
+                                    {selectedFilters[filterType as keyof SelectedFilters]
+                                        ? `${filterType}: ${selectedFilters[filterType as keyof SelectedFilters]}`
                                         : filterType}
                                 </span>
                                 <ChevronDown size={18} />
@@ -137,14 +150,16 @@ export default function BrandListFilterWise() {
 
                             {openDropdown === filterType && (
                                 <ul className="absolute top-full left-0 w-40 bg-white border border-gray shadow-md mt-1 z-20 rounded-md text-sm md:text-base">
-                                    {filters[filterType].map((option, idx) => (
+                                    {filters[filterType as keyof Filters].map((option, idx) => (
                                         <li
                                             key={idx}
-                                            className={`px-4 py-2 hover:bg-gray-100 text-black rounded-md cursor-pointer ${selectedFilters[filterType] === option
+                                            className={`px-4 py-2 hover:bg-gray-100 text-black rounded-md cursor-pointer ${selectedFilters[filterType as keyof SelectedFilters] === option
                                                 ? "bg-amber-100 font-medium"
                                                 : ""
                                                 }`}
-                                            onClick={() => handleFilterSelect(filterType, option)}
+                                            onClick={() =>
+                                                handleFilterSelect(filterType as keyof SelectedFilters, option)
+                                            }
                                         >
                                             {option}
                                         </li>

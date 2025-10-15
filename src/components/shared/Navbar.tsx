@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
@@ -8,8 +8,9 @@ import { Menu, X } from 'lucide-react';
 
 
 interface MenuLink {
-    id: number;
-    title: string;
+    id?: number;
+    title?: string;
+    name: string;
     href: string;
 }
 
@@ -27,7 +28,7 @@ const menuLinksRight: MenuLink[] = [
     { name: "Contact Us", href: "contact-us" },
 ];
 
-export default function Navbar() {
+export default function Navbar(props: any) {
     const [isOpen, setIsOpen] = useState<boolean>(false);
 
     // Keep original grouping, but render on right for desktop.

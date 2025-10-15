@@ -4,10 +4,10 @@ import Image from "next/image";
 import { NewsEventSection } from "@/app/news-events/page";
 
 export default function LatestEvents({ data }: { data: NewsEventSection | undefined }) {
-    if (!data || !data.subsections?.length) return null;
 
     const [selectedEvent, setSelectedEvent] = useState<any | null>(null);
 
+    if (!data || !data.subsections?.length) return null;
     return (
         <section className="py-10 md:py-20 bg-soft-gold relative">
             <div className="container">

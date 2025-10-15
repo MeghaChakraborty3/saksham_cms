@@ -6,7 +6,6 @@ export default function AboutStudio({ data }: { data: BeverageSection | undefine
 
     return (
         <section className="relative">
-            {/* Background Image */}
             <div className="absolute inset-0">
                 <div
                     className="h-full w-full bg-center bg-cover"

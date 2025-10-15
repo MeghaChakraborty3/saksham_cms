@@ -1,4 +1,7 @@
-import axiosInterceptorInstance from ".";
+import axiosInterceptorInstance from "./index";
+
+type DistributorFormData = Record<string, string | number>;
+
 
 export const fetchDistributorData = async (uid: string) => {
     const response = await axiosInterceptorInstance.get(`/page/fetch-single-page/${uid}`);
@@ -16,7 +19,8 @@ export const fetchDistributorNetworkDetails = async (uid: string) => {
     return response.data
 }
 
-export const submitDistributorNetwork = async (uid: string, data: Record<string, any>) => {
+// export const submitDistributorNetwork = async (uid: string, data: Record<string, any>) => {
+export const submitDistributorNetwork = async (uid: string, data: DistributorFormData) => {
     const response = await axiosInterceptorInstance.post(`/form/submit/${uid}`, data);
     return response.data;
 };

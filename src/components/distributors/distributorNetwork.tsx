@@ -1,7 +1,11 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import { fetchDistributorNetworkDetails, submitDistributorNetwork } from "@/services/distributor.service";
+import {
+    fetchDistributorNetworkDetails,
+    submitDistributorNetwork,
+} from "@/services/distributor.service";
 
+type DistributorFormData = Record<string, string | number>;
 interface Field {
     label: string;
     name: string;
@@ -13,7 +17,8 @@ interface Field {
 
 export default function DistributorNetwork({ uid }: { uid: string }) {
     const [fields, setFields] = useState<Field[]>([]);
-    const [formData, setFormData] = useState<Record<string, any>>({});
+    // const [formData, setFormData] = useState<Record<string, any>>({});
+    const [formData, setFormData] = useState<DistributorFormData>({});
     const [loading, setLoading] = useState(false);
     const [formInfo, setFormInfo] = useState<{ title?: string; description?: string }>({});
 
@@ -49,7 +54,7 @@ export default function DistributorNetwork({ uid }: { uid: string }) {
         try {
             const response = await submitDistributorNetwork(uid, formData);
             alert("Form submitted successfully!");
-            console.log("Submission success:", formData);
+            console.log("Submission success:", response);
             setFormData({});
         } catch (error) {
             console.error("Error submitting distributor form:", error);

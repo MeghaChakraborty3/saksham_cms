@@ -1,6 +1,6 @@
 "use client";
 
-import { HomeSection } from '@/app/page';
+import { HomeSection } from '@/types/home.type';
 import { Instagram } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';

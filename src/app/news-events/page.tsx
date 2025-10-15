@@ -54,13 +54,13 @@ interface NewsEventsResponse {
 }
 
 export default async function NewsEvents() {
-  let newsEventsPageData: PageData | null = null;
+  // let newsEventsPageData: PageData | null = null;
   let newsEventSectionData: NewsEventSection[] = [];
   let banner: BannerItem | null = null;
 
   try {
     const response: NewsEventsResponse = await fetchNewsEventData("2a895445-f9a5-435f-97b0-2f824fbb0511");
-    newsEventsPageData = response?.pagedata ?? null;
+    // newsEventsPageData = response?.pagedata ?? null;
     newsEventSectionData = response?.pageItemdataWithSubsection ?? [];
     console.log(newsEventSectionData, "=========subsection data")
 
@@ -70,7 +70,7 @@ export default async function NewsEvents() {
 
   const latestEventData = newsEventSectionData.find((i) => i.slug === "latest-event-2");
   const productLaunchData = newsEventSectionData.find((i) => i.slug === "product-launch-highlights-2");
-  const EventData = newsEventSectionData.find((i) => i.slug === "latest-events-2");
+  // const EventData = newsEventSectionData.find((i) => i.slug === "latest-events-2");
   // console.log(EventData, "===========eventData");
 
 

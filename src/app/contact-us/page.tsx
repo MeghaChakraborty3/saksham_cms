@@ -2,7 +2,6 @@
 
 import React, { useEffect, useState } from "react";
 import { fetchBannerData, fetchContactDetails, submitContactForm } from "@/services/contactUs.service";
-import axios from "axios";
 
 interface BannerItem {
   id: number;
@@ -81,8 +80,7 @@ export default function ContactSection() {
     try {
       const response = await submitContactForm("ebbce152-342d-4331-bf9b-5178823fb41c", formData);
       if (response?.success) {
-        alert("Message sent successfully!");
-        console.log(formData, "===============")
+        alert("Contact Us Submitted successfully!");
         setFormData(Object.fromEntries(Object.keys(formData).map(key => [key, ""])));
       }
     } catch (error) {

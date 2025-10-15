@@ -1,7 +1,7 @@
 import React from "react";
-import { DistributerSection } from "@/app/beverage-studio/page";
+import { DistributorSection } from "@/app/distributors/page";
 
-export default function PartnerWithUs({ data }: { data: DistributerSection | undefined }) {
+export default function PartnerWithUs({ data }: { data: DistributorSection | undefined }) {
     if (!data) return null;
     const car = data.subsections || [];
 

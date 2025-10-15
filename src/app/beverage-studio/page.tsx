@@ -1,11 +1,11 @@
-import Gallery from "@/components/beverage-studio/gallery";
-import Image from "next/image";
-import Link from "next/link";
+// import Gallery from "@/components/beverage-studio/gallery";
+
 import React from "react";
 import { fetchBeverageData } from "@/services/beverage.service";
 import AboutStudio from "@/components/beverageStudio/aboutStudio";
 import BeverageExperience from "@/components/beverageStudio/beverageExperience";
 import Gallery from "@/components/beverageStudio/gallery";
+import BookSession from "@/components/beverageStudio/bookSession";
 
 interface PageData {
   title?: string;
@@ -68,10 +68,11 @@ export default async function BeverageStudio() {
   }
 
 
+
+
   const aboutStudioData = beverageSubsectionData.find((i) => i.slug === "about-the-studio-2");
-  const galleryData = beverageSubsectionData.find((i) => i.slug === "gallery-2");
+  // const galleryData = beverageSubsectionData.find((i) => i.slug === "gallery-2");
   const beverageExperienceData = beverageSubsectionData.find((i) => i.slug === "join-the-beverage-experience-2");
-  // console.log("🎨 Gallery Data:", galleryData);
 
   return (
     <>
@@ -106,7 +107,6 @@ export default async function BeverageStudio() {
                 <a href="#" className="site_btn">
                   {/* {beveragePageData?.cta || ''} */}
                   Book a Session
-
                 </a>
               </div>
             </div>
@@ -115,12 +115,11 @@ export default async function BeverageStudio() {
       </section>
 
       {aboutStudioData && <AboutStudio data={aboutStudioData} />}
-
       {/* {galleryData && <Gallery data={galleryData} />} */}
       <Gallery data={beverageSubsectionData} />
-
-
       {beverageExperienceData && <BeverageExperience data={beverageExperienceData} />}
+      <BookSession uid="71b5ea1d-cfcd-4c2f-b3bd-30f672cf4743" />
+
 
       {/* about studio */}
     </>

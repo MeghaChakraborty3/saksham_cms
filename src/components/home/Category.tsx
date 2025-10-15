@@ -1,11 +1,10 @@
 "use client";
 
-import { HomeSection } from "@/app/page";
+import { HomeSection } from "@/types/home.type";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import "swiper/css";
 import "swiper/css/pagination";
-
 
 
 interface CategoryProps {

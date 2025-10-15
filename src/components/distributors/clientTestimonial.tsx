@@ -1,12 +1,11 @@
 "use client";
 
-import React, { useRef, useState } from "react";
-import { ClientTestimonial } from "@/app/distributors/page"; // import type from your page
+import React, { useRef, useState } from "react";// import type from your page
 
 export default function ClientTestimonialSection({
     data,
 }: {
-    data: ClientTestimonial | undefined;
+    data: any;
 }) {
     const videoRef = useRef<HTMLVideoElement | null>(null);
     const [isPlaying, setIsPlaying] = useState(false);

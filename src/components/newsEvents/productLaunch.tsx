@@ -4,10 +4,11 @@ import Image from "next/image";
 import { NewsEventSection } from "@/app/news-events/page";
 
 export default function ProductLaunch({ data }: { data: NewsEventSection | undefined }) {
+    const [selectedLaunch, setSelectedLaunch] = useState<any | null>(null);
+
     if (!data || !data.subsections?.length) return null;
 
     // Popup state
-    const [selectedLaunch, setSelectedLaunch] = useState<any | null>(null);
 
     return (
         <section className="py-10 md:py-20">

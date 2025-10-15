@@ -4,10 +4,19 @@ import React, { useEffect, useState } from "react";
 import { fetchBannerData, fetchBrandList } from "@/services/brands.service";
 import BrandList from "@/components/brands/brandList";
 
+interface BannerItem {
+  id: string;
+  title: string;
+  desktopImage: string;
+  mobileImage?: string | null;
+  description?: string;
+  content?: string;
+}
 
 export default function FeaturedBrandList() {
-  const [banner, setBanner] = useState(null);
-  const [brands, setBrands] = useState([]);
+  // const [banner, setBanner] = useState(null);
+  const [banner, setBanner] = useState<BannerItem | null>(null);
+  // const [brands, setBrands] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -23,8 +32,8 @@ export default function FeaturedBrandList() {
         }
 
         const brandRes = await fetchBrandList();
-        console.log(brandRes, "==============response");
-        setBrands(brandRes?.brandData || []); // Adjust key based on your actual API
+        // console.log(brandRes, "==============response");
+        // setBrands(brandRes?.brandData || []); // Adjust key based on your actual API
       } catch (error) {
         console.error("Error fetching data:", error);
       } finally {

@@ -4,8 +4,7 @@ import OurCoreSection from "@/components/about/OurCoreSection";
 import OurNetwork from "@/components/about/OurNetwork";
 import OurTeamSection from "@/components/about/OurTeamSection";
 import { fetchAboutData } from "@/services/about.service";
-import Image from "next/image";
-import Link from "next/link";
+
 import React from "react";
 
 interface PageData {
