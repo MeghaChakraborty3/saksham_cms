@@ -1,16 +1,8 @@
-<<<<<<< HEAD
-=======
-
->>>>>>> 9adaa2beb063aa7fceeca2466416ecf36a42a314
 import Distribution from "@/components/about/Distribution";
 import OurCoreSection from "@/components/about/OurCoreSection";
 import OurNetwork from "@/components/about/OurNetwork";
 import OurTeamSection from "@/components/about/OurTeamSection";
 import { fetchAboutData } from "@/services/about.service";
-<<<<<<< HEAD
-=======
-
->>>>>>> 9adaa2beb063aa7fceeca2466416ecf36a42a314
 import React from "react";
 
 interface PageData {

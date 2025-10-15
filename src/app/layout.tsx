@@ -3,12 +3,9 @@ import { Prompt } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/shared/Navbar";
 import Footer from "@/components/shared/Footer";
-<<<<<<< HEAD
-=======
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
->>>>>>> 9adaa2beb063aa7fceeca2466416ecf36a42a314
 import { fetchFooterData, fetchLeftMenuData, fetchRightMenuData } from "@/services/home.service";
 import { fetchLogoImage } from "@/services/home.service";
 
@@ -68,11 +65,7 @@ export default async function RootLayout({
       <body
         className={`${prompt.variable} antialiased`}
       >
-<<<<<<< HEAD
-        <Navbar leftMenu={leftMenuItems} rightMenu={rightMenuItems} logoUrl={logoData?.value}/>
-=======
         <Navbar leftMenu={leftMenuItems} rightMenu={rightMenuItems} logoUrl={logoData?.value} />
->>>>>>> 9adaa2beb063aa7fceeca2466416ecf36a42a314
         {children}
         <Footer data={footerData} />
       </body>
