@@ -130,7 +130,7 @@ export default async function Distributors() {
   try {
     const uid = "c71bcefa-97fc-47f2-8485-4156c54d4380" // 🔄 changed from catalogueId → uid
     const response = await fetchCatalogueDetails(uid);
-    console.log(response, "===========responsse");
+    // console.log(response, "===========responsse");
 
     if (response?.success && response?.form) {
       catalogueData = {
@@ -147,7 +147,7 @@ export default async function Distributors() {
   return (
     <>
       {/* Banner Section */}
-      <section
+      {/* <section
         className="h-60 md:h-100 relative bg-cover bg-center"
         style={{
           backgroundImage: `url(${distributorPageData?.cover_image_url ?? "/assets/images/about_us_banner.png"})`,
@@ -166,7 +166,43 @@ export default async function Distributors() {
             />
           </div>
         </div>
+      </section> */}
+
+      <section
+        className="h-60 md:h-100 relative bg-cover bg-center"
+        style={{
+          backgroundImage: `url(${distributorPageData?.cover_image_url ??
+            "/assets/images/Distributors-banner.jpg"
+            })`,
+          backgroundPosition: "center",
+          backgroundSize: "cover",
+        }}
+        aria-label="Distributors banner"
+      >
+        {/* Overlay */}
+        <div className="absolute inset-0 bg-black/60 z-0" />
+
+        {/* Container */}
+        <div className="container h-full">
+          <div className="h-full relative z-10 flex flex-col items-center justify-center text-center text-white">
+            {/* Title */}
+            <h1 className="page-m-title">
+              {distributorPageData?.title || "Distributors"}
+            </h1>
+
+            {/* Description */}
+            <p
+              className="mt-4 text-sm sm:text-lg md:text-xl 4xl:text-2xl tracking-normal font-light leading-relaxed"
+              dangerouslySetInnerHTML={{
+                __html:
+                  distributorPageData?.description ||
+                  "Partner with Saksham to bring premium food & beverage brands across India.",
+              }}
+            />
+          </div>
+        </div>
       </section>
+
 
       {/* ✅ Pass server action to client component */}
       {catalogueData && (

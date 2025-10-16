@@ -25,28 +25,61 @@ interface Props {
 export default function OurCatalogue({ data, action }: Props) {
     const [loading, setLoading] = useState(false);
     const [message, setMessage] = useState<string | null>(null);
+    const [showPopup, setShowPopup] = useState(false); // ✅ Added for popup
+
+
+    // const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    //     e.preventDefault();
+    //     setLoading(true);
+    //     setMessage(null);
+
+    //     const formData = new FormData(e.currentTarget);
+    //     formData.append("uid", String(data.uid));
+
+    //     // console.log("🟡 Submitting Catalogue Form...");
+    //     // console.log("Form UID:", data.uid);
+
+    //     // console.log("📦 FormData entries being submitted:");
+    //     // for (const [key, value] of formData.entries()) {
+    //     //     console.log(`${key}:`, value);
+    //     // }
+
+    //     try {
+    //         const res = await action(formData);
+    //         console.log("🟢 Response from server action:", res);
+    //         setMessage(res.message);
+    //         if (res.success) {
+    //             e.currentTarget.reset();
+    //             setShowPopup(true);
+    //             setTimeout(() => setShowPopup(false), 3000);
+    //         }
+    //     } catch (error) {
+    //         console.error("🔴 Error submitting form:", error);
+    //         setMessage("Something went wrong.");
+    //     } finally {
+    //         setLoading(false);
+    //     }
+    // };
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         setLoading(true);
         setMessage(null);
 
-        const formData = new FormData(e.currentTarget);
+        const formElement = e.currentTarget; // ✅ save reference before async
+        const formData = new FormData(formElement);
         formData.append("uid", String(data.uid));
-
-        // console.log("🟡 Submitting Catalogue Form...");
-        // console.log("Form UID:", data.uid);
-
-        // console.log("📦 FormData entries being submitted:");
-        // for (const [key, value] of formData.entries()) {
-        //     console.log(`${key}:`, value);
-        // }
 
         try {
             const res = await action(formData);
             console.log("🟢 Response from server action:", res);
             setMessage(res.message);
-            alert("form submitted successfully")
+
+            if (res.success) {
+                formElement.reset();
+                setShowPopup(true);
+                setTimeout(() => setShowPopup(false), 3000);
+            }
         } catch (error) {
             console.error("🔴 Error submitting form:", error);
             setMessage("Something went wrong.");
@@ -105,7 +138,19 @@ export default function OurCatalogue({ data, action }: Props) {
                         </div>
                     </div>
                 </div>
-            </div>
+            </div> {showPopup && (
+                <div className="fixed inset-0 flex items-center justify-center backdrop-blur-sm bg-white/30 z-50">
+                    <div className="bg-white rounded-lg shadow-lg p-6 w-[90%] sm:w-[400px] text-center">
+                        <div className="text-green-500 text-5xl mb-4">✓</div>
+                        <h3 className="text-xl font-semibold mb-2">
+                            Form Submitted Successfully!
+                        </h3>
+                        <p className="text-gray-600 text-sm">
+                            Thank you for your interest in our catalogue.
+                        </p>
+                    </div>
+                </div>
+            )}
         </section>
     );
 }
