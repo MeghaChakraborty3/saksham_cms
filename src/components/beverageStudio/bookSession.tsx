@@ -15,6 +15,8 @@ export default function TestingSession({ uid }: { uid: string }) {
     const [formInfo, setFormInfo] = useState<{ title?: string; description?: string }>({});
     const [formData, setFormData] = useState<Record<string, any>>({});
     const [loading, setLoading] = useState(false);
+    const [showPopup, setShowPopup] = useState(false);
+
 
     useEffect(() => {
         const getFormFields = async () => {
@@ -44,8 +46,9 @@ export default function TestingSession({ uid }: { uid: string }) {
         setLoading(true);
         try {
             await submitTestingSessionDetails(uid, formData);
-            alert("Form submitted successfully!");
             setFormData({});
+            setShowPopup(true);
+            setTimeout(() => setShowPopup(false), 3000);
         } catch (error) {
             console.error("Error submitting form:", error);
             alert("Failed to submit form");
@@ -165,7 +168,19 @@ export default function TestingSession({ uid }: { uid: string }) {
                         </div>
                     </form>
                 </div>
-            </div>
+            </div> {showPopup && (
+                <div className="fixed inset-0 flex items-center justify-center backdrop-blur-sm bg-white/30 z-50">
+                    <div className="bg-white rounded-lg shadow-lg p-6 w-[90%] sm:w-[400px] text-center">
+                        <div className="text-green-500 text-5xl mb-4">✓</div>
+                        <h3 className="text-xl font-semibold mb-2">
+                            Form Submitted Successfully!
+                        </h3>
+                        <p className="text-gray-600 text-sm">
+                            Thank you for joining our Tasting Session.
+                        </p>
+                    </div>
+                </div>
+            )}
         </section>
     );
 }

@@ -27,6 +27,7 @@ export default function ContactSection() {
   const [formData, setFormData] = useState<Record<string, string>>({});
   const [formInfo, setFormInfo] = useState<{ title: string; description: string } | null>(null);
   const [loading, setLoading] = useState(false);
+  const [showPopup, setShowPopup] = useState(false);
 
   // 🔹 Fetch Banner & Form Fields
   useEffect(() => {
@@ -80,8 +81,15 @@ export default function ContactSection() {
     try {
       const response = await submitContactForm("ebbce152-342d-4331-bf9b-5178823fb41c", formData);
       if (response?.success) {
-        alert("Contact Us Submitted successfully!");
-        setFormData(Object.fromEntries(Object.keys(formData).map(key => [key, ""])));
+        // alert("Contact Us Submitted successfully!");
+        // setFormData(Object.fromEntries(Object.keys(formData).map(key => [key, ""])));
+        if (response?.success) {
+          setShowPopup(true); // ✅ Show popup
+          setFormData(
+            Object.fromEntries(Object.keys(formData).map((key) => [key, ""]))
+          );
+          setTimeout(() => setShowPopup(false), 3000); // Auto close popup after 3s
+        }
       }
     } catch (error) {
       console.error("Error submitting contact form:", error);
@@ -199,10 +207,42 @@ export default function ContactSection() {
                   </button>
                 </div>
               </form>
+
+              {/* Success Popup */}
+              {showPopup && (
+                <div className="fixed inset-0 flex items-center justify-center bg-black/50 z-50">
+                  <div className="bg-white rounded-lg shadow-lg p-8 text-center animate-fadeIn">
+                    <div className="text-green-600 text-5xl mb-3">✓</div>
+                    <h3 className="text-xl font-semibold mb-2">
+                      Contact Form Submitted!
+                    </h3>
+                    <p className="text-gray-600">
+                      Thank you for reaching out. We’ll get back to you soon.
+                    </p>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         </div>
       </section>
+
+      {/* 🔹 Popup Animation */}
+      <style jsx>{`
+        @keyframes fadeIn {
+          from {
+            opacity: 0;
+            transform: scale(0.95);
+          }
+          to {
+            opacity: 1;
+            transform: scale(1);
+          }
+        }
+        .animate-fadeIn {
+          animation: fadeIn 0.3s ease-out forwards;
+        }
+      `}</style>
     </>
   );
 }
