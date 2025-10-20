@@ -13,6 +13,7 @@ interface PageData {
 }
 
 export interface Subsection {
+  slug: number;
   id: number;
   title: string;
   description: string;

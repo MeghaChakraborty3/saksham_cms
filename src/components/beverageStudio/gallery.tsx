@@ -80,10 +80,10 @@ export default function Gallery({ data }: GalleryProps) {
         setSelectedVariantMap((m) => ({ ...m, [activeIndex]: prev }));
     }, [activeIndex, activeVariant, getVariantsForIndex]);
 
-    const chooseVariantForActiveItem = (variantIdx: number) => {
-        setSelectedVariantMap((m) => ({ ...m, [activeIndex]: variantIdx }));
-        setActiveVariant(variantIdx);
-    };
+    // const chooseVariantForActiveItem = (variantIdx: number) => {
+    //     setSelectedVariantMap((m) => ({ ...m, [activeIndex]: variantIdx }));
+    //     setActiveVariant(variantIdx);
+    // };
 
     // --- KEYBOARD EVENTS ---
     useEffect(() => {
@@ -206,7 +206,7 @@ export default function Gallery({ data }: GalleryProps) {
                                 </div>
 
                                 {/* Right: Thumbnails */}
-                                <div className="md:w-70">
+                                {/* <div className="md:w-70">
                                     <div className="mb-3">
                                         <h4 className="font-medium text-lg">{activeItem.title}</h4>
                                     </div>
@@ -249,7 +249,51 @@ export default function Gallery({ data }: GalleryProps) {
                                                 ))}
                                         </div>
                                     </div>
+                                </div> */}
+
+                                <div className="md:w-70">
+                                    <div className="mb-3">
+                                        <h4 className="font-medium text-lg">{activeItem.title}</h4>
+                                    </div>
+
+                                    <div className="mt-4">
+                                        <p className="text-sm font-semibold mb-2">More Images</p>
+                                        <div className="grid grid-cols-3 gap-2 overflow-y-auto h-[15vh] sm:h-[25vh] lg:h-[45vh]">
+                                            {activeItem.subsections && activeItem.subsections.length > 0 ? (
+                                                activeItem.subsections.map((sub, si) => (
+                                                    <div
+                                                        key={si}
+                                                        className="flex-shrink-0 w-20 h-20 rounded-md overflow-hidden border border-gray-200 bg-white"
+                                                    >
+                                                        <Image
+                                                            src={sub.image || "/assets/images/default-gallery.jpg"}
+                                                            alt={sub.title || `subsection ${si + 1}`}
+                                                            width={80}
+                                                            height={80}
+                                                            className="w-full h-full object-cover"
+                                                        />
+                                                    </div>
+                                                ))
+                                            ) : (
+                                                variants.map((v, vi) => (
+                                                    <div
+                                                        key={vi}
+                                                        className="flex-shrink-0 w-20 h-20 rounded-md overflow-hidden border border-gray-200 bg-white"
+                                                    >
+                                                        <Image
+                                                            src={v.src || "/assets/images/default-gallery.jpg"}
+                                                            alt={v.label || `variant ${vi + 1}`}
+                                                            width={80}
+                                                            height={80}
+                                                            className="w-full h-full object-cover"
+                                                        />
+                                                    </div>
+                                                ))
+                                            )}
+                                        </div>
+                                    </div>
                                 </div>
+
                             </div>
                         </div>
                     </div>

@@ -1,79 +1,17 @@
 import React from "react";
+// import { ClientTestimonial, Subsection, DistributorSection, PageData } from 
+// "@/types/distributor.type";
+
 import {
   fetchDistributorData,
   fetchSingleTestimonial,
   fetchCatalogueDetails,
   submitCatalogue,
 } from "@/services/distributor.service";
-import ClientTestimonial from "@/components/distributors/clientTestimonial";
+import ClientTestimonialPage from "@/components/distributors/clientTestimonial";
 import PartnerWithUs from "@/components/distributors/partnerWithUs";
 import DistributorNetwork from "@/components/distributors/distributorNetwork";
 import OurCatalogue from "@/components/distributors/catalogue";
-
-
-interface PageData {
-  title?: string;
-  description?: string;
-  cover_image_url?: string;
-  cta: string;
-}
-
-export interface Subsection {
-  id: number;
-  title: string;
-  description: string;
-  image: string;
-}
-
-export interface DistributorSection {
-  id: number;
-  website_id: number;
-  page_id: number;
-  sequence: number;
-  title: string;
-  shortDescription: string;
-  longDescription: string;
-  image: string;
-  tumbImage: string | null;
-  bannerImage: string | null;
-  file: string | null;
-  slug: string;
-  metaTitle: string;
-  metaKeyword: string;
-  metaDescription: string;
-  status: "active" | "inactive";
-  createdAt: string;
-  updatedAt: string;
-  cta: string;
-  subsections: Subsection[];
-
-  galleryItems?: {
-    src: string;
-    alt?: string;
-    title: string;
-  }[];
-}
-interface DistributorResponse {
-  pagedata?: PageData;
-  pageItemdataWithSubsection?: DistributorSection[];
-}
-
-export interface ClientTestimonial {
-  client_designation: string;
-  client_name: string;
-  company_name: string;
-  content: string;
-  cta: string;
-  excerpt: string;
-  image_url: string | null;
-  sequence: number;
-  slug: string;
-  status: "active" | "inactive";
-  title: string;
-  uuid: string;
-  video_url: string | null;
-  website_id: number;
-}
 
 
 
@@ -126,9 +64,9 @@ export default async function Distributors() {
     console.error("Error fetching testimonial data:", error);
   }
 
-  // ✅ Fetch Catalogue data (Server-side)
+  // Fetch Catalogue data (Server-side)
   try {
-    const uid = "c71bcefa-97fc-47f2-8485-4156c54d4380" // 🔄 changed from catalogueId → uid
+    const uid = "c71bcefa-97fc-47f2-8485-4156c54d4380"
     const response = await fetchCatalogueDetails(uid);
     // console.log(response, "===========responsse");
 
@@ -146,27 +84,6 @@ export default async function Distributors() {
 
   return (
     <>
-      {/* Banner Section */}
-      {/* <section
-        className="h-60 md:h-100 relative bg-cover bg-center"
-        style={{
-          backgroundImage: `url(${distributorPageData?.cover_image_url ?? "/assets/images/about_us_banner.png"})`,
-        }}
-        aria-label="Distributors banner"
-      >
-        <div className="absolute inset-0 bg-black/60 z-0" />
-        <div className="container h-full flex items-center justify-center text-center text-white">
-          <div>
-            <h1 className="page-m-title">{distributorPageData?.title}</h1>
-            <div
-              className="text-white text-sm sm:text-lg md:text-xl 4xl:text-2xl font-light"
-              dangerouslySetInnerHTML={{
-                __html: distributorPageData?.description || "",
-              }}
-            />
-          </div>
-        </div>
-      </section> */}
 
       <section
         className="h-60 md:h-100 relative bg-cover bg-center"
@@ -179,10 +96,8 @@ export default async function Distributors() {
         }}
         aria-label="Distributors banner"
       >
-        {/* Overlay */}
         <div className="absolute inset-0 bg-black/60 z-0" />
 
-        {/* Container */}
         <div className="container h-full">
           <div className="h-full relative z-10 flex flex-col items-center justify-center text-center text-white">
             {/* Title */}
@@ -204,12 +119,10 @@ export default async function Distributors() {
       </section>
 
 
-      {/* ✅ Pass server action to client component */}
       {catalogueData && (
         <OurCatalogue data={catalogueData} action={handleCatalogueSubmit} />
       )}
-
-      {testimonialData.length > 0 && <ClientTestimonial data={testimonialData} />}
+      {testimonialData.length > 0 && <ClientTestimonialPage data={testimonialData} />}
       {partnerWithUsData && <PartnerWithUs data={partnerWithUsData} />}
       <DistributorNetwork uid="76fc7a52-9ad5-4a0f-ae22-8e204074da67" />
     </>
