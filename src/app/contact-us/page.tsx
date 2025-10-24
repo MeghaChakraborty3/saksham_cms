@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { fetchBannerData, fetchContactDetails, submitContactForm } from "@/services/contactUs.service";
-
+import { useFormik } from "formik";
+import * as Yup from "yup";
 interface BannerItem {
   id: number;
   title: string;
@@ -21,11 +21,21 @@ interface FieldItem {
   options?: string[] | null;
 }
 
+import {
+  fetchBannerData,
+  fetchContactDetails,
+  submitContactForm,
+} from "@/services/contactUs.service";
+
+
+
 export default function ContactSection() {
   const [banner, setBanner] = useState<BannerItem | null>(null);
   const [fields, setFields] = useState<FieldItem[]>([]);
-  const [formData, setFormData] = useState<Record<string, string>>({});
-  const [formInfo, setFormInfo] = useState<{ title: string; description: string } | null>(null);
+  const [formInfo, setFormInfo] = useState<{
+    title: string;
+    description: string;
+  } | null>(null);
   const [loading, setLoading] = useState(false);
   const [showPopup, setShowPopup] = useState(false);
 
@@ -33,8 +43,9 @@ export default function ContactSection() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        // Fetch banner
-        const bannerRes = await fetchBannerData("214a9f23-3589-4217-8e31-c1177980137c");
+        const bannerRes = await fetchBannerData(
+          "214a9f23-3589-4217-8e31-c1177980137c"
+        );
         if (
           bannerRes?.status &&
           Array.isArray(bannerRes.singlebannerData) &&
@@ -43,8 +54,9 @@ export default function ContactSection() {
           setBanner(bannerRes.singlebannerData[0]);
         }
 
-        // Fetch contact form fields
-        const contactRes = await fetchContactDetails("ebbce152-342d-4331-bf9b-5178823fb41c");
+        const contactRes = await fetchContactDetails(
+          "ebbce152-342d-4331-bf9b-5178823fb41c"
+        );
         if (contactRes?.success) {
           setFields(contactRes.fields || []);
           setFormInfo({
@@ -53,13 +65,6 @@ export default function ContactSection() {
               contactRes.form?.description ||
               "Have a question, partnership idea, or just want to say hello? We’d love to hear from you.",
           });
-
-          // Initialize form state
-          const initialData: Record<string, string> = {};
-          (contactRes.fields || []).forEach((f: FieldItem) => {
-            initialData[f.name] = "";
-          });
-          setFormData(initialData);
         }
       } catch (error) {
         console.error("Error fetching data:", error);
@@ -69,35 +74,57 @@ export default function ContactSection() {
     fetchData();
   }, []);
 
-  // 🔹 Handle Change
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
+  // 🔹 Create Yup Validation Schema
+  const validationSchema = Yup.object().shape({
+    name: Yup.string()
+      .required("Full name is required")
+      .matches(/^[A-Za-z\s]+$/, "Only letters are allowed"),
+    email: Yup.string()
+      .required("Email is required")
+      .email("Enter a valid email address")
+      .matches(
+        /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/,
+        "Email must include a valid domain like .com or .co"
+      ),
 
-  // 🔹 Handle Submit
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setLoading(true);
-    try {
-      const response = await submitContactForm("ebbce152-342d-4331-bf9b-5178823fb41c", formData);
-      if (response?.success) {
-        // alert("Contact Us Submitted successfully!");
-        // setFormData(Object.fromEntries(Object.keys(formData).map(key => [key, ""])));
+    phone: Yup.string()
+      .required("Phone number is required")
+      .matches(/^[0-9]{10}$/, "Phone number must be 10 digits"),
+    message: Yup.string()
+      .required("Message is required")
+      .min(10, "Message should be at least 10 characters"),
+  });
+
+  // 🔹 Formik Setup
+  const formik = useFormik({
+    initialValues: {
+      name: "",
+      email: "",
+      phone: "",
+      message: "",
+    },
+    validationSchema,
+    onSubmit: async (values: Record<string, any>, { resetForm }: any) => {
+      setLoading(true);
+      try {
+        const response = await submitContactForm(
+          "ebbce152-342d-4331-bf9b-5178823fb41c",
+          values
+        );
+
         if (response?.success) {
-          setShowPopup(true); // ✅ Show popup
-          setFormData(
-            Object.fromEntries(Object.keys(formData).map((key) => [key, ""]))
-          );
-          setTimeout(() => setShowPopup(false), 3000); // Auto close popup after 3s
+          setShowPopup(true);
+          resetForm();
+          setTimeout(() => setShowPopup(false), 3000);
         }
+      } catch (error) {
+        console.error("Error submitting contact form:", error);
+        alert("Something went wrong. Please try again later.");
+      } finally {
+        setLoading(false);
       }
-    } catch (error) {
-      console.error("Error submitting contact form:", error);
-      alert("Something went wrong. Please try again later.");
-    } finally {
-      setLoading(false);
-    }
-  };
+    },
+  });
 
   return (
     <>
@@ -112,14 +139,12 @@ export default function ContactSection() {
         }}
       >
         <div className="absolute inset-0 bg-black/60" />
-
         <div className="absolute inset-0 flex items-center">
           <div className="container mx-auto px-6 md:px-12">
             <div className="max-w-xl mx-auto text-center">
               <h1 className="page-m-title !text-white">
                 {banner?.title || "Contact Us"}
               </h1>
-
               <div
                 className="mt-4 sec-details !text-white"
                 dangerouslySetInnerHTML={{
@@ -156,46 +181,95 @@ export default function ContactSection() {
               </div>
             </div>
 
-            {/* 🔹 Dynamic Form */}
+            {/* 🔹 Contact Form */}
             <div className="lg:col-span-5">
               <form
-                onSubmit={handleSubmit}
-                className="bg-white shadow-lg p-8 md:p-10 space-y-6"
+                onSubmit={formik.handleSubmit}
+                className="bg-white shadow-lg p-8 md:p-10 space-y-6 rounded-lg"
               >
-                {fields.map((field) => (
-                  <div key={field.name}>
-                    <label
-                      htmlFor={field.name}
-                      className="block text-base font-medium text-gray-800 mb-2"
-                    >
-                      {field.label}
-                    </label>
+                {/* Name */}
+                <div>
+                  <label className="block text-base font-medium text-gray-800 mb-2">
+                    Full Name
+                  </label>
+                  <input
+                    type="text"
+                    name="name"
+                    placeholder="Enter your full name"
+                    value={formik.values.name}
+                    onChange={formik.handleChange}
+                    onBlur={formik.handleBlur}
+                    className="w-full rounded-md border border-gray bg-off-white focus:border-btn focus:ring-1 focus:ring-btn py-3 px-4 outline-none transition-all"
+                  />
+                  {formik.touched.name && formik.errors.name && (
+                    <p className="text-red-600 text-sm mt-1">
+                      {formik.errors.name}
+                    </p>
+                  )}
+                </div>
 
-                    {field.type === "textarea" ? (
-                      <textarea
-                        id={field.name}
-                        name={field.name}
-                        required={field.required}
-                        placeholder={field.placeholder}
-                        value={formData[field.name] || ""}
-                        onChange={handleChange}
-                        rows={5}
-                        className="w-full rounded-md border border-gray bg-off-white focus:border-btn focus:ring-1 focus:ring-btn py-3 px-4 outline-none transition-all duration-200 resize-none"
-                      />
-                    ) : (
-                      <input
-                        type={field.type}
-                        id={field.name}
-                        name={field.name}
-                        required={field.required}
-                        placeholder={field.placeholder}
-                        value={formData[field.name] || ""}
-                        onChange={handleChange}
-                        className="w-full rounded-md border border-gray bg-off-white focus:border-btn focus:ring-1 focus:ring-btn py-3 px-4 outline-none transition-all duration-200"
-                      />
-                    )}
-                  </div>
-                ))}
+                {/* Email */}
+                <div>
+                  <label className="block text-base font-medium text-gray-800 mb-2">
+                    Email
+                  </label>
+                  <input
+                    type="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    value={formik.values.email}
+                    onChange={formik.handleChange}
+                    onBlur={formik.handleBlur}
+                    className="w-full rounded-md border border-gray bg-off-white focus:border-btn focus:ring-1 focus:ring-btn py-3 px-4 outline-none transition-all"
+                  />
+                  {formik.touched.email && formik.errors.email && (
+                    <p className="text-red-600 text-sm mt-1">
+                      {formik.errors.email}
+                    </p>
+                  )}
+                </div>
+
+                {/* Phone */}
+                <div>
+                  <label className="block text-base font-medium text-gray-800 mb-2">
+                    Phone Number
+                  </label>
+                  <input
+                    type="tel"
+                    name="phone"
+                    placeholder="Enter your phone number"
+                    value={formik.values.phone}
+                    onChange={formik.handleChange}
+                    onBlur={formik.handleBlur}
+                    className="w-full rounded-md border border-gray bg-off-white focus:border-btn focus:ring-1 focus:ring-btn py-3 px-4 outline-none transition-all"
+                  />
+                  {formik.touched.phone && formik.errors.phone && (
+                    <p className="text-red-600 text-sm mt-1">
+                      {formik.errors.phone}
+                    </p>
+                  )}
+                </div>
+
+                {/* Message */}
+                <div>
+                  <label className="block text-base font-medium text-gray-800 mb-2">
+                    Message
+                  </label>
+                  <textarea
+                    name="message"
+                    rows={5}
+                    placeholder="Type your message"
+                    value={formik.values.message}
+                    onChange={formik.handleChange}
+                    onBlur={formik.handleBlur}
+                    className="w-full rounded-md border border-gray bg-off-white focus:border-btn focus:ring-1 focus:ring-btn py-3 px-4 outline-none transition-all resize-none"
+                  ></textarea>
+                  {formik.touched.message && formik.errors.message && (
+                    <p className="text-red-600 text-sm mt-1">
+                      {formik.errors.message}
+                    </p>
+                  )}
+                </div>
 
                 <div className="text-center">
                   <button
@@ -227,7 +301,7 @@ export default function ContactSection() {
         </div>
       </section>
 
-      {/* 🔹 Popup Animation */}
+      {/* Animation */}
       <style jsx>{`
         @keyframes fadeIn {
           from {

@@ -5,7 +5,10 @@ import {
     submitDistributorNetwork,
 } from "@/services/distributor.service";
 
-type DistributorFormData = Record<string, string | number>;
+import { Formik, Form, Field as FormikField, ErrorMessage } from "formik";
+import * as Yup from "yup";
+
+
 interface Field {
     label: string;
     name: string;
@@ -17,9 +20,8 @@ interface Field {
 
 export default function DistributorNetwork({ uid }: { uid: string }) {
     const [fields, setFields] = useState<Field[]>([]);
-    const [formData, setFormData] = useState<DistributorFormData>({});
-    const [loading, setLoading] = useState(false);
     const [formInfo, setFormInfo] = useState<{ title?: string; description?: string }>({});
+    const [loading, setLoading] = useState(false);
     const [showPopup, setShowPopup] = useState(false);
 
     // 🔹 Fetch form fields
@@ -40,19 +42,42 @@ export default function DistributorNetwork({ uid }: { uid: string }) {
         getFormFields();
     }, [uid]);
 
-    // 🔹 Handle input change
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-        const { name, value } = e.target;
-        setFormData((prev) => ({ ...prev, [name]: value }));
-    };
+    if (!fields.length) return null;
 
-    // 🔹 Handle submit
-    const handleSubmit = async (e: React.FormEvent) => {
-        e.preventDefault();
+    // 🔹 Build dynamic validation schema
+    const validationSchema = Yup.object(
+        fields.reduce((acc, field) => {
+            if (field.required) {
+                if (field.type === "email") {
+                    acc[field.name] = Yup.string()
+                        .required(`${field.label} is required`)
+                        .matches(
+                            /^[a-zA-Z0-9._%+-]+@gmail\.com$/,
+                            `${field.label} must be a valid Gmail (e.g., admin@gmail.com)`
+                        );
+                } else if (field.type === "tel" || field.name === "phone") {
+                    acc[field.name] = Yup.string()
+                        .matches(/^[0-9]{10}$/, `${field.label} must be 10 digits`)
+                        .required(`${field.label} is required`);
+                } else {
+                    acc[field.name] = Yup.string().required(`${field.label} is required`);
+                }
+            }
+            return acc;
+        }, {} as Record<string, any>)
+    );
+
+
+    const initialValues = fields.reduce((acc, field) => {
+        acc[field.name] = "";
+        return acc;
+    }, {} as Record<string, any>);
+
+    const handleSubmit = async (values: Record<string, any>, resetForm: () => void) => {
         setLoading(true);
         try {
-            await submitDistributorNetwork(uid, formData);
-            setFormData({});
+            await submitDistributorNetwork(uid, values);
+            resetForm();
             setShowPopup(true);
             setTimeout(() => setShowPopup(false), 3000);
         } catch (error) {
@@ -63,11 +88,9 @@ export default function DistributorNetwork({ uid }: { uid: string }) {
         }
     };
 
-    if (!fields.length) return null;
-
     return (
         <section className="py-10 md:py-20">
-            <div className="container ">
+            <div className="container">
                 <div className="text-center pb-8 md:pb-12">
                     <h2 className="sec-title">{formInfo.title || "Join Our Distribution Network"}</h2>
                     <p className="sec-details">
@@ -76,68 +99,78 @@ export default function DistributorNetwork({ uid }: { uid: string }) {
                     </p>
                 </div>
 
-                {/* Card */}
                 <div className="bg-gray-bg rounded-lg p-4 sm:p-6 md:p-8 shadow-sm">
-                    <form
-                        onSubmit={handleSubmit}
-                        aria-label="Join distribution network form"
-                        className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 lg:gap-8"
+                    <Formik
+                        initialValues={initialValues}
+                        validationSchema={validationSchema}
+                        onSubmit={(values: Record<string, any>, { resetForm }: any) => handleSubmit(values, resetForm)}
                     >
-                        {fields.map((field) => {
-                            const { name, type, placeholder, label, required } = field;
-
-                            // 🔸 Textarea
-                            if (type === "textarea") {
-                                return (
-                                    <textarea
-                                        key={name}
-                                        id={name}
-                                        name={name}
-                                        placeholder={placeholder || label}
-                                        value={formData[name] || ""}
-                                        onChange={handleChange}
-                                        required={required}
-                                        className="col-span-1 md:col-span-2 w-full px-4 py-3 border border-gray rounded-md focus:ring-1 focus:ring-btn focus:outline-none min-h-[110px] resize-y transition"
-                                    />
-                                );
-                            }
-
-                            // 🔸 Field layout control
-                            let colClass = "col-span-1 md:col-span-2";
-                            if (name === "email" || name === "phone") {
-                                colClass = "md:col-span-1"; // Email & Phone same row
-                            }
-                            if (name === "city" || name === "outletName" || name === "business") {
-                                colClass = "md:col-span-1"; // Business & City same row
-                            }
-
-                            return (
-                                <input
-                                    key={name}
-                                    id={name}
-                                    name={name}
-                                    type={type}
-                                    placeholder={placeholder || label}
-                                    value={formData[name] || ""}
-                                    onChange={handleChange}
-                                    required={required}
-                                    className={`${colClass} w-full px-4 py-3 border border-gray rounded-md focus:ring-1 focus:ring-btn focus:outline-none transition`}
-                                />
-                            );
-                        })}
-
-                        {/* Submit button */}
-                        <div className="col-span-1 md:col-span-2 flex justify-center">
-                            <button
-                                type="submit"
-                                disabled={loading}
-                                className={`w-full sm:w-72 md:w-80 lg:w-96 bg-btn text-white text-base font-medium px-6 py-3 rounded-md shadow-md hover:shadow-lg transition transform ${loading ? "opacity-70 cursor-not-allowed" : ""
-                                    }`}
+                        {({ isSubmitting }) => (
+                            <Form
+                                aria-label="Join distribution network form"
+                                className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 lg:gap-8"
                             >
-                                {loading ? "Submitting..." : "Reserve My Spot"}
-                            </button>
-                        </div>
-                    </form>
+                                {fields.map((field) => {
+                                    const { name, type, placeholder, label, required } = field;
+
+                                    // Textarea
+                                    if (type === "textarea") {
+                                        return (
+                                            <div key={name} className="col-span-1 md:col-span-2">
+                                                <FormikField
+                                                    as="textarea"
+                                                    id={name}
+                                                    name={name}
+                                                    placeholder={placeholder || label}
+                                                    className="w-full px-4 py-3 border border-gray rounded-md focus:ring-1 focus:ring-btn focus:outline-none min-h-[110px] resize-y transition"
+                                                />
+                                                <ErrorMessage
+                                                    name={name}
+                                                    component="div"
+                                                    className="text-red-500 text-sm mt-1"
+                                                />
+                                            </div>
+                                        );
+                                    }
+
+                                    // Layout control
+                                    let colClass = "col-span-1 md:col-span-2";
+                                    if (name === "email" || name === "phone") colClass = "md:col-span-1";
+                                    if (name === "city" || name === "outletName" || name === "business")
+                                        colClass = "md:col-span-1";
+
+                                    return (
+                                        <div key={name} className={colClass}>
+                                            <FormikField
+                                                type={type}
+                                                id={name}
+                                                name={name}
+                                                placeholder={placeholder || label}
+                                                className="w-full px-4 py-3 border border-gray rounded-md focus:ring-1 focus:ring-btn focus:outline-none transition"
+                                            />
+                                            <ErrorMessage
+                                                name={name}
+                                                component="div"
+                                                className="text-red-500 text-sm mt-1"
+                                            />
+                                        </div>
+                                    );
+                                })}
+
+                                {/* Submit button */}
+                                <div className="col-span-1 md:col-span-2 flex justify-center">
+                                    <button
+                                        type="submit"
+                                        disabled={loading || isSubmitting}
+                                        className={`w-full sm:w-72 md:w-80 lg:w-96 bg-btn text-white text-base font-medium px-6 py-3 rounded-md shadow-md hover:shadow-lg transition transform ${loading || isSubmitting ? "opacity-70 cursor-not-allowed" : ""
+                                            }`}
+                                    >
+                                        {loading || isSubmitting ? "Submitting..." : "Reserve My Spot"}
+                                    </button>
+                                </div>
+                            </Form>
+                        )}
+                    </Formik>
                 </div>
             </div>
 
@@ -146,9 +179,7 @@ export default function DistributorNetwork({ uid }: { uid: string }) {
                 <div className="fixed inset-0 flex items-center justify-center backdrop-blur-sm bg-white/30 z-50">
                     <div className="bg-white rounded-lg shadow-lg p-6 w-[90%] sm:w-[400px] text-center">
                         <div className="text-green-500 text-5xl mb-4">✓</div>
-                        <h3 className="text-xl font-semibold mb-2">
-                            Form Submitted Successfully!
-                        </h3>
+                        <h3 className="text-xl font-semibold mb-2">Form Submitted Successfully!</h3>
                         <p className="text-gray-600 text-sm">
                             Thank you for joining our distributor network.
                         </p>

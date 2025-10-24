@@ -1,5 +1,7 @@
 import React from "react";
-import { DistributorSection } from "@/app/distributors/page";
+// import { DistributorSection } from "@/app/distributors/page";
+import { DistributorSection } from
+    "@/types/distributor.type";
 
 export default function PartnerWithUs({ data }: { data: DistributorSection | undefined }) {
     if (!data) return null;
