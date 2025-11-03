@@ -11,14 +11,12 @@ interface Category {
 }
 
 export default function FilterBar({ categories }: { categories: Category[] }) {
-
-    const [openId, setOpenId] = useState<number | null>(null);
+    const [openId, setOpenId] = useState<number | string | null>(null);
     const hoverTimeoutRef = useRef<number | null>(null);
     const CLOSE_DELAY = 150;
 
     // ✅ STEP 1 — Build category tree (parent → children → grandchildren)
     function buildCategoryTree(cats: Category[]) {
-
         const map = new Map<number, any>();
         const roots: any[] = [];
 
@@ -43,11 +41,10 @@ export default function FilterBar({ categories }: { categories: Category[] }) {
     // ✅ STEP 2 — Extract all top-level child categories (children of main categories)
     const topCategories = categoryTree.flatMap((main) => main.children || []);
 
-
     // ✅ Recursive dropdown rendering for subcategories
     const renderSubMenu = (subcats: Category[] | any[]) => {
         return (
-            <ul className="p-2 bg-white border rounded-lg shadow-lg mt-2">
+            <ul className="p-2 bg-white border rounded-lg shadow-lg mt-2 min-w-[180px]">
                 {subcats.map((sub) => (
                     <li key={sub.id} className="relative group">
                         <Link
@@ -92,6 +89,18 @@ export default function FilterBar({ categories }: { categories: Category[] }) {
                 {/* Desktop Navigation */}
                 <nav className="hidden xl:block flex-1 overflow-visible">
                     <ul className="flex items-center gap-6 py-1">
+
+                        {/* 🏠 Home link */}
+                        <li>
+                            <Link
+                                href="/"
+                                className="inline-flex items-center text-base px-2 py-2 whitespace-nowrap text-secondary hover:text-black font-medium"
+                            >
+                                Home
+                            </Link>
+                        </li>
+
+                        {/* Dynamic categories */}
                         {topCategories.map((cat) => (
                             <li
                                 key={cat.id}
@@ -131,7 +140,6 @@ export default function FilterBar({ categories }: { categories: Category[] }) {
                                     )}
                                 </Link>
 
-                                {/* Dropdown for subcategories */}
                                 {cat.children?.length > 0 && openId === cat.id && (
                                     <div className="absolute top-full left-0 z-50">
                                         {renderSubMenu(cat.children)}
@@ -139,6 +147,50 @@ export default function FilterBar({ categories }: { categories: Category[] }) {
                                 )}
                             </li>
                         ))}
+
+                        {/* ⋯ More dropdown */}
+                        <li
+                            className="relative"
+                            onMouseEnter={() => setOpenId("more")}
+                            onMouseLeave={() => setOpenId(null)}
+                        >
+                            <button className="inline-flex items-center text-base px-2 py-2 whitespace-nowrap text-secondary hover:text-black font-medium">
+                                More
+                                <svg
+                                    className={`ml-2 h-3 w-3 transform transition-transform duration-150 ${openId === "more" ? "-rotate-180" : ""
+                                        }`}
+                                    viewBox="0 0 20 20"
+                                    fill="currentColor"
+                                >
+                                    <path
+                                        fillRule="evenodd"
+                                        d="M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 111.06 1.06l-4.24 4.24a.75.75 0 01-1.06 0L5.21 8.29a.75.75 0 01.02-1.08z"
+                                        clipRule="evenodd"
+                                    />
+                                </svg>
+                            </button>
+
+                            {openId === "more" && (
+                                <ul className="absolute top-full left-0 z-50 p-2 bg-white border rounded-lg shadow-lg mt-2 min-w-[180px]">
+                                    <li>
+                                        <Link
+                                            href="/new-arrivals"
+                                            className="block px-3 py-2 hover:bg-gray-100 rounded"
+                                        >
+                                            New Arrivals
+                                        </Link>
+                                    </li>
+                                    <li>
+                                        <Link
+                                            href="/offers"
+                                            className="block px-3 py-2 hover:bg-gray-100 rounded"
+                                        >
+                                            Offers
+                                        </Link>
+                                    </li>
+                                </ul>
+                            )}
+                        </li>
                     </ul>
                 </nav>
             </div>
