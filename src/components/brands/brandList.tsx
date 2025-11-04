@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { fetchBrandList } from "@/services/brands.service";
+
 interface Brand {
     slug: string;
     name: string;
@@ -42,7 +43,7 @@ export default function BrandListFilterWise() {
 
     const [openDropdown, setOpenDropdown] = useState<string | null>(null);
     const [isSmallScreen, setIsSmallScreen] = useState<boolean>(false);
-    const [visibleCards, setVisibleCards] = useState<number[]>([]);
+    const [visibleCards] = useState<number[]>([]);
 
     useEffect(() => {
         const getBrands = async () => {
@@ -175,8 +176,8 @@ export default function BrandListFilterWise() {
                     {filteredBrands.map((brand, index) => (
                         <Link
                             key={index}
-                            href={`/brands/${brand.slug}`}
-                            target="_blank"
+                            href={`/brand-list/${brand.slug}`}
+                            // target="_blank"
                             rel="noopener noreferrer"
                             className="brand-card relative group aspect-square overflow-hidden shadow-md bg-white cursor-pointer"
                         >

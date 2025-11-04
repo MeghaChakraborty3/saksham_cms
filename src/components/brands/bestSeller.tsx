@@ -1,0 +1,120 @@
+"use client";
+
+import React, { useRef } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Navigation, Autoplay } from "swiper/modules";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import "swiper/css";
+
+interface ProductItem {
+    id: string;
+    name: string;
+    images: string;
+    link: string;
+}
+
+interface BestSellerProps {
+    products: ProductItem[];
+}
+
+export default function BestSeller({ products }: BestSellerProps) {
+    const discoverPrev = useRef<HTMLButtonElement | null>(null);
+    const discoverNext = useRef<HTMLButtonElement | null>(null);
+
+    if (!products || products.length === 0)
+        return <p className="text-center py-10">No products available.</p>;
+
+    return (
+        <section className="py-5 bg-soft-gold">
+            <div
+                className="py-10 bg-center bg-cover mx-auto border-btn border-2"
+                style={{ backgroundImage: "url('/assets/images/discover_bg.png')" }}
+            >
+                <div className="container">
+                    <div className="pb-6">
+                        <h2 className="text-2xl md:text-[40px] text-secondary font-semibold tracking-[2px]">
+                            Our Best Seller
+                        </h2>
+                    </div>
+
+                    <div className="relative flex flex-col items-center xl:py-10">
+                        <Swiper
+                            modules={[Navigation, Autoplay]}
+                            spaceBetween={20}
+                            slidesPerView={2}
+                            navigation={{
+                                prevEl: discoverPrev.current,
+                                nextEl: discoverNext.current,
+                            }}
+                            autoplay={{ delay: 3000, disableOnInteraction: false }}
+                            loop
+                            breakpoints={{
+                                320: { slidesPerView: 2, spaceBetween: 15 },
+                                640: { slidesPerView: 2, spaceBetween: 20 },
+                                768: { slidesPerView: 4, spaceBetween: 20 },
+                                1024: { slidesPerView: 6, spaceBetween: 25 },
+                            }}
+                            className="w-full"
+                        >
+                            {products.map((item, index) => (
+                                <SwiperSlide key={index}>
+                                    <Link
+                                        href={item.link || "#"}
+                                        className="flex flex-col items-center text-center group"
+                                    >
+                                        <div className="w-full max-w-[220px]">
+                                            <Image
+                                                src={item.images || "/assets/images/default-gallery.jpg"}
+                                                alt={item.name}
+                                                width={300}
+                                                height={240}
+                                                className="max-h-60 w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                                            />
+                                        </div>
+                                        <p className="mt-4 text-lg font-medium text-secondary">
+                                            {item.name} <span className="text-lg">›</span>
+                                        </p>
+                                    </Link>
+                                </SwiperSlide>
+                            ))}
+                        </Swiper>
+
+                        {/* Desktop Arrows - keep same border layout */}
+                        <div className="hidden xl:flex justify-between w-full absolute top-1/2 -translate-y-1/2 z-20">
+                            <button
+                                ref={discoverPrev}
+                                className="bg-btn shadow-lg rounded-full p-3 cursor-pointer focus:outline-none"
+                            >
+                                <ChevronLeft className="w-6 h-6 text-white" />
+                            </button>
+                            <button
+                                ref={discoverNext}
+                                className="bg-btn shadow-lg rounded-full p-3 cursor-pointer focus:outline-none"
+                            >
+                                <ChevronRight className="w-6 h-6 text-white" />
+                            </button>
+                        </div>
+
+                        {/* Mobile Arrows - same design */}
+                        <div className="flex justify-center gap-4 mt-6 xl:hidden">
+                            <button
+                                ref={discoverPrev}
+                                className="bg-btn shadow-lg rounded-full p-3 focus:outline-none"
+                            >
+                                <ChevronLeft className="w-5 h-5 text-white" />
+                            </button>
+                            <button
+                                ref={discoverNext}
+                                className="bg-btn shadow-lg rounded-full p-3 focus:outline-none"
+                            >
+                                <ChevronRight className="w-5 h-5 text-white" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    );
+}
