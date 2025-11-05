@@ -151,6 +151,8 @@ export default function Career() {
                         src="/assets/images/shakshaym-career.jpg"
                         alt="Community"
                         className="object-cover w-full h-70 4xl:!h-100"
+                    height={400} 
+              width={600}
                       />
                     </div>
                     <div>

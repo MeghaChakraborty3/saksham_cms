@@ -52,7 +52,7 @@ const JourneyStat: React.FC<JourneyStatProps> = ({ value, label, inView }) => {
   const count = useCountUp(inView ? value : 0, 1200);
 
   return (
-    <div className="flex flex-col items-center text-center">
+    <div className="flex flex-col">
       <span className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-secondary mb-4 tracking-[3px] md:tracking-[10px]">
         {count}+
       </span>
