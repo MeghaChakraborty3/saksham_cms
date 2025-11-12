@@ -13,6 +13,7 @@ interface ProductItem {
     name: string;
     images: string;
     link: string;
+    baseImage: string;
 }
 
 interface BestSellerProps {
@@ -20,41 +21,52 @@ interface BestSellerProps {
 }
 
 export default function BestSeller({ products }: BestSellerProps) {
-    const discoverPrev = useRef<HTMLButtonElement | null>(null);
-    const discoverNext = useRef<HTMLButtonElement | null>(null);
+    const prevRef = useRef<HTMLButtonElement | null>(null);
+    const nextRef = useRef<HTMLButtonElement | null>(null);
 
     if (!products || products.length === 0)
         return <p className="text-center py-10">No products available.</p>;
 
     return (
-        <section className="py-5 bg-soft-gold">
+        <section className="py-5 bg-soft-gold px-2">
             <div
                 className="py-10 bg-center bg-cover mx-auto border-btn border-2"
-                style={{ backgroundImage: "url('/assets/images/discover_bg.png')" }}
+                style={{ backgroundImage: "url('/assets/images/seller_bg.png')" }}
             >
                 <div className="container">
+                    {/* Section Title */}
                     <div className="pb-6">
                         <h2 className="text-2xl md:text-[40px] text-secondary font-semibold tracking-[2px]">
                             Our Best Seller
                         </h2>
                     </div>
 
+                    {/* Slider Section */}
                     <div className="relative flex flex-col items-center xl:py-10">
                         <Swiper
                             modules={[Navigation, Autoplay]}
                             spaceBetween={20}
                             slidesPerView={2}
                             navigation={{
-                                prevEl: discoverPrev.current,
-                                nextEl: discoverNext.current,
+                                prevEl: prevRef.current,
+                                nextEl: nextRef.current,
                             }}
                             autoplay={{ delay: 3000, disableOnInteraction: false }}
                             loop
                             breakpoints={{
                                 320: { slidesPerView: 2, spaceBetween: 15 },
                                 640: { slidesPerView: 2, spaceBetween: 20 },
-                                768: { slidesPerView: 4, spaceBetween: 20 },
-                                1024: { slidesPerView: 6, spaceBetween: 25 },
+                                768: { slidesPerView: 2, spaceBetween: 20 },
+                                1024: { slidesPerView: 3, spaceBetween: 25 },
+                            }}
+                            onBeforeInit={(swiper) => {
+                                if (
+                                    typeof swiper.params.navigation !== "boolean" &&
+                                    swiper.params.navigation
+                                ) {
+                                    swiper.params.navigation.prevEl = prevRef.current;
+                                    swiper.params.navigation.nextEl = nextRef.current;
+                                }
                             }}
                             className="w-full"
                         >
@@ -64,52 +76,53 @@ export default function BestSeller({ products }: BestSellerProps) {
                                         href={item.link || "#"}
                                         className="flex flex-col items-center text-center group"
                                     >
-                                        <div className="w-full max-w-[220px]">
+                                        <div className="w-full">
                                             <Image
-                                                src={item.images || "/assets/images/default-gallery.jpg"}
+                                                src={item.baseImage || "/assets/images/default-gallery.jpg"}
                                                 alt={item.name}
-                                                width={300}
+                                                width={600}
                                                 height={240}
-                                                className="max-h-60 w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                                                className="max-h-60 4xl:!max-h-80 w-full object-contain transition-transform duration-300 group-hover:scale-105"
                                             />
                                         </div>
-                                        <p className="mt-4 text-lg font-medium text-secondary">
-                                            {item.name} <span className="text-lg">›</span>
+                                        <p className="mt-4 text-lg 4xl:!text-22 font-medium text-secondary">
+                                            {item.name}{" "}
+                                            <span className="text-base md:text-2xl">›</span>
                                         </p>
                                     </Link>
                                 </SwiperSlide>
                             ))}
                         </Swiper>
 
-                        {/* Desktop Arrows - keep same border layout */}
-                        <div className="hidden xl:flex justify-between w-full absolute top-1/2 -translate-y-1/2 z-20">
+                        {/* Desktop Arrows */}
+                        <div className="hidden xl:flex justify-between w-full absolute top-1/2 -translate-y-1/2 z-20 left-0 right-0 px-4">
                             <button
-                                ref={discoverPrev}
-                                className="bg-btn shadow-lg rounded-full p-3 cursor-pointer focus:outline-none"
+                                ref={prevRef}
+                                className="bg-btn shadow-lg rounded-full p-3 cursor-pointer focus:outline-none hover:bg-btn/80 transition-colors"
                             >
                                 <ChevronLeft className="w-6 h-6 text-white" />
                             </button>
                             <button
-                                ref={discoverNext}
-                                className="bg-btn shadow-lg rounded-full p-3 cursor-pointer focus:outline-none"
+                                ref={nextRef}
+                                className="bg-btn shadow-lg rounded-full p-3 cursor-pointer focus:outline-none hover:bg-btn/80 transition-colors"
                             >
                                 <ChevronRight className="w-6 h-6 text-white" />
                             </button>
                         </div>
 
-                        {/* Mobile Arrows - same design */}
+                        {/* Mobile Arrows */}
                         <div className="flex justify-center gap-4 mt-6 xl:hidden">
                             <button
-                                ref={discoverPrev}
-                                className="bg-btn shadow-lg rounded-full p-3 focus:outline-none"
+                                ref={prevRef}
+                                className="bg-btn shadow-lg rounded-full p-3 focus:outline-none hover:bg-btn/80 transition-colors"
                             >
-                                <ChevronLeft className="w-5 h-5 text-white" />
+                                <ChevronLeft className="w-4 h-4 text-white" />
                             </button>
                             <button
-                                ref={discoverNext}
-                                className="bg-btn shadow-lg rounded-full p-3 focus:outline-none"
+                                ref={nextRef}
+                                className="bg-btn shadow-lg rounded-full p-3 focus:outline-none hover:bg-btn/80 transition-colors"
                             >
-                                <ChevronRight className="w-5 h-5 text-white" />
+                                <ChevronRight className="w-4 h-4 text-white" />
                             </button>
                         </div>
                     </div>

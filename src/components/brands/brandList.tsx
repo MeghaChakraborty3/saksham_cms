@@ -54,9 +54,8 @@ export default function BrandListFilterWise() {
                 const brandList: Brand[] = res?.brands || res?.brandData || [];
 
                 setBrands(brandList);
-                setFilteredBrands(brandList); // initial display
+                setFilteredBrands(brandList);
 
-                // 🔹 Derive filter data dynamically
                 const categories: string[] = [
                     ...new Set(
                         brandList.flatMap((b: Brand) =>
@@ -93,7 +92,7 @@ export default function BrandListFilterWise() {
     const handleFilterSelect = (type: keyof SelectedFilters, value: string) => {
         setSelectedFilters((prev) => ({
             ...prev,
-            [type]: prev[type] === value ? null : value, // toggle
+            [type]: prev[type] === value ? null : value,
         }));
         setOpenDropdown(null);
     };
@@ -212,7 +211,6 @@ export default function BrandListFilterWise() {
                     ))}
                 </div>
 
-                {/* No results message */}
                 {filteredBrands.length === 0 && (
                     <p className="text-center text-gray-500 mt-8">
                         No brands found for selected filters.

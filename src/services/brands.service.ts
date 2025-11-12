@@ -30,3 +30,9 @@ export const fetchCategoryTree = async () => {
 `);
     return response.data
 }
+
+
+export const brandWiseProductList = async (slug: string) => {
+    const response = await axiosInterceptorInstance.get(`/product/fetch-search-product/brandwise/${slug}`);
+    return response.data
+}

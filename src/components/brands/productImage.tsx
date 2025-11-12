@@ -19,29 +19,48 @@ export default function ProductImages({ sections }: ProductImagesProps) {
 
     return (
         <section className="md:py-10 py-5 bg-soft-gold">
-            <div className="container">
-                <div className="grid grid-cols-2 xl:gap-10 md:gap-6 gap-4">
-                    {sections.map((item) => (
-                        <div
-                            key={item.id}
-                            className="overflow-hidden relative rounded-2xl shadow-md bg-white"
-                        >
-                            <div className="relative">
+            <div className="container mx-auto px-4">
+                <div className="grid md:grid-cols-2 grid-cols-1 xl:gap-10 md:gap-8 gap-5">
+                    {sections[0] && (
+                        <div className="relative overflow-hidden rounded-xl">
+                            <Image
+                                src={sections[0].image || "/assets/images/fallback.png"}
+                                alt={sections[0].title || "Main Product Image"}
+                                width={621}
+                                height={400}
+                                className="w-full h-full object-cover"
+                                priority
+                            />
+                        </div>
+                    )}
+
+                    <div className="grid grid-rows-2 xl:gap-10 md:gap-8 gap-5">
+                        {sections[1] && (
+                            <div className="relative overflow-hidden rounded-xl">
                                 <Image
-                                    src={item.image || "/assets/images/fallback.png"}
-                                    alt={item.title || "Product Image"}
-                                    width={875}
-                                    height={825}
-                                    style={{
-                                        width: "100%",
-                                        height: "auto",
-                                        objectFit: "contain",
-                                    }}
+                                    src={sections[1].image || "/assets/images/fallback.png"}
+                                    alt={sections[1].title || "Product Image 1"}
+                                    width={300}
+                                    height={300}
+                                    className="w-full h-auto object-cover"
                                     priority
                                 />
                             </div>
-                        </div>
-                    ))}
+                        )}
+
+                        {sections[2] && (
+                            <div className="relative overflow-hidden rounded-xl">
+                                <Image
+                                    src={sections[2].image || "/assets/images/fallback.png"}
+                                    alt={sections[2].title || "Product Image 2"}
+                                    width={300}
+                                    height={300}
+                                    className="w-full h-auto object-cover"
+                                    priority
+                                />
+                            </div>
+                        )}
+                    </div>
                 </div>
             </div>
         </section>
