@@ -1,52 +1,75 @@
 // app/brands/[slug]/page.tsx
 import {
   fetchBrandWiseDetails, fetchProductList,
-  fetchAllCategory, fetchCategoryTree
+  fetchAllCategory, fetchCategoryTree,
+  brandWiseProductList
 } from "@/services/brands.service";
 import BestSeller from "@/components/brands/bestSeller";
 import BrandBanner from "@/components/brands/brandBanner";
 import BrandVideo from "@/components/brands/brandVideo";
 import FilterBar from "@/components/brands/categoryFilter";
 import ProductImages from "@/components/brands/productImage";
-import CategoryGrid from "@/components/brands/categoryGrid";
+import BannerImages from "@/components/brands/bannerImages";
+import RecipeLifeStyle from "@/components/brands/recipe";
 import OtherImages from "@/components/brands/otherImages";
+import CategoryGrid from "@/components/brands/categoryGrid";
 
 
 export default async function BrandPage({ params }: { params: { slug: string } }) {
   const { slug } = params;
-
-  const [brandRes, productRes, categoryRes] = await Promise.all([
+  const [brandRes, productRes, categoryRes, brandWiseProductRes] = await Promise.all([
     fetchBrandWiseDetails(slug),
     fetchProductList(),
     fetchAllCategory(),
+    brandWiseProductList(slug)
   ]);
 
   const brand = brandRes?.brand || null;
   const products = productRes?.productData || [];
-  const categories = categoryRes?.categoryData || [];
+  // const categories = categoryRes?.categoryData || [];
+  const categories = brandRes?.brand || [];
   const productSections = brandRes?.pageItemdataWithSubsection || [];
   const otherSections = brandRes?.pageItemdataWithSubsection || [];
+  const recipeLifeStyle = brandRes?.pageItemdataWithSubsection || [];
+  const brandWiseProduct = brandWiseProductRes?.productData || [];
+  const otherImageSection =
+    brandRes?.pageItemdataWithSubsection?.find(
+      (section: any) => section.slug === "other-image-2"
+    );
 
-
-  // console.log(brandRes, "======Brand Details");
-  // console.log(categories, "======categories");
-
-
-  // const filteredCategories = categories.filter((c: any) => c.parent_id !== null);
-  // console.log(filteredCategories, "======filter categories");
+  const brandLogo = brandRes?.brand?.logo || null;
+  const categoriesWithLogo = (categories.category_json || []).map((cat: any) => ({
+    ...cat,
+    brandLogo,
+  }));
+  // console.log(categoriesWithLogo, "Categories details json");
 
 
   return (
     <>
       <BrandBanner banners={brand?.banners || []} />
-      <FilterBar categories={categories} />
-      {/* <ProductImages sections={productSections} /> */}
+      <FilterBar categories={categoriesWithLogo || []} />
       <ProductImages sections={productSections[0]?.subsections || []} />
       <BrandVideo brand={brand} />
-      <BestSeller products={products} />
-      <CategoryGrid categories={categories} />
-      <OtherImages sections={otherSections[1]?.subsections || []} />
+      {/* <BestSeller products={brandWiseProduct} /> */}
+      <BestSeller
+        products={brandWiseProduct.map((product: any) => ({
+          id: product.id,
+          name: product.name,
+          link: `/product/${product.slug}`,
+          baseImage:
+            product.productimages?.find((img: any) => img.is_base_image)?.url ||
+            product.productimages?.[0]?.url ||
+            "/assets/images/default-gallery.jpg",
+        }))}
+      />
 
+      <BannerImages sections={otherSections[1]?.subsections || []} />
+      <CategoryGrid categories={categoriesWithLogo} />
+      <RecipeLifeStyle sections={recipeLifeStyle[2]?.subsections || []} />
+      <OtherImages
+        sections={otherImageSection ? [otherImageSection] : []}
+      />
     </>
   );
 }
