@@ -7,6 +7,7 @@ import { Navigation, Autoplay } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 
+
 interface Category {
     id: number;
     name: string;
@@ -74,18 +75,18 @@ export default function CategoryGrid({ categories }: { categories: Category[] })
                                     className="relative rounded-2xl overflow-hidden bg-[#d52322]"
                                     aria-labelledby={`cat-${c.id}`}
                                 >
-                                    <div className="relative w-full h-24 sm:h-32 xl:h-40">
+                                    {/* <div className="relative w-full h-24 sm:h-32 xl:h-40">
                                         <Image
                                             src={c.logoSrc || "/assets/images/mutti-logo.webp"}
                                             alt={`${c.name} logo`}
                                             fill
                                             className="object-contain object-center p-4"
                                         />
-                                    </div>
+                                    </div> */}
 
                                     <h3
                                         id={`cat-${c.id}`}
-                                        className="text-center text-xl md:text-3xl 4xl:text-[40px] font-semibold text-white tracking-wide"
+                                        className="text-center text-xl md:text-3xl 4xl:text-6xl h-30 lg:h-34 font-semibold text-white tracking-wide pt-4 "
                                     >
                                         {c.name}
                                     </h3>
@@ -111,7 +112,7 @@ export default function CategoryGrid({ categories }: { categories: Category[] })
                                             className="text-xs 4xl:text-xl uppercase bg-white border text-red px-4 py-2 rounded-md shadow-sm hover:bg-white transition"
                                             aria-label={`Shop all ${c.name}`}
                                         >
-                                            Shop All
+                                            Explore
                                         </Link>
                                     </div>
                                 </article>

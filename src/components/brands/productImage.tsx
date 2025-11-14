@@ -40,7 +40,7 @@ export default function ProductImages({ sections }: ProductImagesProps) {
                                 <Image
                                     src={sections[1].image || "/assets/images/fallback.png"}
                                     alt={sections[1].title || "Product Image 1"}
-                                    width={300}
+                                    width={600}
                                     height={300}
                                     className="w-full h-auto object-cover"
                                     priority
@@ -53,7 +53,7 @@ export default function ProductImages({ sections }: ProductImagesProps) {
                                 <Image
                                     src={sections[2].image || "/assets/images/fallback.png"}
                                     alt={sections[2].title || "Product Image 2"}
-                                    width={300}
+                                    width={600}
                                     height={300}
                                     className="w-full h-auto object-cover"
                                     priority

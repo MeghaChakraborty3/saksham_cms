@@ -27,6 +27,12 @@ export default function BestSeller({ products }: BestSellerProps) {
     if (!products || products.length === 0)
         return <p className="text-center py-10">No products available.</p>;
 
+    // Desktop: show arrows only if more than 3 products
+    const showDesktopArrows = products.length > 3;
+
+    // Mobile: always show arrows
+    const showMobileArrows = true;
+
     return (
         <section className="py-5 bg-soft-gold px-2">
             <div
@@ -52,7 +58,7 @@ export default function BestSeller({ products }: BestSellerProps) {
                                 nextEl: nextRef.current,
                             }}
                             autoplay={{ delay: 3000, disableOnInteraction: false }}
-                            loop
+                            loop={showDesktopArrows} // loop only on desktop when more than 3
                             breakpoints={{
                                 320: { slidesPerView: 2, spaceBetween: 15 },
                                 640: { slidesPerView: 2, spaceBetween: 20 },
@@ -94,37 +100,41 @@ export default function BestSeller({ products }: BestSellerProps) {
                             ))}
                         </Swiper>
 
-                        {/* Desktop Arrows */}
-                        <div className="hidden xl:flex justify-between w-full absolute top-1/2 -translate-y-1/2 z-20 left-0 right-0 px-4">
-                            <button
-                                ref={prevRef}
-                                className="bg-btn shadow-lg rounded-full p-3 cursor-pointer focus:outline-none hover:bg-btn/80 transition-colors"
-                            >
-                                <ChevronLeft className="w-6 h-6 text-white" />
-                            </button>
-                            <button
-                                ref={nextRef}
-                                className="bg-btn shadow-lg rounded-full p-3 cursor-pointer focus:outline-none hover:bg-btn/80 transition-colors"
-                            >
-                                <ChevronRight className="w-6 h-6 text-white" />
-                            </button>
-                        </div>
+                        {/* Desktop Arrows — only if more than 3 products */}
+                        {showDesktopArrows && (
+                            <div className="hidden xl:flex justify-between w-full absolute top-1/2 -translate-y-1/2 z-20 left-0 right-0 px-4">
+                                <button
+                                    ref={prevRef}
+                                    className="bg-btn shadow-lg rounded-full p-3 cursor-pointer focus:outline-none hover:bg-btn/80 transition-colors"
+                                >
+                                    <ChevronLeft className="w-6 h-6 text-white" />
+                                </button>
+                                <button
+                                    ref={nextRef}
+                                    className="bg-btn shadow-lg rounded-full p-3 cursor-pointer focus:outline-none hover:bg-btn/80 transition-colors"
+                                >
+                                    <ChevronRight className="w-6 h-6 text-white" />
+                                </button>
+                            </div>
+                        )}
 
-                        {/* Mobile Arrows */}
-                        <div className="flex justify-center gap-4 mt-6 xl:hidden">
-                            <button
-                                ref={prevRef}
-                                className="bg-btn shadow-lg rounded-full p-3 focus:outline-none hover:bg-btn/80 transition-colors"
-                            >
-                                <ChevronLeft className="w-4 h-4 text-white" />
-                            </button>
-                            <button
-                                ref={nextRef}
-                                className="bg-btn shadow-lg rounded-full p-3 focus:outline-none hover:bg-btn/80 transition-colors"
-                            >
-                                <ChevronRight className="w-4 h-4 text-white" />
-                            </button>
-                        </div>
+                        {/* Mobile Arrows — ALWAYS SHOW */}
+                        {showMobileArrows && (
+                            <div className="flex justify-center gap-4 mt-6 xl:hidden">
+                                <button
+                                    ref={prevRef}
+                                    className="bg-btn shadow-lg rounded-full p-3 focus:outline-none hover:bg-btn/80 transition-colors"
+                                >
+                                    <ChevronLeft className="w-4 h-4 text-white" />
+                                </button>
+                                <button
+                                    ref={nextRef}
+                                    className="bg-btn shadow-lg rounded-full p-3 focus:outline-none hover:bg-btn/80 transition-colors"
+                                >
+                                    <ChevronRight className="w-4 h-4 text-white" />
+                                </button>
+                            </div>
+                        )}
                     </div>
                 </div>
             </div>
