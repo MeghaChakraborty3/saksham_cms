@@ -8,8 +8,6 @@ import "swiper/css/navigation";
 import "swiper/css/pagination";
 import { fetchFooterData, fetchLeftMenuData, fetchRightMenuData } from "@/services/home.service";
 import { fetchLogoImage } from "@/services/home.service";
-import ScrollToTop from "@/components/shared/ScrollToTop";
-
 
 const prompt = Prompt({
   subsets: ["latin"],
@@ -69,7 +67,6 @@ export default async function RootLayout({
       >
         <Navbar leftMenu={leftMenuItems} rightMenu={rightMenuItems} logoUrl={logoData?.value} />
         {children}
-        <ScrollToTop />
         <Footer data={footerData} />
       </body>
     </html>

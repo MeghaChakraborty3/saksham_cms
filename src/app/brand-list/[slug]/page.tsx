@@ -15,8 +15,8 @@ import OtherImages from "@/components/brands/otherImages";
 import CategoryGrid from "@/components/brands/categoryGrid";
 
 
-export default async function BrandPage({ params }: { params: { slug: string } }) {
-  const { slug } = params;
+export default async function BrandPage(props: { params: Promise<{ slug: string }> }) {
+  const { slug } = await props.params;
   const [brandRes, productRes, categoryRes, brandWiseProductRes] = await Promise.all([
     fetchBrandWiseDetails(slug),
     fetchProductList(),
@@ -31,7 +31,7 @@ export default async function BrandPage({ params }: { params: { slug: string } }
   const productSections = brandRes?.pageItemdataWithSubsection || [];
   const otherSections = brandRes?.pageItemdataWithSubsection || [];
   const recipeLifeStyle = brandRes?.pageItemdataWithSubsection || [];
-  const brandWiseProduct = brandWiseProductRes?.productData || [];
+  const brandWiseProduct = brandWiseProductRes?.productData.sort((a: any, b: any) => a.sequence - b.sequence);
   const otherImageSection =
     brandRes?.pageItemdataWithSubsection?.find(
       (section: any) => section.slug === "other-image-2"
@@ -42,7 +42,8 @@ export default async function BrandPage({ params }: { params: { slug: string } }
     ...cat,
     brandLogo,
   }));
-  // console.log(categoriesWithLogo, "Categories details json");
+
+  console.log(brandRes?.pageItemdataWithSubsection, "brandRes");
 
 
   return (
