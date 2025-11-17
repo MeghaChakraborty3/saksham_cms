@@ -67,10 +67,11 @@ export default async function BrandPage(props: { params: Promise<{ slug: string 
 
       <BannerImages sections={otherSections[1]?.subsections || []} />
       <CategoryGrid categories={categoriesWithLogo} />
-      <RecipeLifeStyle sections={recipeLifeStyle[2]?.subsections || []} />
       <OtherImages
         sections={otherImageSection ? [otherImageSection] : []}
       />
+      <RecipeLifeStyle sections={recipeLifeStyle[2]?.subsections || []} />
+
     </>
   );
 }
