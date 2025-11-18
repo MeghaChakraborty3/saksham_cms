@@ -15,17 +15,17 @@ interface MenuLink {
 }
 
 const menuLinksLeft: MenuLink[] = [
-    { name: "About Us", href: "about-us" },
-    { name: "Brands", href: "brand-list" },
-    { name: "Beverage Studio", href: "beverage-studio" },
-    { name: "Distributors", href: "distributors" },
+    { name: "About Us", href: "/about-us" },
+    { name: "Brands", href: "/brand-list" },
+    { name: "Beverage Studio", href: "/beverage-studio" },
+    { name: "Distributors", href: "/distributors" },
 ];
 
 const menuLinksRight: MenuLink[] = [
     { name: "B2B Shop", href: "#" },
-    { name: "Career", href: "career" },
-    { name: "News & Events", href: "news-events" },
-    { name: "Contact Us", href: "contact-us" },
+    { name: "Career", href: "/career" },
+    { name: "News & Events", href: "/news-events" },
+    { name: "Contact Us", href: "/contact-us" },
 ];
 
 export default function Navbar(props: any) {
