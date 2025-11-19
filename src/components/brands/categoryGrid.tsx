@@ -18,7 +18,11 @@ interface Category {
     href?: string;
 }
 
-export default function CategoryGrid({ categories }: { categories: Category[] }) {
+export default function CategoryGrid({ categories,
+    brandColor }: {
+        categories: Category[]
+        brandColor?: string
+    }) {
     const prevRef = useRef<HTMLButtonElement | null>(null);
     const nextRef = useRef<HTMLButtonElement | null>(null);
     const [navReady, setNavReady] = useState(false);
@@ -71,9 +75,13 @@ export default function CategoryGrid({ categories }: { categories: Category[] })
                     >
                         {categories.map((c) => (
                             <SwiperSlide key={c.id}>
-                                <article
+                                {/* <article
                                     className="relative rounded-2xl overflow-hidden bg-[#d52322]"
                                     aria-labelledby={`cat-${c.id}`}
+                                > */}
+                                <article
+                                    className="relative rounded-2xl overflow-hidden"
+                                    style={{ backgroundColor: brandColor || "#d52322" }}
                                 >
                                     {/* <div className="relative w-full h-24 sm:h-32 xl:h-40">
                                         <Image
