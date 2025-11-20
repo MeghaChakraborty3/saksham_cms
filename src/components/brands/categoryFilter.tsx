@@ -108,12 +108,16 @@ export default function FilterBar({ categories }: { categories: Category[] }) {
 
                         {mainCategories.map((cat) => (
                             <li key={cat.id}>
-                                <Link
+                                {/* <Link
                                     href={`/category/${cat.slug}`}
                                     className="inline-flex items-center text-base 4xl:text-xl px-2 py-2 whitespace-nowrap text-secondary hover:text-black font-medium"
+                                    
                                 >
                                     {cat.name}
-                                </Link>
+                                </Link> */}
+                                <span className="inline-flex items-center text-base 4xl:text-xl px-2 py-2 whitespace-nowrap text-secondary hover:text-black font-medium cursor-not-allowed">
+                                    {cat.name}
+                                </span>
                             </li>
                         ))}
 
@@ -137,12 +141,16 @@ export default function FilterBar({ categories }: { categories: Category[] }) {
                                 <ul className="absolute top-full left-0 z-50 p-2 bg-white w-48 rounded-lg shadow-lg mt-2 hidden group-hover:block">
                                     {moreCategories.map((cat) => (
                                         <li key={cat.id}>
-                                            <Link
+                                            {/* <Link
                                                 href={`/category/${cat.slug}`}
                                                 className="block px-3 py-2 hover:bg-gray-100 rounded"
                                             >
                                                 {cat.name}
-                                            </Link>
+                                            </Link> */}
+
+                                            <span className="block px-3 py-2 hover:bg-gray-100 rounded cursor-not-allowed">
+                                                {cat.name}
+                                            </span>
                                         </li>
                                     ))}
                                 </ul>
