@@ -115,13 +115,25 @@ export default function CategoryGrid({ categories,
                                     </div>
 
                                     <div className="px-4 pb-6 flex justify-center">
-                                        <Link
+                                        {/* <Link
                                             href={`/category/${c.slug}`}
                                             className="text-xs 4xl:text-xl uppercase bg-white border text-red px-4 py-2 rounded-md shadow-sm hover:bg-white transition"
                                             aria-label={`Shop all ${c.name}`}
                                         >
                                             Explore
+                                        </Link> */}
+                                        <Link
+                                            href={`/category/${c.slug}`}
+                                            className="text-xs 4xl:text-xl uppercase bg-white border px-4 py-2 rounded-md shadow-sm hover:bg-white transition"
+                                            aria-label={`Shop all ${c.name}`}
+                                            style={{
+                                                color: brandColor || "#d52322",
+                                                borderColor: brandColor || "#d52322",
+                                            }}
+                                        >
+                                            Explore
                                         </Link>
+
                                     </div>
                                 </article>
                             </SwiperSlide>
