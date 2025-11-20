@@ -43,7 +43,7 @@ export default async function BrandPage(props: { params: Promise<{ slug: string 
     brandLogo,
   }));
 
-  console.log(brandRes?.pageItemdataWithSubsection, "brandRes");
+  console.log(brandRes, "brandRes");
 
 
   return (
@@ -66,7 +66,10 @@ export default async function BrandPage(props: { params: Promise<{ slug: string 
       />
 
       <BannerImages sections={otherSections[1]?.subsections || []} />
-      <CategoryGrid categories={categoriesWithLogo} />
+      <CategoryGrid
+        categories={categoriesWithLogo}
+        brandColor={brand?.color}
+      />
       <OtherImages
         sections={otherImageSection ? [otherImageSection] : []}
       />

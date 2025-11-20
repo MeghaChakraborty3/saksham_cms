@@ -17,10 +17,33 @@ interface ProductImagesProps {
 export default function ProductImages({ sections }: ProductImagesProps) {
     if (!sections || sections.length === 0) return null;
 
+    if (sections.length === 1) {
+        const item = sections[0];
+
+        return (
+            <section className="py-5 md:py-10 bg-soft-gold">
+                <div className="container mx-auto px-4">
+                    <div className="w-full overflow-hidden rounded-xl">
+                        <Image
+                            src={item.image || "/assets/images/fallback.png"}
+                            alt={item.title || "Banner Image"}
+                            width={1920}
+                            height={500}
+                            className="w-full h-auto object-cover"
+                            priority
+                        />
+                    </div>
+                </div>
+            </section>
+        );
+    }
+
     return (
         <section className="md:py-10 py-5 bg-soft-gold">
             <div className="container mx-auto px-4">
                 <div className="grid md:grid-cols-2 grid-cols-1 xl:gap-10 md:gap-8 gap-5">
+
+                    {/* Main Full Height Image */}
                     {sections[0] && (
                         <div className="relative overflow-hidden rounded-xl">
                             <Image
@@ -34,6 +57,7 @@ export default function ProductImages({ sections }: ProductImagesProps) {
                         </div>
                     )}
 
+                    {/* Right Side Two Stacked Images */}
                     <div className="grid grid-rows-2 xl:gap-10 md:gap-8 gap-5">
                         {sections[1] && (
                             <div className="relative overflow-hidden rounded-xl">
