@@ -13,6 +13,7 @@ import BannerImages from "@/components/brands/bannerImages";
 import RecipeLifeStyle from "@/components/brands/recipe";
 import OtherImages from "@/components/brands/otherImages";
 import CategoryGrid from "@/components/brands/categoryGrid";
+import CategoryBanner from "@/components/brands/categoryBanner";
 
 
 export default async function BrandPage(props: { params: Promise<{ slug: string }> }) {
@@ -43,8 +44,12 @@ export default async function BrandPage(props: { params: Promise<{ slug: string 
     brandLogo,
   }));
 
-  console.log(brandRes, "brandRes");
+  const categoryBanner =
+    brandRes?.pageItemdataWithSubsection?.find(
+      (section: any) => section.slug === "category-banner-2"
+    );
 
+  console.log(brandRes, "brandRes");
 
   return (
     <>
@@ -66,6 +71,11 @@ export default async function BrandPage(props: { params: Promise<{ slug: string 
       />
 
       <BannerImages sections={otherSections[1]?.subsections || []} />
+
+      <CategoryBanner
+        sections={categoryBanner ? [categoryBanner] : []}
+      />
+
       <CategoryGrid
         categories={categoriesWithLogo}
         brandColor={brand?.color}
@@ -74,7 +84,6 @@ export default async function BrandPage(props: { params: Promise<{ slug: string 
         sections={otherImageSection ? [otherImageSection] : []}
       />
       <RecipeLifeStyle sections={recipeLifeStyle[2]?.subsections || []} />
-
     </>
   );
 }
