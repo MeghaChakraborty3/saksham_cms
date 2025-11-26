@@ -27,7 +27,6 @@ export default function BrandBanner({ banners }: { banners: Banner[] }) {
     }>({});
     const [showPopup, setShowPopup] = useState(false);
 
-    // attach navigation refs after mount (like static version)
     useEffect(() => {
         setMainNav({
             prevEl: mainPrev.current,
@@ -95,7 +94,7 @@ export default function BrandBanner({ banners }: { banners: Banner[] }) {
                     ))}
                 </Swiper>
 
-                {/* Navigation Arrows - match static design */}
+                {/* Navigation Arrows  */}
                 <button
                     ref={(el) => {
                         mainPrev.current = el;
