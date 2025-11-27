@@ -7,6 +7,7 @@
 @theme {
     --breakpoint-991: 991px;
     --breakpoint-4xl: 1706.67px;
+    --breakpoint-1400:1400px;
     --color-primary: rgba(0, 0, 0, 1);
     --color-secondary: rgba(139, 84, 48, 1);
     --color-white: rgba(255, 255, 255, 1);
@@ -18,8 +19,8 @@
     --color-gray-light: #f3f4f6;
     --color-red: rgba(255, 0, 0, 1);
     --color-gray-bg: rgba(243, 243, 243, 1);
-    --dark-sea-green: rgba(182, 211, 191, 1);
-    --dark-green: rgba(0, 68, 21, 1);
+    --color-dark-sea-green: #a5a5a5;
+    --color-dark-green: rgba(0, 68, 21, 1);
     --color-light-dark: rgba(102, 102, 102, 1);
     --text-22: 22px;
     --color-off-white: rgba(246, 246, 246, 1);
@@ -29,6 +30,9 @@
 
 * {
     box-sizing: border-box;
+    scroll-behavior: smooth;
+    transition: all .3s ease-in;
+
 }
 
 ::selection {
@@ -50,6 +54,7 @@ body {
     background-color: rgba(255, 255, 255, 1);
     margin: 0;
     padding: 0;
+
 }
 
 
@@ -73,8 +78,6 @@ body {
     .container {
         max-width: 1560px;
         width: 100%;
-
-
     }
 }
 

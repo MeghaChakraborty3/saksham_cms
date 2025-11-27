@@ -78,12 +78,9 @@ export default function FilterBar() {
   return (
     <>
       <header className="w-full  bg-white shadow-sm">
-        <div
-        
-          className="container flex items-center justify-between gap-4"
-        >
+        <div className="container flex items-center justify-between gap-4">
           {/* Logo */}
-          <div className="flex-shrink-0 w-25 md:w-36">
+          <div className="flex-shrink-0 w-20 md:w-30">
             <Image
               src="/assets/images/teisseire-logo.png"
               alt="logo"
@@ -125,14 +122,16 @@ export default function FilterBar() {
                       onClick={(e) => {
                         if (hasItems) {
                           e.preventDefault();
-                          setOpenId((prev) => (prev === cat.id ? null : cat.id));
+                          setOpenId((prev) =>
+                            prev === cat.id ? null : cat.id
+                          );
                         }
                       }}
                     >
                       {cat.title}
                       {hasItems && (
                         <svg
-                          className={`ml-2 h-3 w-3 transform transition-transform duration-150 ${
+                          className={`ml-1 h-4 w-4 transform transition-transform duration-150 ${
                             isOpen ? "-rotate-180" : ""
                           }`}
                           viewBox="0 0 20 20"
@@ -155,7 +154,9 @@ export default function FilterBar() {
                         }}
                         onMouseLeave={() => {
                           hoverTimeoutRef.current = window.setTimeout(() => {
-                            setOpenId((prev) => (prev === cat.id ? null : prev));
+                            setOpenId((prev) =>
+                              prev === cat.id ? null : prev
+                            );
                           }, CLOSE_DELAY);
                         }}
                         className={`absolute top-full mt-2 min-w-[180px] bg-white border rounded-lg shadow-lg z-50 transform transition-all duration-150 origin-top ${
@@ -169,7 +170,7 @@ export default function FilterBar() {
                             <li key={i}>
                               <Link
                                 href="#"
-                                className="block px-3 py-2 text-black text-base !4xl:text-lg hover:bg-gray-100 rounded"
+                                className="block px-3 py-2 text-black text-base 4xl:text-lg hover:bg-gray-100 rounded"
                               >
                                 {it}
                               </Link>
@@ -185,35 +186,30 @@ export default function FilterBar() {
           </nav>
 
           {/* Mobile Filter Icon */}
-          <div
-            className="xl:hidden flex items-center gap-2 cursor-pointer"
+          <button
+            aria-label="Open menu"
             onClick={() => setMobileOpen(true)}
+            className="rounded hover:bg-gray-100 p-2"
           >
-            <button
-              aria-label="Filter"
-              className="p-2 rounded hover:bg-gray-100"
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-6 w-6 text-gray-700"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth="2"
             >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="h-6 w-6 text-gray-700"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth="2"
-              >
-                <line x1="4" y1="21" x2="4" y2="14" />
-                <line x1="4" y1="10" x2="4" y2="3" />
-                <line x1="12" y1="21" x2="12" y2="12" />
-                <line x1="12" y1="8" x2="12" y2="3" />
-                <line x1="20" y1="21" x2="20" y2="16" />
-                <line x1="20" y1="12" x2="20" y2="3" />
-                <circle cx="4" cy="12" r="2" fill="currentColor" />
-                <circle cx="12" cy="8" r="2" fill="currentColor" />
-                <circle cx="20" cy="16" r="2" fill="currentColor" />
-              </svg>
-            </button>
-            <p className="text-black text-base font-medium">Filter</p>
-          </div>
+              <line x1="4" y1="21" x2="4" y2="14" />
+              <line x1="4" y1="10" x2="4" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="12" />
+              <line x1="12" y1="8" x2="12" y2="3" />
+              <line x1="20" y1="21" x2="20" y2="16" />
+              <line x1="20" y1="12" x2="20" y2="3" />
+              <circle cx="4" cy="12" r="2" fill="currentColor" />
+              <circle cx="12" cy="8" r="2" fill="currentColor" />
+              <circle cx="20" cy="16" r="2" fill="currentColor" />
+            </svg>
+          </button>
         </div>
       </header>
 
