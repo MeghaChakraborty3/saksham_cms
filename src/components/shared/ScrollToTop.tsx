@@ -74,8 +74,6 @@ export default function ScrollToTop() {
     >
       <button
         onClick={scrollToTop}
-      
-     
         className={`group relative flex items-center justify-center w-12 h-12 rounded-full
           bg-blue-950 text-white border border-blue-950 shadow-[0_4px_12px_rgba(15,23,42,0.45)]
           cursor-pointer hover:scale-105 active:scale-95 transition-all duration-300 ease-in-out
