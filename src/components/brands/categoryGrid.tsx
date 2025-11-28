@@ -75,10 +75,10 @@ export default function CategoryGrid({
             spaceBetween={20}
             slidesPerView={4.5}
             breakpoints={{
-              320: { slidesPerView: 1.5 },
-              640: { slidesPerView: 2.5 },
-              1024: { slidesPerView: 3.3 },
-              1400: { slidesPerView: 4.5 },
+              320: { slidesPerView: 2 },
+              640: { slidesPerView: 2 },
+              1024: { slidesPerView: 3 },
+              1400: { slidesPerView: 4 },
             }}
             className="w-full rounded-2xl"
           >
@@ -90,7 +90,7 @@ export default function CategoryGrid({
                                 > */}
                 <article
                   className="relative rounded-2xl overflow-hidden"
-                  style={{ backgroundColor: brandColor || "#d52322" }}
+                  // style={{ backgroundColor: brandColor || "#d52322" }}
                 >
                   {/* <div className="relative w-full h-24 sm:h-32 xl:h-40">
                                         <Image
@@ -101,7 +101,7 @@ export default function CategoryGrid({
                                         />
                                     </div> */}
 
-                  <div className="flex items-center justify-center gap-3 p-2">
+                  <div className="flex items-center justify-center gap-3 ">
                     {(c.productSrcs || [c.image])
                       .slice(0, 3)
                       .map((p: string, idx: number) => (
@@ -121,10 +121,10 @@ export default function CategoryGrid({
 
                   {/* name */}
 
-                  <div className="  flex justify-center items-center p-4">
+                  <div className="  flex justify-center items-center p-2 md:p-4">
                     <h3
                       id={`cat-${c.id}`}
-                      className="text-base  sm:text-xl md:text-2xl 4xl:text-4xl font-semibold text-black tracking-wide  text-center"
+                      className="text-lg md:text-22 4xl:!text-2xl font-semibold text-black tracking-wide truncate text-center"
                     >
                       {c.name}
                     </h3>
@@ -140,7 +140,7 @@ export default function CategoryGrid({
                                         </Link> */}
                     <Link
                       href={`/category/${c.slug}`}
-                      className="text-xs 4xl:text-xl uppercase bg-white border px-4 py-2 rounded-md shadow-sm hover:bg-white transition"
+                      className="text-xs md:text-base 4xl!:text-xl uppercase bg-white border px-4 py-2 rounded-md shadow-sm hover:bg-white transition"
                       aria-label={`Shop all ${c.name}`}
                       style={{
                         color: brandColor || "#d52322",
