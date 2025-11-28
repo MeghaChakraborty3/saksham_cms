@@ -149,11 +149,11 @@ export default function BrandListFilterWise() {
                             </button>
 
                             {openDropdown === filterType && (
-                                <ul className="absolute top-full left-0 w-40 bg-white border border-gray shadow-md mt-1 z-20 rounded-md text-sm md:text-base">
+                                <ul className="absolute top-full left-0 w-60  h-64 overflow-y-auto bg-white border border-gray shadow-md mt-1 z-20 rounded-md text-sm md:text-base">
                                     {filters[filterType as keyof Filters].map((option, idx) => (
                                         <li
                                             key={idx}
-                                            className={`px-4 py-2 hover:bg-gray-100 text-black rounded-md cursor-pointer ${selectedFilters[filterType as keyof SelectedFilters] === option
+                                            className={`px-4 py-2 hover:bg-gray text-black rounded-md cursor-pointer ${selectedFilters[filterType as keyof SelectedFilters] === option
                                                 ? "bg-amber-100 font-medium"
                                                 : ""
                                                 }`}

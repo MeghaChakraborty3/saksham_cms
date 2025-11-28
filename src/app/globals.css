@@ -7,7 +7,7 @@
 @theme {
     --breakpoint-991: 991px;
     --breakpoint-4xl: 1706.67px;
-    --breakpoint-1400:1400px;
+    --breakpoint-1400: 1400px;
     --color-primary: rgba(0, 0, 0, 1);
     --color-secondary: rgba(139, 84, 48, 1);
     --color-white: rgba(255, 255, 255, 1);
@@ -28,11 +28,16 @@
 
 }
 
+
 * {
     box-sizing: border-box;
     scroll-behavior: smooth;
     transition: all .3s ease-in;
 
+}
+html, body {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
 }
 
 ::selection {

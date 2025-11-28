@@ -93,7 +93,7 @@ export default function BestSeller({ products }: BestSellerProps) {
                         className="h-40  md:h-80 4xl:!h-100 w-full object-contain transition-transform duration-300 group-hover:scale-105"
                       />
                     </div>
-                    <p className="mt-2 text-lg 4xl:!text-22 font-medium text-secondary truncate">
+                    <p className="mt-2 text-lg 4xl:!text-22 font-medium text-secondary truncate ">
                       {item.name}{" "}
                       <span className="text-base md:text-2xl">›</span>
                     </p>

@@ -23,8 +23,8 @@ export default function FilterBar({ categories }: { categories: Category[] }) {
   const searchInputRef = useRef<HTMLInputElement | null>(null);
 
   // Keep your dynamic logic
-  const mainCategories = categories.slice(0, 3);
-  const moreCategories = categories.slice(3);
+  const mainCategories = categories.slice(0, 2);
+  const moreCategories = categories.slice(2);
 
   const handleSearchSubmit = (value?: string) => {
     setMobileSearchOpen(false);
@@ -99,7 +99,7 @@ export default function FilterBar({ categories }: { categories: Category[] }) {
         </div>
 
         {/* -------------------- DESKTOP NAV (UNCHANGED) -------------------- */}
-        <nav className="hidden xl:block flex-1 overflow-visible">
+        <nav className="hidden lg:block flex-1 overflow-visible">
           <ul className="flex items-center gap-6 py-1">
             <li>
               <Link
@@ -215,7 +215,7 @@ export default function FilterBar({ categories }: { categories: Category[] }) {
         </form>
 
         {/* Mobile Buttons */}
-        <div className="xl:hidden flex items-center gap-3">
+        <div className="lg:hidden flex items-center gap-3">
           <button
             aria-label="Open search"
             onClick={() => setMobileSearchOpen(true)}
