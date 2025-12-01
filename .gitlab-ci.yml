@@ -1,0 +1,40 @@
+stages:
+  - install
+  - build
+  - deploy
+
+variables:
+  NODE_ENV: production
+
+cache:
+  paths:
+    - node_modules/
+
+install_dependencies:
+  stage: install
+  script:
+    - echo "Installing dependencies..."
+    - npm ci
+
+build_project:
+  stage: build
+  script:
+    - echo "Building Next.js project..."
+    - npm run build
+  artifacts:
+    paths:
+      - .next
+      - node_modules
+      - package.json
+      - next.config.ts
+
+deploy_to_server:
+  stage: deploy
+  script:
+    - echo "Deploying build to server..."
+    - rsync -avz --delete .next package.json next.config.ts node_modules/ /var/www/saksham/saksham-cmsd.demobiplabxyz.store/
+    - echo "✅ Deployment complete"
+  only:
+    - main
+  tags:
+    - saksham-cms
