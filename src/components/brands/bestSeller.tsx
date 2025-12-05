@@ -7,6 +7,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Autoplay } from "swiper/modules";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import "swiper/css";
+import { useEffect } from "react";
 
 interface ProductItem {
   id: string;
@@ -23,15 +24,34 @@ interface BestSellerProps {
 export default function BestSeller({ products }: BestSellerProps) {
   const prevRef = useRef<HTMLButtonElement | null>(null);
   const nextRef = useRef<HTMLButtonElement | null>(null);
+  const swiperRef = useRef<any>(null);
 
-  if (!products || products.length === 0)
-    return <p className="text-center py-10">No products available.</p>;
+  useEffect(() => {
+    if (
+      swiperRef.current &&
+      prevRef.current &&
+      nextRef.current
+    ) {
+      swiperRef.current.params.navigation.prevEl = prevRef.current;
+      swiperRef.current.params.navigation.nextEl = nextRef.current;
+
+      swiperRef.current.navigation.destroy();
+      swiperRef.current.navigation.init();
+      swiperRef.current.navigation.update();
+    }
+  }, []);
+
+
+
 
   // Desktop: show arrows only if more than 3 products
   const showDesktopArrows = products.length > 3;
 
   // Mobile: always show arrows
   const showMobileArrows = true;
+
+  if (!products || products.length === 0)
+    return <p className="text-center py-10">No products available.</p>;
 
   return (
     <section className="py-5 bg-soft-gold px-2">
@@ -48,11 +68,10 @@ export default function BestSeller({ products }: BestSellerProps) {
           </div>
 
           {/* Slider Section */}
-          <div className="relative flex flex-col items-center xl:py-10">
+          <div className="relative flex flex-col items-center ">
             <Swiper
               modules={[Navigation, Autoplay]}
-              spaceBetween={20}
-              slidesPerView={2}
+              onSwiper={(swiper) => (swiperRef.current = swiper)}
               navigation={{
                 prevEl: prevRef.current,
                 nextEl: nextRef.current,
@@ -80,7 +99,7 @@ export default function BestSeller({ products }: BestSellerProps) {
                 <SwiperSlide key={index}>
                   <Link
                     href={item.link || "#"}
-                    className="flex flex-col items-center text-center group"
+                    className="flex flex-col items-center text-center group xl:py-10"
                   >
                     <div className="w-full">
                       <Image
@@ -122,15 +141,30 @@ export default function BestSeller({ products }: BestSellerProps) {
 
             {/* Mobile Arrows — ALWAYS SHOW */}
             {showMobileArrows && (
+              // <div className="flex justify-center gap-4 mt-6 xl:hidden">
+              //   <button
+              //     ref={prevRef}
+              //     className="bg-btn shadow-lg rounded-full p-3 focus:outline-none hover:bg-btn/80 transition-colors"
+              //   >
+              //     <ChevronLeft className="w-4 h-4 text-white" />
+              //   </button>
+              //   <button
+              //     ref={nextRef}
+              //     className="bg-btn shadow-lg rounded-full p-3 focus:outline-none hover:bg-btn/80 transition-colors"
+              //   >
+              //     <ChevronRight className="w-4 h-4 text-white" />
+              //   </button>
+              // </div>
               <div className="flex justify-center gap-4 mt-6 xl:hidden">
                 <button
-                  ref={prevRef}
+                  onClick={() => swiperRef.current?.slidePrev()}
                   className="bg-btn shadow-lg rounded-full p-3 focus:outline-none hover:bg-btn/80 transition-colors"
                 >
                   <ChevronLeft className="w-4 h-4 text-white" />
                 </button>
+
                 <button
-                  ref={nextRef}
+                  onClick={() => swiperRef.current?.slideNext()}
                   className="bg-btn shadow-lg rounded-full p-3 focus:outline-none hover:bg-btn/80 transition-colors"
                 >
                   <ChevronRight className="w-4 h-4 text-white" />

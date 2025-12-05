@@ -14,7 +14,6 @@ interface RecipeLifeStyleProps {
 }
 
 export default function RecipeLifeStyle({ sections }: RecipeLifeStyleProps) {
-  if (!sections || sections.length === 0) return null;
 
   const PAGE_SIZE = 6;
   const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE);
@@ -23,6 +22,7 @@ export default function RecipeLifeStyle({ sections }: RecipeLifeStyleProps) {
     setVisibleCount((prev) => Math.min(prev + PAGE_SIZE, sections.length));
   };
 
+  if (!sections || sections.length === 0) return null;
   return (
     <section className="py-5 md:py-10 bg-soft-gold">
       <div className="container">
@@ -46,7 +46,7 @@ export default function RecipeLifeStyle({ sections }: RecipeLifeStyleProps) {
                 width={1000}
                 height={1000}
                 priority
-                 className="w-full h-50 md:h-100 2xl:h-130 4xl:!h-180 object-cover transition-transform duration-500 group-hover:scale-105"
+                className="w-full h-50 md:h-100 2xl:h-130 4xl:!h-180 object-cover transition-transform duration-500 group-hover:scale-105"
               />
 
               {/* Description Overlay */}

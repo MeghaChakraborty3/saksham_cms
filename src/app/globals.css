@@ -1,13 +1,14 @@
 @import url('https://fonts.googleapis.com/css2?family=Prompt:wght@100;200;300;400;500;600;700;800;900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Satisfy&display=swap');
 @import url('https://db.onlinewebfonts.com/c/a85294b3636dbceb69b900282a917b43?family=Shelby+W05+Bold');
+
 @import "tailwindcss";
 
 
 @theme {
     --breakpoint-991: 991px;
     --breakpoint-4xl: 1706.67px;
-    --breakpoint-1400:1400px;
+    --breakpoint-1400: 1400px;
     --color-primary: rgba(0, 0, 0, 1);
     --color-secondary: rgba(139, 84, 48, 1);
     --color-white: rgba(255, 255, 255, 1);
@@ -20,25 +21,58 @@
     --color-red: rgba(255, 0, 0, 1);
     --color-gray-bg: rgba(243, 243, 243, 1);
     --color-dark-sea-green: #a5a5a5;
+    --color-light-gray: #6464641f;
     --color-dark-green: rgba(0, 68, 21, 1);
     --color-light-dark: rgba(102, 102, 102, 1);
     --text-22: 22px;
     --color-off-white: rgba(246, 246, 246, 1);
     --text-40: 40px;
 
+
 }
 
 * {
-    box-sizing: border-box;
-    scroll-behavior: smooth;
-    transition: all .3s ease-in;
+    transition: all 0.3s ease-in;
+}
 
+html,
+body {
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+
+body.loading {
+    overflow: hidden;
+}
+
+body.loaded {
+    overflow: auto;
 }
 
 ::selection {
     background-color: var(--color-btn);
     color: var(--color-white);
 }
+
+::placeholder {
+    color: var(--color-drakgray);
+    opacity: 1;
+}
+
+/* select option color */
+select option {
+    background-color: var(--color-gary);
+    color: var(--color-drakgray);
+    cursor: pointer;
+}
+
+input[type="checkbox"] {
+    accent-color: var(--color-secondary);
+}
+
+/* font family */
 
 .font-satisfy {
     font-family: 'Satisfy' !important;
@@ -48,9 +82,45 @@
     font-family: "Shelby W05 Bold";
 }
 
+@font-face {
+    font-family: "Minion Pro";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("/assets/fonts/minionPro/MinionPro-Regular.woff2") format("woff2"),
+        url("/assets/fonts/minionPro/MinionPro-Regular.woff") format("woff"),
+        url("/assets/fonts/minionPro/MinionPro-Regular.otf") format("opentype");
+}
+
+
+@font-face {
+    font-family: "Minion Pro";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("/assets/fonts/minionPro/MinionPro-Bold.woff2") format("woff2"),
+        url("/assets/fonts/minionPro/MinionPro-Bold.woff") format("woff"),
+        url("/assets/fonts/minionPro/MinionPro-Bold.otf") format("opentype");
+}
+
+@font-face {
+    font-family: "Minion Pro";
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url("/assets/fonts/minionPro/MinionPro-Italic.woff2") format("woff2"),
+        url("/assets/fonts/minionPro/MinionPro-Italic.woff") format("woff"),
+        url("/assets/fonts/minionPro/MinionPro-Italic.otf") format("opentype");
+}
+
+.font-minion {
+    font-family: "Minion Pro", serif !important;
+}
+
 
 body {
-    font-family: "Prompt", sans-serif;
+    /* font-family: "Prompt", sans-serif; */
+    font-family: 'MinionPro', serif;
     background-color: rgba(255, 255, 255, 1);
     margin: 0;
     padding: 0;
@@ -85,19 +155,14 @@ body {
 .sec-title {
     font-size: 35px;
     font-weight: 600;
-    color: var(--color-secondary);
     margin-bottom: 10px;
     line-height: 120%;
-    letter-spacing: 1px;
+    color: var(--color-secondary);
 }
 
 @media(min-width:768px) {
     .sec-title {
         font-size: 40px;
-        font-weight: 600;
-        color: var(--color-secondary);
-        margin-bottom: 10px;
-        letter-spacing: 2px;
     }
 
 }
@@ -105,23 +170,12 @@ body {
 @media(min-width:1536px) {
     .sec-title {
         font-size: 50px;
-        font-weight: 600;
-        color: var(--color-secondary);
-        margin-bottom: 10px;
-        line-height: 120%;
-        letter-spacing: 3px;
     }
 }
 
 @media(min-width:1706.67px) {
     .sec-title {
         font-size: 60px;
-        font-weight: 600;
-        color: var(--color-secondary);
-        margin-bottom: 10px;
-        line-height: 120%;
-        letter-spacing: 5px;
-
     }
 }
 
@@ -159,34 +213,29 @@ body {
 
 /* page header main title */
 .page-m-title {
-    font-size: 48px;
-    letter-spacing: 2px;
-    color: var(--color-white);
+    font-size: 28px;
+    text-transform: uppercase;
     font-weight: 600;
+
 }
 
 @media(min-width:768px) {
     .page-m-title {
-        font-size: 60px;
-        letter-spacing: 3px;
-        color: var(--color-white);
-        font-weight: 600;
+        font-size: 36px;
     }
 }
 
 @media(min-width:1536px) {
     .page-m-title {
-        font-size: 70px;
-        letter-spacing: 5px;
-        color: var(--color-white);
-        font-weight: 600;
+        font-size: 42px;
+
     }
 }
 
 @media(min-width:1706.67px) {
     .page-m-title {
-        font-size: 80px;
-        letter-spacing: 10px;
+        font-size: 48px;
+
     }
 }
 

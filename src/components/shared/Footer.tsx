@@ -19,13 +19,13 @@ interface Section {
 }
 
 interface FooterProps {
-  data: Section[]; 
+  data?: Section[];
 }
 
 const Footer = ({ data }: FooterProps) => {
   if (!data || !Array.isArray(data)) return null;
 
-  
+
   const logoSection = data.find((s) => s.slug === 'footer-logo-2');
   const quickLinks = data.find((s) => s.slug === 'quick-links-2');
   const contacts = data.find((s) => s.slug === 'contacts-2');
@@ -41,7 +41,7 @@ const Footer = ({ data }: FooterProps) => {
       <div className="container">
         {/* Footer Sections */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 md:gap-8 py-10 text-white">
-          
+
           {/* Footer Logo */}
           <div>
             {logoSection?.image && (

@@ -208,7 +208,7 @@ export default function FilterBar({ categories }: { categories: Category[] }) {
               name="q"
               type="search"
               placeholder="Search for products"
-              className="w-full pl-10 pr-4 py-3 rounded-sm border-2 border-btn bg-white  text-base 4xl:text-xl placeholder-btn focus:outline-none"
+              className="w-full pl-10 pr-4 py-3 rounded-sm border-2 border-btn bg-white  text-base 4xl:text-xl !placeholder-btn focus:outline-none"
               aria-label="Search"
             />
           </div>
@@ -267,25 +267,22 @@ export default function FilterBar({ categories }: { categories: Category[] }) {
 
       {/* ------------------------ MOBILE SEARCH OVERLAY ------------------------ */}
       <div
-        className={`fixed inset-0 z-50 flex items-center justify-center transition-opacity duration-300 ${
-          mobileSearchOpen
-            ? "opacity-100 pointer-events-auto"
-            : "opacity-0 pointer-events-none"
-        }`}
+        className={`fixed inset-0 z-50 flex items-center justify-center transition-opacity duration-300 ${mobileSearchOpen
+          ? "opacity-100 pointer-events-auto"
+          : "opacity-0 pointer-events-none"
+          }`}
       >
         <div
-          className={`absolute inset-0 bg-black/50 backdrop-blur-sm transition-opacity duration-300 ${
-            mobileSearchOpen ? "opacity-100" : "opacity-0"
-          }`}
+          className={`absolute inset-0 bg-black/50 backdrop-blur-sm transition-opacity duration-300 ${mobileSearchOpen ? "opacity-100" : "opacity-0"
+            }`}
           onClick={() => setMobileSearchOpen(false)}
         />
 
         <div
-          className={`relative w-full max-w-lg mx-4 transition-transform duration-300 ${
-            mobileSearchOpen
-              ? "translate-y-0 scale-100"
-              : "translate-y-4 scale-95"
-          }`}
+          className={`relative w-full max-w-lg mx-4 transition-transform duration-300 ${mobileSearchOpen
+            ? "translate-y-0 scale-100"
+            : "translate-y-4 scale-95"
+            }`}
         >
           <div className="bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden">
             <form
@@ -335,15 +332,13 @@ export default function FilterBar({ categories }: { categories: Category[] }) {
 
       {/* --------------------------- MOBILE DRAWER --------------------------- */}
       <div
-        className={`fixed inset-0 z-50 transition-opacity duration-200 ${
-          mobileOpen ? "pointer-events-auto" : "pointer-events-none"
-        }`}
+        className={`fixed inset-0 z-50 transition-opacity duration-200 ${mobileOpen ? "pointer-events-auto" : "pointer-events-none"
+          }`}
       >
         {/* Backdrop */}
         <div
-          className={`absolute inset-0 bg-black/50 transition-opacity duration-200 ${
-            mobileOpen ? "opacity-100" : "opacity-0"
-          }`}
+          className={`absolute inset-0 bg-black/50 transition-opacity duration-200 ${mobileOpen ? "opacity-100" : "opacity-0"
+            }`}
           onClick={() => {
             setMobileOpen(false);
             setMobileOpenId(null);
@@ -353,9 +348,8 @@ export default function FilterBar({ categories }: { categories: Category[] }) {
         {/* Drawer */}
         <div
           ref={mobileMenuRef}
-          className={`fixed left-0 right-0 bottom-0 bg-white rounded-t-xl shadow-xl max-h-[80vh] overflow-auto transform transition-transform duration-300 ${
-            mobileOpen ? "translate-y-0" : "translate-y-full"
-          }`}
+          className={`fixed left-0 right-0 bottom-0 bg-white rounded-t-xl shadow-xl max-h-[80vh] overflow-auto transform transition-transform duration-300 ${mobileOpen ? "translate-y-0" : "translate-y-full"
+            }`}
         >
           <div className="px-4 pt-4 pb-6">
             {/* Header */}
@@ -433,9 +427,8 @@ export default function FilterBar({ categories }: { categories: Category[] }) {
 
                       {/* Arrow Icon */}
                       <svg
-                        className={`w-5 h-5 transition-transform duration-200 ${
-                          mobileOpenId === "more" ? "rotate-180" : ""
-                        }`}
+                        className={`w-5 h-5 transition-transform duration-200 ${mobileOpenId === "more" ? "rotate-180" : ""
+                          }`}
                         fill="none"
                         stroke="currentColor"
                         strokeWidth="2"
@@ -451,9 +444,8 @@ export default function FilterBar({ categories }: { categories: Category[] }) {
 
                     {/* Collapsible Content */}
                     <ul
-                      className={`pl-4 overflow-hidden transition-all duration-900 ${
-                        mobileOpenId === "more" ? "max-h-96 mt-2" : "max-h-0"
-                      }`}
+                      className={`pl-4 overflow-hidden transition-all duration-900 ${mobileOpenId === "more" ? "max-h-96 mt-2" : "max-h-0"
+                        }`}
                     >
                       {moreCategories.map((cat) => (
                         <li key={cat.id} className="py-2">

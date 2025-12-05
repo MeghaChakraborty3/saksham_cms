@@ -133,7 +133,7 @@ export default function BrandListFilterWise() {
 
                 {/* Filters */}
                 <div className="flex flex-wrap justify-center gap-4 mb-12 relative">
-                    {Object.keys(filters).map((filterType) => (
+                    {/* {Object.keys(filters).map((filterType) => (
                         <div key={filterType} className="relative">
                             <button
                                 type="button"
@@ -167,7 +167,7 @@ export default function BrandListFilterWise() {
                                 </ul>
                             )}
                         </div>
-                    ))}
+                    ))} */}
                 </div>
 
                 {/* Brands Grid */}
