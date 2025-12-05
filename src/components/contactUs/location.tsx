@@ -111,7 +111,7 @@ export default function Location() {
     <section className="py-10 md:py-20 bg-soft-gold">
       <div className="container mx-auto">
         <div className="rounded-lg">
-          <div className="grid grid-cols-1 lg:grid-cols-11 gap-x-6 lg:gap-y-6">
+          <div className="grid grid-cols-1 lg:grid-cols-11 gap-6 lg:gap-y-6">
             {/* LEFT — LOCATION LIST */}
             <div className="md:col-span-5 ">
               <div className="grid grid-cols-1 sm:grid-cols-2   gap-4 h-full w-full">

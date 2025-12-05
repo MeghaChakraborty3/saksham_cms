@@ -1,4 +1,3 @@
-'use client';
 
 import Image from 'next/image';
 import Link from 'next/link';
@@ -19,7 +18,7 @@ interface Section {
 }
 
 interface FooterProps {
-  data?: Section[];
+  data: Section[];
 }
 
 const Footer = ({ data }: FooterProps) => {
@@ -27,8 +26,11 @@ const Footer = ({ data }: FooterProps) => {
 
 
   const logoSection = data.find((s) => s.slug === 'footer-logo-2');
+
   const quickLinks = data.find((s) => s.slug === 'quick-links-2');
+
   const contacts = data.find((s) => s.slug === 'contacts-2');
+
   const legal = data.find((s) => s.slug === 'legal-2');
 
   return (

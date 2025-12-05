@@ -58,7 +58,7 @@ export default function ContactFrom() {
                 We’d love to hear from you! Whether it’s feedback, appreciation,
                 or a concern— we are all ears. Write to us at
               </p>
-              <p className="mt-2 text-primary text-base md:text-xl 4xl:!text-22">
+              <p className="mt-2 text-drakgray text-base md:text-xl 4xl:!text-22">
                 info@sakshamimpex.com
               </p>
             </div>
@@ -95,11 +95,10 @@ export default function ContactFrom() {
                         <span
                           className={`
           absolute rounded-full transition-all duration-200
-          ${
-            option === "dist"
-              ? "w-4 h-4 bg-secondary"
-              : "w-0 h-0 bg-transparent"
-          }
+          ${option === "dist"
+                              ? "w-4 h-4 bg-secondary"
+                              : "w-0 h-0 bg-transparent"
+                            }
         `}
                         />
                       </span>
@@ -167,9 +166,8 @@ export default function ContactFrom() {
                         <span
                           className={`
           absolute rounded-full transition-all duration-200
-          ${
-            option === "oth" ? "w-4 h-4 bg-secondary" : "w-0 h-0 bg-transparent"
-          }
+          ${option === "oth" ? "w-4 h-4 bg-secondary" : "w-0 h-0 bg-transparent"
+                            }
         `}
                         />
                       </span>
