@@ -127,7 +127,7 @@ export default function FilterBar({ categories }: { categories: Category[] }) {
 
             {moreCategories.length > 0 && (
               <li className="relative group">
-                <button className="inline-flex items-center text-base 4xl:text-xl px-2 py-2 whitespace-nowrap text-secondary hover:text-black font-medium">
+                <button className="inline-flex items-center cursor-pointer text-base 4xl:text-xl px-2 py-2 whitespace-nowrap text-secondary hover:text-black cursor-po font-medium">
                   More
                   <svg
                     className="ml-1 h-4 w-4 transform transition-transform duration-150 group-hover:-rotate-180"
@@ -142,8 +142,8 @@ export default function FilterBar({ categories }: { categories: Category[] }) {
                   </svg>
                 </button>
 
-                <div className="absolute left-0 top-full  bg-white shadow-lg border border-gray-100 rounded-md w-48 z-50 hidden group-hover:block">
-                  <ul className="py-2 ">
+                <div className="absolute left-0 top-full  bg-white shadow-lg border border-gray-100 rounded-md w-60 z-50 hidden group-hover:block">
+                  <ul className="py-2 max-h-80  overflow-auto">
                     {moreCategories.map((cat) => (
                       <li key={cat.id}>
                         {/* <Link
@@ -219,7 +219,7 @@ export default function FilterBar({ categories }: { categories: Category[] }) {
           <button
             aria-label="Open search"
             onClick={() => setMobileSearchOpen(true)}
-            className="p-2 rounded hover:bg-gray-100"
+            className="p-2 rounded hover:bg-gray-100 cursor-pointer"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -245,7 +245,7 @@ export default function FilterBar({ categories }: { categories: Category[] }) {
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              className="h-6 w-6 text-gray-700"
+              className="h-6 w-6 text-gray-700 cursor-pointer"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
@@ -321,7 +321,7 @@ export default function FilterBar({ categories }: { categories: Category[] }) {
 
               <button
                 onClick={() => setMobileSearchOpen(false)}
-                className="p-2 rounded hover:bg-gray-100"
+                className="p-2 rounded hover:bg-gray-100 cursor-pointer"
               >
                 ✕
               </button>
@@ -371,7 +371,7 @@ export default function FilterBar({ categories }: { categories: Category[] }) {
                   setMobileOpen(false);
                   setMobileOpenId(null);
                 }}
-                className="p-2 rounded hover:bg-gray-100"
+                className="p-2 rounded hover:bg-gray-100 cursor-pointer"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"

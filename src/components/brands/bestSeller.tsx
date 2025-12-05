@@ -158,14 +158,14 @@ export default function BestSeller({ products }: BestSellerProps) {
               <div className="flex justify-center gap-4 mt-6 xl:hidden">
                 <button
                   onClick={() => swiperRef.current?.slidePrev()}
-                  className="bg-btn shadow-lg rounded-full p-3 focus:outline-none hover:bg-btn/80 transition-colors"
+                  className="bg-btn shadow-lg rounded-full p-3 focus:outline-none hover:bg-btn/80 transition-colors  cursor-pointer"
                 >
                   <ChevronLeft className="w-4 h-4 text-white" />
                 </button>
 
                 <button
                   onClick={() => swiperRef.current?.slideNext()}
-                  className="bg-btn shadow-lg rounded-full p-3 focus:outline-none hover:bg-btn/80 transition-colors"
+                  className="bg-btn shadow-lg rounded-full p-3 focus:outline-none hover:bg-btn/80 transition-colors  cursor-pointer"
                 >
                   <ChevronRight className="w-4 h-4 text-white" />
                 </button>

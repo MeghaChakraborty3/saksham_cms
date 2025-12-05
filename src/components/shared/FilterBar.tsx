@@ -189,7 +189,7 @@ export default function FilterBar() {
           <button
             aria-label="Open menu"
             onClick={() => setMobileOpen(true)}
-            className="rounded hover:bg-gray-100 p-2"
+            className="rounded hover:bg-gray-100 p-2 cursor-pointer"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -254,7 +254,7 @@ export default function FilterBar() {
                   setMobileOpen(false);
                   setMobileOpenId(null);
                 }}
-                className="p-2 rounded hover:bg-gray-100"
+                className="p-2 rounded hover:bg-gray-100 cursor-pointer"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"

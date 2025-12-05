@@ -44,7 +44,7 @@ export default function DistributorNetwork({ uid }: { uid: string }) {
 
     if (!fields.length) return null;
 
-    // 🔹 Build dynamic validation schema
+    //  Build dynamic validation schema
     const validationSchema = Yup.object(
         fields.reduce((acc, field) => {
             if (field.required) {
@@ -116,7 +116,7 @@ export default function DistributorNetwork({ uid }: { uid: string }) {
                                     // Textarea
                                     if (type === "textarea") {
                                         return (
-                                            <div key={name} className="col-span-1 md:col-span-2">
+                                            <span key={name} className="col-span-1 md:col-span-2">
                                                 <FormikField
                                                     as="textarea"
                                                     id={name}
@@ -129,7 +129,7 @@ export default function DistributorNetwork({ uid }: { uid: string }) {
                                                     component="div"
                                                     className="text-red-500 text-sm mt-1"
                                                 />
-                                            </div>
+                                            </span>
                                         );
                                     }
 
@@ -140,7 +140,7 @@ export default function DistributorNetwork({ uid }: { uid: string }) {
                                         colClass = "md:col-span-1";
 
                                     return (
-                                        <div key={name} className={colClass}>
+                                        <span key={name} className={colClass}>
                                             <FormikField
                                                 type={type}
                                                 id={name}
@@ -153,7 +153,7 @@ export default function DistributorNetwork({ uid }: { uid: string }) {
                                                 component="div"
                                                 className="text-red-500 text-sm mt-1"
                                             />
-                                        </div>
+                                        </span>
                                     );
                                 })}
 
@@ -180,7 +180,7 @@ export default function DistributorNetwork({ uid }: { uid: string }) {
                     <div className="bg-white rounded-lg shadow-lg p-6 w-[90%] sm:w-[400px] text-center">
                         <div className="text-green-500 text-5xl mb-4">✓</div>
                         <h3 className="text-xl font-semibold mb-2">Form Submitted Successfully!</h3>
-                        <p className="text-gray-600 text-sm">
+                        <p className="text-darkgary text-sm">
                             Thank you for joining our distributor network.
                         </p>
                     </div>
