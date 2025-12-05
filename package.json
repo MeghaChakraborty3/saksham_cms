@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --turbopack",
+    "dev": "PORT=5175 next dev --turbopack",
     "build": "next build --turbopack",
-    "start": "next start",
+    "start": "PORT=5175 next start",
     "lint": "eslint"
   },
   "dependencies": {
@@ -24,6 +24,7 @@
     "react-dom": "19.1.0",
     "react-icons": "^5.5.0",
     "swiper": "^12.0.2",
+    "tailwind-scrollbar": "^4.0.2",
     "yup": "^1.7.1"
   },
   "devDependencies": {

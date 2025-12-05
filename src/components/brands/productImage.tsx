@@ -22,7 +22,7 @@ export default function ProductImages({ sections }: ProductImagesProps) {
 
         return (
             <section className="py-5 md:py-10 bg-soft-gold">
-                <div className="container mx-auto px-4">
+             
                     <div className="w-full overflow-hidden rounded-xl">
                         <Image
                             src={item.image || "/assets/images/fallback.png"}
@@ -33,7 +33,7 @@ export default function ProductImages({ sections }: ProductImagesProps) {
                             priority
                         />
                     </div>
-                </div>
+              
             </section>
         );
     }

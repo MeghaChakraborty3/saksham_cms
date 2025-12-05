@@ -31,6 +31,7 @@
 
 }
 
+
 * {
     transition: all 0.3s ease-in;
 }
@@ -49,6 +50,10 @@ body.loading {
 
 body.loaded {
     overflow: auto;
+}
+html, body {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
 }
 
 ::selection {

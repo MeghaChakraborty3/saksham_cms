@@ -21,7 +21,6 @@ export default function RecipeLifeStyle({ sections }: RecipeLifeStyleProps) {
   const handleLoadMore = () => {
     setVisibleCount((prev) => Math.min(prev + PAGE_SIZE, sections.length));
   };
-
   if (!sections || sections.length === 0) return null;
   return (
     <section className="py-5 md:py-10 bg-soft-gold">
