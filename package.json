@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "PORT=5175 next dev --turbopack",
+    "dev": "next dev --turbopack",
     "build": "next build --turbopack",
-    "start": "PORT=5175 next start",
+    "start": "next start",
     "lint": "eslint"
   },
   "dependencies": {
@@ -16,6 +16,7 @@
     "@fortawesome/react-fontawesome": "^3.1.0",
     "@studio-freight/lenis": "^1.0.42",
     "axios": "^1.12.2",
+    "cross-env": "^7.0.3",
     "crypto": "^1.0.1",
     "formik": "^2.4.6",
     "lucide-react": "^0.544.0",
