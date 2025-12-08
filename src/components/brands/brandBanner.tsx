@@ -70,7 +70,8 @@ export default function BrandBanner({ banners }: { banners: Banner[] }) {
                         <SwiperSlide key={banner.id}>
                             <div className="w-full flex justify-center">
                                 <Image
-                                    src={banner.desktopImage}
+                                    src={`${banner?.desktopImage}?tr=orig-true`}
+                                    // src={banner.desktopImage}                                   
                                     alt={banner.title || `slide-${banner.id}`}
                                     width={1920}
                                     height={1080}

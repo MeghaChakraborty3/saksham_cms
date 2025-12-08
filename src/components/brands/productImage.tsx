@@ -22,18 +22,19 @@ export default function ProductImages({ sections }: ProductImagesProps) {
 
         return (
             <section className="py-5 md:py-10 bg-soft-gold">
-             
-                    <div className="w-full overflow-hidden rounded-xl">
-                        <Image
-                            src={item.image || "/assets/images/fallback.png"}
-                            alt={item.title || "Banner Image"}
-                            width={1920}
-                            height={500}
-                            className="w-full h-auto object-cover"
-                            priority
-                        />
-                    </div>
-              
+
+                <div className="w-full overflow-hidden rounded-xl">
+                    <Image
+                        src={`${item?.image}?tr=orig-true` || "/assets/images/fallback.png"}
+                        // src={item.image || "/assets/images/fallback.png"}
+                        alt={item.title || "Banner Image"}
+                        width={1920}
+                        height={500}
+                        className="w-full h-auto object-cover"
+                        priority
+                    />
+                </div>
+
             </section>
         );
     }
@@ -46,12 +47,21 @@ export default function ProductImages({ sections }: ProductImagesProps) {
                     {/* Main Full Height Image */}
                     {sections[0] && (
                         <div className="relative overflow-hidden rounded-xl">
-                            <Image
+                            {/* <Image
                                 src={sections[0].image || "/assets/images/fallback.png"}
+                                // src={sections?.[0]?.image ? sections[0].image : "/assets/images/fallback.png?tr=orig-true"}
                                 alt={sections[0].title || "Main Product Image"}
                                 width={621}
                                 height={400}
                                 className="w-full h-full object-cover"
+                                priority
+                            /> */}
+
+                            <Image
+                                src={`${sections[0]?.image}?tr=orig-true` || "/assets/images/fallback.png"}
+                                alt={sections[0]?.title || "Main Product Image"}
+                                width={621}
+                                height={400}
                                 priority
                             />
                         </div>
@@ -62,7 +72,7 @@ export default function ProductImages({ sections }: ProductImagesProps) {
                         {sections[1] && (
                             <div className="relative overflow-hidden rounded-xl">
                                 <Image
-                                    src={sections[1].image || "/assets/images/fallback.png"}
+                                    src={`${sections[1]?.image}?tr=orig-true` || "/assets/images/fallback.png"}
                                     alt={sections[1].title || "Product Image 1"}
                                     width={600}
                                     height={300}
@@ -75,7 +85,7 @@ export default function ProductImages({ sections }: ProductImagesProps) {
                         {sections[2] && (
                             <div className="relative overflow-hidden rounded-xl">
                                 <Image
-                                    src={sections[2].image || "/assets/images/fallback.png"}
+                                    src={`${sections[2]?.image}?tr=orig-true` || "/assets/images/fallback.png"}
                                     alt={sections[2].title || "Product Image 2"}
                                     width={600}
                                     height={300}
