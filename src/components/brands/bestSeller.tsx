@@ -114,6 +114,7 @@ export default function BestSeller({ products }: BestSellerProps) {
                         width={600}
                         height={240}
                         className="h-40  md:h-80 4xl:!h-100 w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                        unoptimized
                       />
                     </div>
                     <p className="mt-2 text-lg 4xl:!text-22 font-medium text-secondary truncate ">

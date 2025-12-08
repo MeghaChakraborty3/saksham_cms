@@ -31,6 +31,7 @@ export default function ProductImages({ sections }: ProductImagesProps) {
                         height={500}
                         className="w-full h-auto object-cover"
                         priority
+                        unoptimized
                     />
                 </div>
             </section>
@@ -52,6 +53,7 @@ export default function ProductImages({ sections }: ProductImagesProps) {
                                 height={1769}
                                 className="w-full h-full object-cover"
                                 priority
+                                unoptimized
                             />
                         </div>
                     )}
@@ -68,6 +70,7 @@ export default function ProductImages({ sections }: ProductImagesProps) {
                                     height={880}
                                     className="w-full h-auto object-cover"
                                     priority
+                                    unoptimized
                                 />
                             </div>
                         )}
@@ -82,6 +85,7 @@ export default function ProductImages({ sections }: ProductImagesProps) {
                                     height={880}
                                     className="w-full h-auto object-cover"
                                     priority
+                                    unoptimized
                                 />
                             </div>
                         )}

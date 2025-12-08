@@ -30,6 +30,7 @@ export default function BannerImages({ sections }: OtherImagesProps) {
                         height={800}
                         className="w-full h-auto"
                         priority
+                        unoptimized
                     />
                 </div>
             )}
@@ -49,6 +50,7 @@ export default function BannerImages({ sections }: OtherImagesProps) {
                                     width={1920}
                                     height={281}
                                     className="w-full h-full object-cover"
+                                    unoptimized
                                 />
                             </div>
                         ))}

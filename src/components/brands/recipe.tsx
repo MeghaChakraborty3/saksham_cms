@@ -40,12 +40,14 @@ export default function RecipeLifeStyle({ sections }: RecipeLifeStyleProps) {
             >
               {/* Image */}
               <Image
-                src={item.image || "/assets/images/fallback.png"}
+                // src={item.image || "/assets/images/fallback.png"}
+                src={`${item?.image}?tr=orig-true` || "/assets/images/fallback.png"}
                 alt={item.alt || "Recipe Image"}
                 width={1000}
                 height={1000}
                 priority
                 className="w-full h-50 md:h-100 2xl:h-130 4xl:!h-180 object-cover transition-transform duration-500 group-hover:scale-105"
+                unoptimized
               />
 
               {/* Description Overlay */}

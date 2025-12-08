@@ -28,6 +28,7 @@ export default function OtherImages({ sections }: OtherImagesProps) {
                         height={100}
                         className="w-full h-auto object-contain"
                         priority
+                        unoptimized
                     />
                 </div>
             ))}

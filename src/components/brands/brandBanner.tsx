@@ -77,6 +77,7 @@ export default function BrandBanner({ banners }: { banners: Banner[] }) {
                                     height={475}
                                     priority={banner.id === banners[0].id}
                                     className="w-full h-auto"
+                                    unoptimized
                                 />
                             </div>
 

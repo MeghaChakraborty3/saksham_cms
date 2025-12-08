@@ -29,6 +29,7 @@ export default function CategoryBanner({ sections }: CategoryBannerProps) {
                     height={300}
                     className="w-full h-auto"
                     priority
+                    unoptimized
                 />
             </div>
         </section>

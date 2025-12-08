@@ -92,6 +92,7 @@ export default function FilterBar({ categories }: { categories: Category[] }) {
               width={200}
               height={40}
               className="object-contain py-2"
+              unoptimized
             />
           ) : (
             <div className="text-gray-400 text-sm">No Logo</div>
@@ -356,13 +357,19 @@ export default function FilterBar({ categories }: { categories: Category[] }) {
             <div className="flex items-center justify-between">
               <div className="w-20">
                 <Image
+                  // src={
+                  //   categories[0]?.brandLogo || "/assets/images/mutti-logo.webp"
+                  // }
                   src={
-                    categories[0]?.brandLogo || "/assets/images/mutti-logo.webp"
+                    categories[0]?.brandLogo
+                      ? `${categories[0].brandLogo}?tr=orig-true`
+                      : "/assets/images/mutti-logo.webp"
                   }
                   alt="logo"
                   width={160}
                   height={34}
                   className="object-contain"
+                  unoptimized
                 />
               </div>
               <button
@@ -405,7 +412,7 @@ export default function FilterBar({ categories }: { categories: Category[] }) {
                 {mainCategories.map((cat) => (
                   <li key={cat.id} className="py-3">
                     <Link
-                      href={`/category/${cat.slug}`}
+                      href={`/ category / ${cat.slug}`}
                       className="text-base font-medium text-black block"
                       onClick={() => setMobileOpen(false)}
                     >
@@ -465,7 +472,7 @@ export default function FilterBar({ categories }: { categories: Category[] }) {
             </nav>
           </div>
         </div>
-      </div>
-    </header>
+      </div >
+    </header >
   );
 }
