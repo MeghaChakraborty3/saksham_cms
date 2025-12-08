@@ -23,11 +23,11 @@ export default function BannerImages({ sections }: OtherImagesProps) {
             {banner && (
                 <div className="w-full">
                     <Image
-                        // src={banner.image || "/assets/images/fallback.png"}
+                        //   src={banner.image || "/assets/images/fallback.png"}
                         src={`${banner?.image}?tr=orig-true` || "/assets/images/fallback.png"}
                         alt={banner.title || "Banner Image"}
                         width={1920}
-                        height={300}
+                        height={800}
                         className="w-full h-auto"
                         priority
                     />
@@ -46,8 +46,8 @@ export default function BannerImages({ sections }: OtherImagesProps) {
                                     // src={item.image || "/assets/images/fallback.png"}
                                     src={`${item?.image}?tr=orig-true` || "/assets/images/fallback.png"}
                                     alt={item.title || "Other Image"}
-                                    width={600}
-                                    height={300}
+                                    width={1920}
+                                    height={281}
                                     className="w-full h-full object-cover"
                                 />
                             </div>

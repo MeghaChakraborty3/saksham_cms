@@ -48,7 +48,7 @@ export default function ProductLaunch({ data }: { data: NewsEventSection | undef
 
                                 <div className="mt-auto">
                                     <button
-                                        className="inline-block bg-btn text-white px-4 py-2 rounded text-base md:text-lg font-medium hover:shadow-md transition"
+                                        className="inline-block bg-btn text-white px-4 py-2 rounded text-base md:text-lg font-medium hover:shadow-md transition cursor-pointer"
                                     >
                                         <Link href={`/news-events/${launch.slug}`}>Read More</Link>
                                     </button>

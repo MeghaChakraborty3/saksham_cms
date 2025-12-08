@@ -70,11 +70,11 @@ export default function BrandBanner({ banners }: { banners: Banner[] }) {
                         <SwiperSlide key={banner.id}>
                             <div className="w-full flex justify-center">
                                 <Image
+                                    //   src={banner.desktopImage}
                                     src={`${banner?.desktopImage}?tr=orig-true`}
-                                    // src={banner.desktopImage}                                   
                                     alt={banner.title || `slide-${banner.id}`}
                                     width={1920}
-                                    height={1080}
+                                    height={475}
                                     priority={banner.id === banners[0].id}
                                     className="w-full h-auto"
                                 />
@@ -85,7 +85,7 @@ export default function BrandBanner({ banners }: { banners: Banner[] }) {
                                 <div className="absolute bottom-8 left-8 z-20">
                                     <button
                                         onClick={() => setShowPopup(true)}
-                                        className="bg-white/80 hover:bg-white text-black px-6 py-2 rounded-lg font-semibold shadow-lg transition-all duration-300"
+                                        className="bg-white/80 hover:bg-white text-black px-6 py-2 rounded-lg font-semibold shadow-lg transition-all duration-300 cursor-pointer"
                                     >
                                         {banner.ctaText}
                                     </button>
@@ -121,9 +121,7 @@ export default function BrandBanner({ banners }: { banners: Banner[] }) {
             {showPopup && (
                 <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50">
                     <div className="bg-white p-6 rounded-2xl shadow-xl relative w-[90%] max-w-md text-center">
-                        <h3 className="text-xl font-semibold mb-4">
-                            Popup Opened!
-                        </h3>
+                        <h3 className="text-xl font-semibold mb-4">Popup Opened!</h3>
                         <p className="text-gray-600 mb-6">
                             This popup appears when you click the CTA button.
                         </p>

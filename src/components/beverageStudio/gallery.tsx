@@ -126,7 +126,7 @@ export default function Gallery({ data }: GalleryProps) {
                                         alt={item.alt || item.title || "Gallery image"}
                                         width={400}
                                         height={400}
-                                        className="object-cover w-full h-full border-b-2 border-btn group-hover:scale-105 transition-transform duration-300"
+                                        className="object-cover w-full h-full border-b-2 border-btn"
                                         loading="lazy"
                                     />
                                 </div>

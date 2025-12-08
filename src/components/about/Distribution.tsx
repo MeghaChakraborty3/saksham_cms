@@ -32,7 +32,7 @@ export default function Distribution({ data }: { data: AboutSection | undefined 
 
                         <button
                             type="button"
-                            className="site_btn hover:border-btn border-2"
+                            className="site_btn hover:border-btn border-2 cursor-pointer"
                         >
                             {data.cta}
                         </button>
