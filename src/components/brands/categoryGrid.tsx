@@ -110,10 +110,12 @@ export default function CategoryGrid({
                           className="relative w-3/3 h-40  md:h-80 4xl:!h-90"
                         >
                           <Image
-                            src={p || "/assets/images/placeholder.png"}
+                            // src={p || "/assets/images/placeholder.png"}
+                            src={p ? `${p}?tr=orig-true` : "/assets/images/placeholder.png"}
                             alt={`${c.name} product ${idx + 1}`}
                             fill
                             className="object-contain object-center"
+                            unoptimized
                           />
                         </div>
                       ))}

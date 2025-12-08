@@ -58,6 +58,7 @@ export default function BestSeller({ products }: BestSellerProps) {
       <div
         className="py-10 bg-center bg-cover mx-auto border-btn border-2"
         style={{ backgroundImage: "url('/assets/images/seller_bg.png')" }}
+
       >
         <div className="container">
           {/* Section Title */}
@@ -103,13 +104,17 @@ export default function BestSeller({ products }: BestSellerProps) {
                   >
                     <div className="w-full">
                       <Image
-                        src={
-                          item.baseImage || "/assets/images/default-gallery.jpg"
+                        // src={
+                        //   item.baseImage || "/assets/images/default-gallery.jpg"
+                        // }
+                        src=
+                        {`${item?.baseImage}?tr=orig-true` || "/assets/images/default-gallery.jpg"
                         }
                         alt={item.name}
                         width={600}
                         height={240}
                         className="h-40  md:h-80 4xl:!h-100 w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                        unoptimized
                       />
                     </div>
                     <p className="mt-2 text-lg 4xl:!text-22 font-medium text-secondary truncate ">
