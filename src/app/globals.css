@@ -27,10 +27,7 @@
     --text-22: 22px;
     --color-off-white: rgba(246, 246, 246, 1);
     --text-40: 40px;
-
-
 }
-
 
 * {
     transition: all 0.3s ease-in;
@@ -43,6 +40,9 @@ body {
     -moz-osx-font-smoothing: grayscale;
 }
 
+body.force-hover .group .dev-overlay-force {
+    opacity: 1 !important;
+}
 
 body.loading {
     overflow: hidden;
@@ -51,9 +51,11 @@ body.loading {
 body.loaded {
     overflow: auto;
 }
-html, body {
-  scroll-behavior: smooth;
-  -webkit-overflow-scrolling: touch;
+
+html,
+body {
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
 }
 
 ::selection {
@@ -66,7 +68,6 @@ html, body {
     opacity: 1;
 }
 
-/* select option color */
 select option {
     background-color: var(--color-gary);
     color: var(--color-drakgray);
@@ -75,6 +76,10 @@ select option {
 
 input[type="checkbox"] {
     accent-color: var(--color-secondary);
+}
+
+.group:hover>div {
+    opacity: 1;
 }
 
 /* font family */
