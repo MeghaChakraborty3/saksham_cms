@@ -14,7 +14,6 @@ interface RecipeLifeStyleProps {
 }
 
 export default function RecipeLifeStyle({ sections }: RecipeLifeStyleProps) {
-
   const PAGE_SIZE = 6;
   const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE);
 
@@ -41,7 +40,9 @@ export default function RecipeLifeStyle({ sections }: RecipeLifeStyleProps) {
               {/* Image */}
               <Image
                 // src={item.image || "/assets/images/fallback.png"}
-                src={`${item?.image}?tr=orig-true` || "/assets/images/fallback.png"}
+                src={
+                  `${item?.image}?tr=orig-true` || "/assets/images/fallback.png"
+                }
                 alt={item.alt || "Recipe Image"}
                 width={1000}
                 height={1000}
