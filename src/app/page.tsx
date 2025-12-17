@@ -10,6 +10,9 @@ import OurJourneySection from "@/components/home/OurJourneySection";
 import { fetchHomeData, fetchTestimonialData } from "@/services/home.service";
 import { ClientTestimonial, HomeSection } from "@/types/home.type";
 
+// Ensure this route is always dynamic so it fetches fresh backend data
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 export default async function Home() {
   let homeData: HomeSection[] = [];

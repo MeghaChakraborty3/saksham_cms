@@ -71,11 +71,9 @@ export default async function BrandPage(props: { params: Promise<{ slug: string 
       />
 
       <BannerImages sections={otherSections[1]?.subsections || []} />
-
       <CategoryBanner
         sections={categoryBanner ? [categoryBanner] : []}
       />
-
       <CategoryGrid
         categories={categoriesWithLogo}
         brandColor={brand?.color}

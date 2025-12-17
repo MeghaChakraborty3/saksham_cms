@@ -17,6 +17,10 @@ import "@fortawesome/fontawesome-svg-core/styles.css";
 import { config } from "@fortawesome/fontawesome-svg-core";
 config.autoAddCss = false;
 
+// Force dynamic rendering so API changes are reflected without rebuilding
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 // Google Font
 const prompt = Prompt({
   subsets: ["latin"],
