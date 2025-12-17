@@ -185,11 +185,11 @@ export default function BrandListFilterWise() {
                                 alt={brand.name}
                                 width={300}
                                 height={300}
-                                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
+                                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                                 unoptimized
                             />
 
-                            <div
+                            {/* <div
                                 className={`absolute inset-0 flex items-center justify-center transition-opacity duration-700 ease-in-out ${isSmallScreen
                                     ? visibleCards.includes(index)
                                         ? "opacity-100"
@@ -206,7 +206,7 @@ export default function BrandListFilterWise() {
                                     className="max-w-[70%] max-h-[70%] object-contain drop-shadow-sm transition-all duration-1000 ease-in-out"
                                     unoptimized
                                 />
-                            </div>
+                            </div> */}
                         </Link>
                     ))}
                 </div>
