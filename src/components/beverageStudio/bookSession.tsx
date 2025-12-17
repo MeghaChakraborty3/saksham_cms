@@ -7,6 +7,9 @@ import {
 import { Formik, Form, Field as FormikField, ErrorMessage } from "formik";
 import * as Yup from "yup";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 interface Field {
   label: string;
   name: string;

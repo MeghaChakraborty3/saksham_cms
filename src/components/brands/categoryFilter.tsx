@@ -87,7 +87,12 @@ export default function FilterBar({ categories }: { categories: Category[] }) {
         <div className="flex-shrink-0 w-20 md:w-30">
           {categories?.length > 0 && categories[0]?.brandLogo ? (
             <Image
-              src={categories[0]?.brandLogo}
+              // src={categories[0]?.brandLogo}
+              src={
+                categories[0]?.brandLogo
+                  ? `${categories[0].brandLogo}?tr=orig-true`
+                  : "/assets/images/mutti-logo.webp"
+              }
               alt="brand logo"
               width={200}
               height={40}
