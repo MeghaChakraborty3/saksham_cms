@@ -9,10 +9,10 @@
     --breakpoint-991: 991px;
     --breakpoint-4xl: 1706.67px;
     --breakpoint-1400: 1400px;
-    --color-primary: rgba(0, 0, 0, 1);
+    --color-primary: #4d4d4d;
     --color-secondary: rgba(139, 84, 48, 1);
     --color-white: rgba(255, 255, 255, 1);
-    --color-black: rgba(0, 0, 0, 1);
+    --color-black: #4d4d4d;
     --color-soft-gold: rgba(201, 155, 43, 0.1);
     --color-btn: rgba(201, 155, 43, 1);
     --color-gray: rgba(214, 214, 214, 1);
@@ -62,6 +62,7 @@ body {
     background-color: var(--color-btn);
     color: var(--color-white);
 }
+
 
 ::placeholder {
     color: var(--color-drakgray);
