@@ -6,6 +6,8 @@ import AboutStudio from "@/components/beverageStudio/aboutStudio";
 import BeverageExperience from "@/components/beverageStudio/beverageExperience";
 import Gallery from "@/components/beverageStudio/gallery";
 import BookSession from "@/components/beverageStudio/bookSession";
+import Training from "@/components/beverageStudio/Training";
+import TrainingModules from "@/components/beverageStudio/Training";
 
 interface PageData {
   title?: string;
@@ -42,7 +44,6 @@ export interface BeverageSection {
   cta: string;
   subsections: Subsection[];
 
-
   galleryItems?: {
     src: string;
     alt?: string;
@@ -62,34 +63,37 @@ export default async function BeverageStudio() {
   let beveragePageData: PageData | null = null;
   let beverageSubsectionData: BeverageSection[] = [];
   try {
-    const response: BeveragrResponse = await fetchBeverageData("35602dc0-e6db-44c9-a08d-498fb09fbd36");
+    const response: BeveragrResponse = await fetchBeverageData(
+      "35602dc0-e6db-44c9-a08d-498fb09fbd36"
+    );
     beveragePageData = response?.pagedata ?? null;
     beverageSubsectionData = response?.pageItemdataWithSubsection ?? [];
-
   } catch (error) {
     console.error("Error fetching beverage  data:", error);
   }
 
-
-
-
-  const aboutStudioData = beverageSubsectionData.find((i) => i.slug === "about-the-studio-2");
+  const aboutStudioData = beverageSubsectionData.find(
+    (i) => i.slug === "about-the-studio-2"
+  );
   // const galleryData = beverageSubsectionData.find((i) => i.slug === "gallery-2");
-  const beverageExperienceData = beverageSubsectionData.find((i) => i.slug === "join-the-beverage-experience-2");
+  const beverageExperienceData = beverageSubsectionData.find(
+    (i) => i.slug === "join-the-beverage-experience-2"
+  );
 
   return (
     <>
       {/* hero section */}
       <section
         className="relative w-full h-[400px] md:h-[480px] lg:h-[500px] overflow-hidden"
-
         style={{
-          backgroundImage: `url(${beveragePageData?.cover_image_url ?? '/assets/images/about_us_banner.png'})`,
+          backgroundImage: `url(${
+            beveragePageData?.cover_image_url ??
+            "/assets/images/about_us_banner.png"
+          })`,
           backgroundSize: "cover",
           backgroundPosition: "center",
           position: "relative",
         }}
-
       >
         <div className="absolute inset-0 bg-black/60" />
 
@@ -97,14 +101,20 @@ export default async function BeverageStudio() {
         <div className="absolute inset-0 flex items-center">
           <div className="container mx-auto px-6 md:px-12">
             <div className="max-w-xl">
-              <h1 className="sec-title !text-white">{beveragePageData?.title} </h1>
+              <h1 className="sec-title !text-white">
+                {beveragePageData?.title}{" "}
+              </h1>
 
               {/* <p className="mt-4 sec-details !text-white">
                 {beveragePageData?.description || ''}
               </p> */}
 
-              <div className="text-white text-sm sm:text-lg md:text-xl  4xl:text-2xl tracking-normal font-light leading-relaxed" dangerouslySetInnerHTML={{ __html: beveragePageData?.description || '' }} />
-
+              <div
+                className="text-white text-base sm:text-lg md:text-xl  4xl:text-2xl tracking-normal font-light leading-relaxed"
+                dangerouslySetInnerHTML={{
+                  __html: beveragePageData?.description || "",
+                }}
+              />
 
               <div className="mt-6">
                 <a href="#" className="site_btn">
@@ -118,13 +128,15 @@ export default async function BeverageStudio() {
       </section>
 
       {aboutStudioData && <AboutStudio data={aboutStudioData} />}
+      <TrainingModules />
       {/* {galleryData && <Gallery data={galleryData} />} */}
-      <Gallery data={beverageSubsectionData} />
-      {beverageExperienceData && <BeverageExperience data={beverageExperienceData} />}
+      {/* <Gallery data={beverageSubsectionData} /> */}
+
+      {beverageExperienceData && (
+        <BeverageExperience data={beverageExperienceData} />
+      )}
       <BookSession uid="71b5ea1d-cfcd-4c2f-b3bd-30f672cf4743" />
-
-
       {/* about studio */}
     </>
   );
-};
+}

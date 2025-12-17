@@ -27,11 +27,7 @@ export default function BestSeller({ products }: BestSellerProps) {
   const swiperRef = useRef<any>(null);
 
   useEffect(() => {
-    if (
-      swiperRef.current &&
-      prevRef.current &&
-      nextRef.current
-    ) {
+    if (swiperRef.current && prevRef.current && nextRef.current) {
       swiperRef.current.params.navigation.prevEl = prevRef.current;
       swiperRef.current.params.navigation.nextEl = nextRef.current;
 
@@ -40,9 +36,6 @@ export default function BestSeller({ products }: BestSellerProps) {
       swiperRef.current.navigation.update();
     }
   }, []);
-
-
-
 
   // Desktop: show arrows only if more than 3 products
   const showDesktopArrows = products.length > 3;
@@ -58,7 +51,6 @@ export default function BestSeller({ products }: BestSellerProps) {
       <div
         className="py-10 bg-center bg-cover mx-auto border-btn border-2"
         style={{ backgroundImage: "url('/assets/images/seller_bg.png')" }}
-
       >
         <div className="container">
           {/* Section Title */}
@@ -78,7 +70,7 @@ export default function BestSeller({ products }: BestSellerProps) {
                 nextEl: nextRef.current,
               }}
               autoplay={{ delay: 3000, disableOnInteraction: false }}
-              loop={showDesktopArrows} // loop only on desktop when more than 3
+              loop={showDesktopArrows}
               breakpoints={{
                 320: { slidesPerView: 2, spaceBetween: 15 },
                 640: { slidesPerView: 2, spaceBetween: 20 },
@@ -107,8 +99,9 @@ export default function BestSeller({ products }: BestSellerProps) {
                         // src={
                         //   item.baseImage || "/assets/images/default-gallery.jpg"
                         // }
-                        src=
-                        {`${item?.baseImage}?tr=orig-true` || "/assets/images/default-gallery.jpg"
+                        src={
+                          `${item?.baseImage}?tr=orig-true` ||
+                          "/assets/images/default-gallery.jpg"
                         }
                         alt={item.name}
                         width={600}
@@ -117,10 +110,15 @@ export default function BestSeller({ products }: BestSellerProps) {
                         unoptimized
                       />
                     </div>
-                    <p className="mt-2 text-lg 4xl:!text-22 font-medium text-secondary truncate ">
-                      {item.name}{" "}
-                      <span className="text-base md:text-2xl">›</span>
-                    </p>
+                    <div className="flex items-center w-full">
+                      <p className="truncate flex-1 mt-2 text-lg 4xl:!text-22 font-medium text-secondary">
+                        {item.name}
+                      </p>
+
+                      <span className="text-base md:text-2xl flex-shrink-0 text-secondary">
+                        ›
+                      </span>
+                    </div>
                   </Link>
                 </SwiperSlide>
               ))}
