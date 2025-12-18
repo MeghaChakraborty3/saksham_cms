@@ -65,20 +65,43 @@ export default function TestingSession({ uid }: { uid: string }) {
     return acc;
   }, {} as Record<string, string>);
 
-  const handleSubmit = async (values: Record<string, any>) => {
-    console.log("📤 FINAL FORM PAYLOAD:", values);
+  // const handleSubmit = async (values: Record<string, any>) => {
+  //   console.log("📤 FINAL FORM PAYLOAD:", values);
+  //   setLoading(true);
+  //   try {
+  //     const response = await submitTestingSessionDetails(uid, values);
+  //     setShowPopup(true);
+
+  //     setTimeout(() => setShowPopup(false), 3000);
+  //   } catch (error) {
+  //     console.error("Submit error:", error);
+  //     alert("Failed to submit form");
+  //   } finally {
+  //     setLoading(false);
+  //   }
+  // };
+
+  const handleSubmit = async (
+    values: Record<string, any>,
+    { resetForm }: { resetForm: () => void }
+  ) => {
+    console.log("FINAL FORM PAYLOAD:", values);
     setLoading(true);
     try {
-      const response = await submitTestingSessionDetails(uid, values);
+      await submitTestingSessionDetails(uid, values);
+
       setShowPopup(true);
+      resetForm();
+
       setTimeout(() => setShowPopup(false), 3000);
     } catch (error) {
-      console.error("❌ Submit error:", error);
+      console.error("Submit error:", error);
       alert("Failed to submit form");
     } finally {
       setLoading(false);
     }
   };
+
 
   const renderField = (f: Field) => {
     if (f.type === "select") {
@@ -128,7 +151,7 @@ export default function TestingSession({ uid }: { uid: string }) {
 
   /* -------------------- Dynamic Row Logic -------------------- */
   const renderRows = () => {
-    const rows: JSX.Element[] = [];
+    const rows: React.ReactNode[] = [];
     let start = 0;
     const layout = [1, 2, 3, 1]; // your existing row layout
 
