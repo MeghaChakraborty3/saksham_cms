@@ -1,6 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Prompt:wght@100;200;300;400;500;600;700;800;900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Satisfy&display=swap');
-@import url('https://db.onlinewebfonts.com/c/a85294b3636dbceb69b900282a917b43?family=Shelby+W05+Bold');
+/* @import url('https://db.onlinewebfonts.com/c/a85294b3636dbceb69b900282a917b43?family=Shelby+W05+Bold'); */
+@import url('https://fonts.googleapis.com/css2?family=Allura&display=swap');
+
+
 
 @import "tailwindcss";
 
@@ -31,6 +34,26 @@
 
 * {
     transition: all 0.3s ease-in;
+    box-sizing: border-box;
+}
+
+
+::-webkit-scrollbar {
+    width: 10px;
+
+}
+
+::-webkit-scrollbar-track {
+    background-color: var(--color-soft-gold);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #1a336e;
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #1a336e;
 }
 
 html,
@@ -38,11 +61,14 @@ body {
 
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
 }
 
-body.force-hover .group .dev-overlay-force {
+
+/* body.force-hover .group .dev-overlay-force {
     opacity: 1 !important;
-}
+} */
 
 body.loading {
     overflow: hidden;
@@ -50,12 +76,6 @@ body.loading {
 
 body.loaded {
     overflow: auto;
-}
-
-html,
-body {
-    scroll-behavior: smooth;
-    -webkit-overflow-scrolling: touch;
 }
 
 ::selection {
@@ -89,9 +109,33 @@ input[type="checkbox"] {
     font-family: 'Satisfy' !important;
 }
 
-.shelby-font {
-    font-family: "Shelby W05 Bold";
+.allura-regular {
+    font-family: "Allura", cursive;
+    font-weight: 400;
+    font-style: normal;
 }
+
+
+
+@font-face {
+    font-family: 'Shelby';
+    src: url('/assets/fonts/minionPro/Shelby-W05-Bold.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+.shelby-font {
+    font-family: "Shelby";
+}
+
+
+.allura-regular {
+    font-family: "Allura";
+    font-weight: 400;
+    font-style: normal;
+}
+
 
 @font-face {
     font-family: "Minion Pro";
@@ -123,6 +167,8 @@ input[type="checkbox"] {
         url("/assets/fonts/minionPro/MinionPro-Italic.woff") format("woff"),
         url("/assets/fonts/minionPro/MinionPro-Italic.otf") format("opentype");
 }
+
+
 
 .font-minion {
     font-family: "Minion Pro", serif !important;

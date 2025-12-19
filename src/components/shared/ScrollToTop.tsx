@@ -63,7 +63,7 @@ export default function ScrollToTop() {
 
   return (
     <div
-      className={`fixed bottom-6 right-6 z-[60] flex items-center justify-center
+      className={`fixed bottom-6 right-6 z-60 flex items-center justify-center
         ${
           visible
             ? "opacity-100 scale-100"
