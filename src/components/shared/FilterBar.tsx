@@ -159,7 +159,7 @@ export default function FilterBar() {
                             );
                           }, CLOSE_DELAY);
                         }}
-                        className={`absolute top-full mt-2 min-w-[180px] bg-white border rounded-lg shadow-lg z-50 transform transition-all duration-150 origin-top ${
+                        className={`absolute top-full mt-2 min-w-45 bg-white border rounded-lg shadow-lg z-50 transform transition-all duration-150 origin-top ${
                           openId === cat.id
                             ? "opacity-100 translate-y-0 scale-100 pointer-events-auto"
                             : "opacity-0 -translate-y-1 scale-95 pointer-events-none"

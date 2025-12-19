@@ -5,7 +5,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Autoplay } from "swiper/modules";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import {
+  ArrowBigLeft,
+  ArrowLeft,
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
 import "swiper/css";
 import { useEffect } from "react";
 
@@ -55,7 +61,7 @@ export default function BestSeller({ products }: BestSellerProps) {
         <div className="container">
           {/* Section Title */}
           <div className="pb-6">
-            <h2 className="text-2xl md:text-[40px] text-secondary font-semibold tracking-[2px]">
+            <h2 className="text-2xl md:text-40 text-secondary font-semibold tracking-[2px]">
               Our Best Seller
             </h2>
           </div>
@@ -106,17 +112,17 @@ export default function BestSeller({ products }: BestSellerProps) {
                         alt={item.name}
                         width={600}
                         height={240}
-                        className="h-40  md:h-80 4xl:!h-100 w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                        className="h-40  md:h-80 4xl:h-100! w-full object-contain transition-transform duration-300 group-hover:scale-105"
                         unoptimized
                       />
                     </div>
-                    <div className="flex items-center w-full">
-                      <p className="truncate flex-1 mt-2 text-lg 4xl:!text-22 font-medium text-secondary">
+                    <div className="flex items-center gap-2 mt-2 w-full justify-center ">
+                      <p className="truncate   text-lg 4xl:text-22! font-medium text-secondary">
                         {item.name}
                       </p>
 
-                      <span className="text-base md:text-2xl flex-shrink-0 text-secondary">
-                        ›
+                      <span className="text-base md:text-2xl shrink-0 text-secondary">
+                        <ChevronRight className="w-5 h-5" />
                       </span>
                     </div>
                   </Link>

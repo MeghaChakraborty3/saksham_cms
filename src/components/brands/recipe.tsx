@@ -47,7 +47,7 @@ export default function RecipeLifeStyle({ sections }: RecipeLifeStyleProps) {
                 width={1000}
                 height={1000}
                 priority
-                className="w-full h-50 md:h-100 2xl:h-130 4xl:!h-180 object-cover transition-transform duration-500 group-hover:scale-105"
+                className="w-full h-50 md:h-100 2xl:h-130 4xl:h-180! object-cover transition-transform duration-500 group-hover:scale-105"
                 unoptimized
               />
 
@@ -55,7 +55,7 @@ export default function RecipeLifeStyle({ sections }: RecipeLifeStyleProps) {
               {item.description && (
                 <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex justify-center items-center text-center p-6">
                   <div
-                    className="text-white text-3xl md:text-4xl 2xl:text-6xl max-w-md shelby-font"
+                    className="text-white text-3xl md:text-4xl 2xl:text-6xl max-w-md allura-regular"
                     dangerouslySetInnerHTML={{ __html: item.description }}
                   />
                 </div>
