@@ -49,7 +49,9 @@ export default function TestingSession({ uid }: { uid: string }) {
     getFormFields();
   }, [uid]);
 
-  if (!fields.length) return null;
+  if (!fields.length) {
+    return <div>Loading...</div>;
+  }
 
   const validationSchema = Yup.object(
     fields.reduce((schema, field) => {
@@ -65,21 +67,6 @@ export default function TestingSession({ uid }: { uid: string }) {
     return acc;
   }, {} as Record<string, string>);
 
-  // const handleSubmit = async (values: Record<string, any>) => {
-  //   console.log("📤 FINAL FORM PAYLOAD:", values);
-  //   setLoading(true);
-  //   try {
-  //     const response = await submitTestingSessionDetails(uid, values);
-  //     setShowPopup(true);
-
-  //     setTimeout(() => setShowPopup(false), 3000);
-  //   } catch (error) {
-  //     console.error("Submit error:", error);
-  //     alert("Failed to submit form");
-  //   } finally {
-  //     setLoading(false);
-  //   }
-  // };
 
   const handleSubmit = async (
     values: Record<string, any>,
@@ -113,7 +100,7 @@ export default function TestingSession({ uid }: { uid: string }) {
           name={f.name}
           className="w-full px-4 py-3 rounded-md border border-gray bg-white text-base 4xl:!text-lg focus:outline-none"
         >
-          <option value="" disabled>
+          <option value="" disabled hidden>
             Select {f.label}
           </option>
           {options.map((opt) => (
@@ -149,11 +136,10 @@ export default function TestingSession({ uid }: { uid: string }) {
     );
   };
 
-  /* -------------------- Dynamic Row Logic -------------------- */
   const renderRows = () => {
     const rows: React.ReactNode[] = [];
     let start = 0;
-    const layout = [1, 2, 3, 1]; // your existing row layout
+    const layout = [1, 2, 3, 1];
 
     for (const count of layout) {
       const rowFields = fields.slice(start, start + count);
@@ -166,17 +152,34 @@ export default function TestingSession({ uid }: { uid: string }) {
           ? "grid-cols-1"
           : count === 2
             ? "grid-cols-1 md:grid-cols-2 gap-14"
-            : count === 3
-              ? "grid-cols-1 lg:grid-cols-3 gap-14"
-              : "grid-cols-1";
+            : "grid-cols-1 lg:grid-cols-3 gap-14";
 
       rows.push(
-        <div className={`grid ${gridClass} gap-14`} key={start}>
+        <div className={`grid ${gridClass} gap-14`} key={`row-${start}`}>
           {rowFields.map((f) => (
             <div key={f.name}>
-              <label htmlFor={f.name} className="sr-only">
-                {f.label}
-              </label>
+              {renderField(f)}
+              <ErrorMessage
+                name={f.name}
+                component="div"
+                className="text-red-500 text-sm mt-1"
+              />
+            </div>
+          ))}
+        </div>
+      );
+    }
+
+    const remainingFields = fields.slice(start);
+
+    if (remainingFields.length) {
+      rows.push(
+        <div
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-14"
+          key="extra-fields"
+        >
+          {remainingFields.map((f) => (
+            <div key={f.name}>
               {renderField(f)}
               <ErrorMessage
                 name={f.name}
@@ -192,6 +195,7 @@ export default function TestingSession({ uid }: { uid: string }) {
     return rows;
   };
 
+
   return (
     <section className="md:py-20 py-10 bg-white">
       <div className="container">
@@ -200,7 +204,12 @@ export default function TestingSession({ uid }: { uid: string }) {
         </div>
 
         <div className="bg-gray-bg rounded-lg py-6 md:py-10 md:px-8 px-4">
-          <Formik initialValues={initialValues} validationSchema={validationSchema} onSubmit={handleSubmit}>
+          <Formik
+            initialValues={initialValues}
+            validationSchema={validationSchema}
+            onSubmit={handleSubmit}
+            enableReinitialize
+          >
             {() => (
               <Form className="space-y-4 md:space-y-10">
                 {renderRows()}
@@ -210,7 +219,9 @@ export default function TestingSession({ uid }: { uid: string }) {
                     type="submit"
                     disabled={loading}
                     className="text-base 4xl:!text-lg w-full rounded py-3 font-medium text-white bg-btn cursor-pointer transition hover:shadow-md"
-                    style={{ boxShadow: "rgba(201, 139, 43, 0.18) 0px 4px 8px" }}
+                    style={{
+                      boxShadow: "rgba(201, 139, 43, 0.18) 0px 4px 8px",
+                    }}
                   >
                     {loading ? "Submitting..." : "Submit"}
                   </button>
