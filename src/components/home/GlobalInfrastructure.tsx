@@ -71,8 +71,8 @@ export default function GlobalInfrastructure({ data }: GlobalProps) {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 auto-rows-[200px] 2xl:auto-rows-[300px] 4xl:auto-rows-[400px]">
           {data.subsections.map((card, i) => {
 
-            const buttonMatch = card.description?.match(/<p[^>]*>(.*?)<\/p>/);
-            const buttonText = buttonMatch ? buttonMatch[1] : "Learn More";
+            // const buttonMatch = card.description?.match(/<p[^>]*>(.*?)<\/p>/);
+            // const buttonText = buttonMatch ? buttonMatch[1] : "Learn More";
 
             return (
               <div
@@ -96,7 +96,7 @@ export default function GlobalInfrastructure({ data }: GlobalProps) {
                 <div className="absolute inset-0 bg-black/40"></div>
 
                 {/* Content */}
-                <div className="relative text-center z-10 p-6">
+                {/* <div className="relative text-center z-10 p-6">
                   <h3 className="text-lg md:text-xl font-bold mb-6 tracking-widest">
                     {card.title}
                   </h3>
@@ -106,6 +106,38 @@ export default function GlobalInfrastructure({ data }: GlobalProps) {
                   >
                     {buttonText}
                   </Link>
+                </div> */}
+                <div className="relative text-center z-10 p-6">
+                  {/* Title */}
+                  <h3 className="text-lg md:text-xl font-bold mb-3 tracking-widest">
+                    {card.title}
+                  </h3>
+
+                  {/* Description under title */}
+                  {card.description && (
+                    <div
+                      className="text-sm md:text-base text-white/90 mb-6"
+                      dangerouslySetInnerHTML={{ __html: card.description }}
+                    />
+                  )}
+
+                  {/* CTA Button using subtitle */}
+                  {card.subtitle && (
+                    card.cta ? (
+                      <Link
+                        href={card.cta}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="site_btn"
+                      >
+                        {card.subtitle}
+                      </Link>
+                    ) : (
+                      <span className="site_btn opacity-70 cursor-not-allowed">
+                        {card.subtitle}
+                      </span>
+                    )
+                  )}
                 </div>
               </div>
             );
