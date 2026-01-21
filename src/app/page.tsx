@@ -55,6 +55,8 @@ export default async function Home() {
 
   return (
     <>
+
+    
       <HeroBanner />
       <Category data={categoryData} />
       <OurBrands data={brandData} />

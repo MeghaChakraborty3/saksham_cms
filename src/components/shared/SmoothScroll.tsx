@@ -34,8 +34,8 @@ interface LenisOptions {
   syncTouchLerp?: number;
   lerp?: number;
   infinite?: boolean;
-  orientation?: 'vertical' | 'horizontal';
-  gestureOrientation?: 'vertical' | 'horizontal' | 'both';
+  orientation?: "vertical" | "horizontal";
+  gestureOrientation?: "vertical" | "horizontal" | "both";
   wrapper?: Window | HTMLElement;
   content?: HTMLElement;
   wheelEventsTarget?: HTMLElement;
@@ -47,40 +47,41 @@ let Lenis: new (options?: LenisOptions) => LenisInstance;
 export default function SmoothScroll() {
   useEffect(() => {
     // Dynamically import Lenis on client side only
-    import("@studio-freight/lenis").then((module) => {
-      Lenis = module.default;
-      
-      const lenis = new Lenis({
-        duration: 2.8,
-        smooth: true,
-        smoothTouch: true,
-        touchMultiplier: 1.0,
-        wheelMultiplier: 0.7,
-        
-        easing: (t: number) => {
-          if (t < 0.5) {
-            return 0.5 * Math.pow(t * 2, 3);
-          }
-          return 0.5 * (Math.pow((t - 1) * 2, 3) + 2);
-        },
-        
-        lerp: 0.04,
-        syncTouch: true,
-        syncTouchLerp: 0.03,
-        smoothWheel: true,
-      });
+    import("@studio-freight/lenis")
+      .then((module) => {
+        Lenis = module.default;
 
-      // RAF setup
-      function raf(time: number) {
-        lenis.raf(time);
+        const lenis = new Lenis({
+          duration: 1.5,
+          smooth: true,
+          smoothTouch: true,
+          touchMultiplier: 1.0,
+          wheelMultiplier: 0.7,
+
+          easing: (t: number) => {
+            if (t < 0.5) {
+              return 0.5 * Math.pow(t * 2, 3);
+            }
+            return 0.5 * (Math.pow((t - 1) * 2, 3) + 2);
+          },
+
+          lerp: 0.04,
+          syncTouch: true,
+          syncTouchLerp: 0.03,
+          smoothWheel: true,
+        });
+
+        // RAF setup
+        function raf(time: number) {
+          lenis.raf(time);
+          requestAnimationFrame(raf);
+        }
+
         requestAnimationFrame(raf);
-      }
 
-      requestAnimationFrame(raf);
-
-      // Add CSS for smooth scrolling
-      const style = document.createElement('style');
-      style.textContent = `
+        // Add CSS for smooth scrolling
+        const style = document.createElement("style");
+        style.textContent = `
         html.lenis, html.lenis body {
           height: auto;
         }
@@ -101,21 +102,21 @@ export default function SmoothScroll() {
           scroll-margin-top: 100px;
         }
       `;
-      document.head.appendChild(style);
+        document.head.appendChild(style);
 
-      // Add lenis classes
-      document.documentElement.classList.add('lenis', 'lenis-smooth');
+        // Add lenis classes
+        document.documentElement.classList.add("lenis", "lenis-smooth");
 
-      // Cleanup function
-      return () => {
-        lenis.destroy();
-        document.head.removeChild(style);
-        document.documentElement.classList.remove('lenis', 'lenis-smooth');
-      };
-    }).catch((error) => {
-      console.error("Failed to load Lenis:", error);
-    });
-
+        // Cleanup function
+        return () => {
+          lenis.destroy();
+          document.head.removeChild(style);
+          document.documentElement.classList.remove("lenis", "lenis-smooth");
+        };
+      })
+      .catch((error) => {
+        console.error("Failed to load Lenis:", error);
+      });
   }, []);
 
   return null;
