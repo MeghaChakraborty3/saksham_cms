@@ -68,6 +68,7 @@ export default async function BeverageStudio() {
     );
     beveragePageData = response?.pagedata ?? null;
     beverageSubsectionData = response?.pageItemdataWithSubsection ?? [];
+    console.log(beverageSubsectionData, "=====================beverage data")
   } catch (error) {
     console.error("Error fetching beverage  data:", error);
   }
@@ -80,16 +81,18 @@ export default async function BeverageStudio() {
     (i) => i.slug === "join-the-beverage-experience-2"
   );
 
+  const trainingModuleData = beverageSubsectionData.find(
+    (i) => i.slug === "mixology-training-2"
+  );
   return (
     <>
       {/* hero section */}
       <section
         className="relative w-full h-[400px] md:h-[480px] lg:h-[500px] overflow-hidden"
         style={{
-          backgroundImage: `url(${
-            beveragePageData?.cover_image_url ??
+          backgroundImage: `url(${beveragePageData?.cover_image_url ??
             "/assets/images/about_us_banner.png"
-          })`,
+            })`,
           backgroundSize: "cover",
           backgroundPosition: "center",
           position: "relative",
@@ -128,7 +131,12 @@ export default async function BeverageStudio() {
       </section>
 
       {aboutStudioData && <AboutStudio data={aboutStudioData} />}
-      <TrainingModules />
+
+      {trainingModuleData && (
+        <TrainingModules data={trainingModuleData} />
+      )}
+
+      {/* <TrainingModules /> */}
       {/* {galleryData && <Gallery data={galleryData} />} */}
       {/* <Gallery data={beverageSubsectionData} /> */}
 
