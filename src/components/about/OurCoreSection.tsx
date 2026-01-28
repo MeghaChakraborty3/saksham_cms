@@ -31,17 +31,17 @@ export default function OurCoreSection({ data }: { data: AboutSection | undefine
                                 ></div>
                                 {/* inner white circle */}
                                 <div
-                                    className="rounded-full bg-white w-65 h-65 4xl:!w-80 4xl:!h-80 flex flex-col items-center justify-center text-center"
+                                    className="rounded-full bg-white w-65 h-65 4xl:w-80! 4xl:h-80! flex flex-col items-center justify-center text-center"
                                     style={{
                                         boxShadow: "0px 4px 20px 0px rgba(0, 0, 0, 0.25)",
                                     }}
                                 >
-                                    <div className="text-3xl 4xl:!text-5xl font-semibold tracking-[5px] text-black">
+                                    <div className="text-2xl 4xl:text-4xl! font-semibold tracking-normal text-black">
                                         {item.title}
                                     </div>
                                     <div className="mt-2 px-4">
                                         <div
-                                            className="text-sm md:text-base 4xl:!text-xl text-black mt-2 leading-tight"
+                                            className="text-sm md:text-base 4xl:text-xl! text-black mt-2 leading-tight"
                                             dangerouslySetInnerHTML={{ __html: item.description }}
                                         />
                                     </div>

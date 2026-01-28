@@ -220,7 +220,7 @@ export default function ContactSection() {
                     <button
                         type="submit"
                         disabled={loading}
-                        className="w-full bg-black text-white py-3 rounded"
+                        className="w-full bg-black text-white py-3 rounded cursor-pointer"
                     >
                         {loading ? "Sending..." : "Send Message"}
                     </button>
