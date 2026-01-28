@@ -2,6 +2,8 @@ import Distribution from "@/components/about/Distribution";
 import OurCoreSection from "@/components/about/OurCoreSection";
 import OurNetwork from "@/components/about/OurNetwork";
 import OurTeamSection from "@/components/about/OurTeamSection";
+import Network from "@/components/about/Network";
+
 import { fetchAboutData } from "@/services/about.service";
 import React from "react";
 
@@ -91,7 +93,7 @@ export default async function AboutUs() {
     const response: AboutResponse = await fetchAboutData("b9314c29-6ad8-4439-83f9-88b53e15b037");
     aboutPageData = response?.pagedata ?? null;
     aboutSubsectionData = response?.pageItemdataWithSubsection ?? [];
-    // console.log(response);
+    console.log(aboutSubsectionData, "==========about data");
   } catch (error) {
     console.error("Error fetching about us data:", error);
   }
@@ -100,6 +102,7 @@ export default async function AboutUs() {
   const networkData = aboutSubsectionData.find((i) => i.slug === "our-network-2");
   const distributionData = aboutSubsectionData.find((i) => i.slug === "distribution-center-kundli-2");
   const coreValueData = aboutSubsectionData.find((i) => i.slug === "our-core-values-2");
+  const ourNetworkData = aboutSubsectionData.find((i) => i.slug === "our-networks-2");
   return (
     <>
       {/* banner section */}
@@ -173,6 +176,8 @@ export default async function AboutUs() {
       </section> */}
       {teamData && <OurTeamSection data={teamData} />}
 
+      {ourNetworkData && <Network data={ourNetworkData} />}
+
       {/* our network section */}
       {/* <section className="md:py-20 py-10 ">
         <div className="container">
@@ -236,6 +241,9 @@ export default async function AboutUs() {
         </div>
       </section> */}
       {networkData && <OurNetwork data={networkData} />}
+
+
+
 
       {/* Distribution Center */}
       {/* <section className="bg-soft-gold md:py-24 py-12">
