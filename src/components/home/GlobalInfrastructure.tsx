@@ -45,7 +45,6 @@ export default function GlobalInfrastructure({ data }: GlobalProps) {
     return null;
   }
 
-
   const getSizeClass = (index: number) => {
     const sizes = [
       "col-span-1 row-span-1 md:row-span-2",
@@ -59,25 +58,27 @@ export default function GlobalInfrastructure({ data }: GlobalProps) {
     <section className="py-10 md:py-20 bg-white">
       <div className="container mx-auto px-4">
         {/* Section Title & Description */}
-        <div className="text-center max-w-4xl mx-auto pb-8 md:pb-12">
-          <h2 className="sec-title text-2xl md:text-4xl font-semibold text-gray-800">{data.title}</h2>
-          <div
-            className="sec-details mt-4 text-gray-600"
+        <div className="text-center max-w-4xl mx-auto mb-8 md:mb-12">
+          <h2 className="sec-title text-2xl md:text-4xl font-semibold">
+            {data.title}
+          </h2>
+          <p
+            className="sec-details mt-4"
             dangerouslySetInnerHTML={{ __html: data.shortDescription || "" }}
-          />
+          ></p>
         </div>
-
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 auto-rows-[200px] 2xl:auto-rows-[300px] 4xl:auto-rows-[400px]">
           {data.subsections.map((card, i) => {
-
-            // const buttonMatch = card.description?.match(/<p[^>]*>(.*?)<\/p>/);
-            // const buttonText = buttonMatch ? buttonMatch[1] : "Learn More";
+            const buttonMatch = card.description?.match(/<p[^>]*>(.*?)<\/p>/);
+            const buttonText = buttonMatch ? buttonMatch[1] : "Learn More";
 
             return (
               <div
                 key={card.id}
-                className={`relative rounded-xl overflow-hidden shadow-lg group flex items-center justify-center text-white ${getSizeClass(i)}`}
+                className={`relative rounded-xl overflow-hidden shadow-lg group flex items-center justify-center text-white ${getSizeClass(
+                  i
+                )}`}
               >
                 {/* Background Image */}
                 {card.image && (

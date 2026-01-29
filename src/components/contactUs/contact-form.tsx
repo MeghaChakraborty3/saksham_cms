@@ -95,10 +95,11 @@ export default function ContactFrom() {
                         <span
                           className={`
           absolute rounded-full transition-all duration-200
-          ${option === "dist"
-                              ? "w-4 h-4 bg-secondary"
-                              : "w-0 h-0 bg-transparent"
-                            }
+          ${
+            option === "dist"
+              ? "w-4 h-4 bg-secondary"
+              : "w-0 h-0 bg-transparent"
+          }
         `}
                         />
                       </span>
@@ -137,7 +138,7 @@ export default function ContactFrom() {
                         />
                       </span>
 
-                      <span className="text-base md:text-lg  4xl:!text-22">
+                      <span className="text-base md:text-lg  4xl:text-22!">
                         I am a Food Service Operator
                       </span>
                     </label>
@@ -166,8 +167,9 @@ export default function ContactFrom() {
                         <span
                           className={`
           absolute rounded-full transition-all duration-200
-          ${option === "oth" ? "w-4 h-4 bg-secondary" : "w-0 h-0 bg-transparent"
-                            }
+          ${
+            option === "oth" ? "w-4 h-4 bg-secondary" : "w-0 h-0 bg-transparent"
+          }
         `}
                         />
                       </span>
@@ -207,39 +209,39 @@ export default function ContactFrom() {
                           name="firstName"
                           placeholder="First Name *"
                           required
-                          className="p-3 pl-0 border-b border-gray focus:border-black text-sm md:text-base 4xl:!text-xl outline-none"
+                          className="p-3 pl-0 border-b border-gray focus:border-black text-sm md:text-base 4xl:text-xl! outline-none"
                         />
                         <input
                           name="lastName"
                           placeholder="Last Name *"
                           required
-                          className="p-3 pl-0 border-b border-gray focus:border-black text-sm md:text-base 4xl:!text-xl outline-none"
+                          className="p-3 pl-0 border-b border-gray focus:border-black text-sm md:text-base 4xl:text-xl! outline-none"
                         />
 
                         <input
                           name="city"
                           placeholder="City *"
                           required
-                          className="p-3 pl-0 border-b border-gray focus:border-black text-sm md:text-base 4xl:!text-xl outline-none"
+                          className="p-3 pl-0 border-b border-gray focus:border-black text-sm md:text-base 4xl:text-xl! outline-none"
                         />
                         <input
                           name="address"
                           placeholder="Address *"
                           required
-                          className="p-3 pl-0 border-b border-gray focus:border-black text-sm md:text-base 4xl:!text-xl outline-none"
+                          className="p-3 pl-0 border-b border-gray focus:border-black text-sm md:text-base 4xl:text-xl! outline-none"
                         />
 
                         <input
                           name="pinCode"
                           placeholder="Pin Code *"
                           required
-                          className="p-3 pl-0 border-b border-gray focus:border-black text-sm md:text-base 4xl:!text-xl outline-none"
+                          className="p-3 pl-0 border-b border-gray focus:border-black text-sm md:text-base 4xl:text-xl! outline-none"
                         />
                         <input
                           name="contactNumber"
                           placeholder="Contact Number *"
                           required
-                          className="p-3 pl-0 border-b border-gray focus:border-black text-sm md:text-base 4xl:!text-xl outline-none"
+                          className="p-3 pl-0 border-b border-gray focus:border-black text-sm md:text-base 4xl:text-xl! outline-none"
                         />
 
                         <input
@@ -247,46 +249,46 @@ export default function ContactFrom() {
                           placeholder="Email ID *"
                           type="email"
                           required
-                          className="p-3 pl-0 border-b border-gray focus:border-black text-sm md:text-base 4xl:!text-xl outline-none"
+                          className="p-3 pl-0 border-b border-gray focus:border-black text-sm md:text-base 4xl:text-xl! outline-none"
                         />
                         <input
                           name="companyName"
                           placeholder="Company Name *"
                           required
-                          className="p-3 pl-0 border-b border-gray focus:border-black text-sm md:text-base 4xl:!text-xl outline-none"
+                          className="p-3 pl-0 border-b border-gray focus:border-black text-sm md:text-base 4xl:text-xl! outline-none"
                         />
 
                         <input
                           name="industry"
                           placeholder="Industry *"
                           required
-                          className="p-3 pl-0 border-b border-gray focus:border-black text-sm md:text-base 4xl:!text-xl outline-none"
+                          className="p-3 pl-0 border-b border-gray focus:border-black text-sm md:text-base 4xl:text-xl! outline-none"
                         />
                         <input
                           name="annualTurnover"
                           placeholder="Annual Turnover *"
                           required
-                          className="p-3 pl-0 border-b border-gray focus:border-black text-sm md:text-base 4xl:!text-xl outline-none"
+                          className="p-3 pl-0 border-b border-gray focus:border-black text-sm md:text-base 4xl:text-xl! outline-none"
                         />
 
                         <input
                           name="existingBrands"
                           placeholder="Existing Brands Distributed *"
                           required
-                          className="p-3 pl-0 border-b border-gray focus:border-black text-sm md:text-base 4xl:!text-xl outline-none"
+                          className="p-3 pl-0 border-b border-gray focus:border-black text-sm md:text-base 4xl:text-xl! outline-none"
                         />
                         <input
                           name="territoryCovered"
                           placeholder="Territory Covered *"
                           required
-                          className="p-3 pl-0 border-b border-gray focus:border-black text-sm md:text-base 4xl:!text-xl outline-none"
+                          className="p-3 pl-0 border-b border-gray focus:border-black text-sm md:text-base 4xl:text-xl! outline-none"
                         />
 
                         <textarea
                           name="query"
                           placeholder="Query *"
                           rows={4}
-                          className="p-3 pl-0 border-b border-gray focus:border-black text-sm md:text-base 4xl:!text-xl outline-none md:col-span-2"
+                          className="p-3 pl-0 border-b border-gray focus:border-black text-sm md:text-base 4xl:text-xl! outline-none md:col-span-2"
                         />
 
                         <div className="md:col-span-2 mt-4">
@@ -366,7 +368,7 @@ export default function ContactFrom() {
                         <select
                           name="businessNature"
                           required
-                          className="p-3 pl-0 border-b border-gray focus:border-black text-drakgray text-sm md:text-base 4xl:!text-xl cursor-pointer outline-none"
+                          className="p-3 pl-0 border-b border-gray focus:border-black text-drakgray text-sm md:text-base 4xl:text-xl! cursor-pointer outline-none"
                         >
                           <option
                             value=""
@@ -386,7 +388,7 @@ export default function ContactFrom() {
                         <select
                           name="isChef"
                           required
-                          className="p-3 pl-0 border-b border-gray focus:border-black text-drakgray text-sm md:text-base 4xl:!text-xl cursor-pointer outline-none"
+                          className="p-3 pl-0 border-b border-gray focus:border-black text-drakgray text-sm md:text-base 4xl:text-xl! cursor-pointer outline-none"
                         >
                           <option
                             value=""
@@ -405,56 +407,56 @@ export default function ContactFrom() {
                           name="fs_city"
                           placeholder="City *"
                           required
-                          className="p-3 pl-0 border-b border-gray focus:border-black text-sm md:text-base 4xl:!text-xl outline-none"
+                          className="p-3 pl-0 border-b border-gray focus:border-black text-sm md:text-base 4xl:text-xl! outline-none"
                         />
                         <input
                           name="outletName"
                           placeholder="Outlet Name *"
                           required
-                          className="p-3 pl-0 border-b border-gray focus:border-black text-sm md:text-base 4xl:!text-xl outline-none"
+                          className="p-3 pl-0 border-b border-gray focus:border-black text-sm md:text-base 4xl:text-xl! outline-none"
                         />
                         <input
                           name="outletAddress"
                           placeholder="Outlet Address *"
                           required
-                          className="p-3 pl-0 border-b border-gray focus:border-black text-sm md:text-base 4xl:!text-xl outline-none"
+                          className="p-3 pl-0 border-b border-gray focus:border-black text-sm md:text-base 4xl:text-xl! outline-none"
                         />
                         <input
                           name="fs_pinCode"
                           placeholder="Pin Code *"
                           required
-                          className="p-3 pl-0 border-b border-gray focus:border-black text-sm md:text-base 4xl:!text-xl outline-none"
+                          className="p-3 pl-0 border-b border-gray focus:border-black text-sm md:text-base 4xl:text-xl! outline-none"
                         />
                         <input
                           name="FirstName"
                           placeholder="Your First Name *"
                           required
-                          className="p-3 pl-0 border-b border-gray focus:border-black text-sm md:text-base 4xl:!text-xl outline-none"
+                          className="p-3 pl-0 border-b border-gray focus:border-black text-sm md:text-base 4xl:text-xl! outline-none"
                         />
                         <input
                           name="fullName"
                           placeholder="Your Last Name *"
                           required
-                          className="p-3 pl-0 border-b border-gray focus:border-black text-sm md:text-base 4xl:!text-xl outline-none"
+                          className="p-3 pl-0 border-b border-gray focus:border-black text-sm md:text-base 4xl:text-xl! outline-none"
                         />
                         <input
                           name="fs_contactNumber"
                           placeholder="Contact Number *"
                           required
-                          className="p-3 pl-0 border-b border-gray focus:border-black text-sm md:text-base 4xl:!text-xl outline-none"
+                          className="p-3 pl-0 border-b border-gray focus:border-black text-sm md:text-base 4xl:text-xl! outline-none"
                         />
                         <input
                           name="fs_email"
                           placeholder="Email ID *"
                           type="email"
                           required
-                          className="p-3 pl-0 border-b border-gray focus:border-black text-sm md:text-base 4xl:!text-xl outline-none"
+                          className="p-3 pl-0 border-b border-gray focus:border-black text-sm md:text-base 4xl:text-xl! outline-none"
                         />
                         <textarea
                           name="fs_query"
                           placeholder="Query *"
                           rows={4}
-                          className="p-3 pl-0 border-b border-gray focus:border-black text-sm md:text-base 4xl:!text-xl outline-none md:col-span-2"
+                          className="p-3 pl-0 border-b border-gray focus:border-black text-sm md:text-base 4xl:text-xl! outline-none md:col-span-2"
                         />
 
                         <div className="md:col-span-2 mt-4">
@@ -533,50 +535,50 @@ export default function ContactFrom() {
                           name="o_firstName"
                           placeholder="First Name *"
                           required
-                          className="p-3 pl-0 border-b border-gray focus:border-black text-sm md:text-base 4xl:!text-xl outline-none"
+                          className="p-3 pl-0 border-b border-gray focus:border-black text-sm md:text-base 4xl:text-xl! outline-none"
                         />
                         <input
                           name="o_lastName"
                           placeholder="Last Name *"
                           required
-                          className="p-3 pl-0 border-b border-gray focus:border-black text-sm md:text-base 4xl:!text-xl outline-none"
+                          className="p-3 pl-0 border-b border-gray focus:border-black text-sm md:text-base 4xl:text-xl! outline-none"
                         />
                         <input
                           name="o_city"
                           placeholder="City *"
                           required
-                          className="p-3 pl-0 border-b border-gray focus:border-black text-sm md:text-base 4xl:!text-xl outline-none"
+                          className="p-3 pl-0 border-b border-gray focus:border-black text-sm md:text-base 4xl:text-xl! outline-none"
                         />
                         <input
                           name="o_address"
                           placeholder="Address *"
                           required
-                          className="p-3 pl-0 border-b border-gray focus:border-black text-sm md:text-base 4xl:!text-xl outline-none"
+                          className="p-3 pl-0 border-b border-gray focus:border-black text-sm md:text-base 4xl:text-xl! outline-none"
                         />
                         <input
                           name="o_pinCode"
                           placeholder="Pin Code *"
                           required
-                          className="p-3 pl-0 border-b border-gray focus:border-black text-sm md:text-base 4xl:!text-xl outline-none"
+                          className="p-3 pl-0 border-b border-gray focus:border-black text-sm md:text-base 4xl:text-xl! outline-none"
                         />
                         <input
                           name="o_contactNumber"
                           placeholder="Contact Number *"
                           required
-                          className="p-3 pl-0 border-b border-gray focus:border-black text-sm md:text-base 4xl:!text-xl outline-none"
+                          className="p-3 pl-0 border-b border-gray focus:border-black text-sm md:text-base 4xl:text-xl! outline-none"
                         />
                         <input
                           name="o_email"
                           placeholder="Email ID *"
                           type="email"
                           required
-                          className="p-3 pl-0 border-b border-gray focus:border-black text-sm md:text-base 4xl:!text-xl outline-none"
+                          className="p-3 pl-0 border-b border-gray focus:border-black text-sm md:text-base 4xl:text-xl! outline-none"
                         />
                         <textarea
                           name="o_query"
                           placeholder="Query *"
                           rows={4}
-                          className="p-3 pl-0 border-b border-gray focus:border-black text-sm md:text-base 4xl:!text-xl outline-none md:col-span-2"
+                          className="p-3 pl-0 border-b border-gray focus:border-black text-sm md:text-base 4xl:text-xl! outline-none md:col-span-2"
                         />
 
                         <div className="md:col-span-2 mt-4">

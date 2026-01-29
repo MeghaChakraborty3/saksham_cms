@@ -26,15 +26,17 @@ export default function OurBrands({ data }: BrandProps) {
   }
 
   return (
-    <section className="bg-soft-gold py-10 md:py-20  brands">
+    <section className="bg-soft-gold py-10 md:py-20 brands">
       <div className="container mx-auto px-4">
-        <div className="text-center max-w-4xl mx-auto pb-8 md:pb-12">
+        <div className="text-center max-w-4xl mx-auto mb-8 md:mb-12">
           <h2 className="sec-title">{data?.title}</h2>
-          <div
+          <p
             className="sec-details"
             dangerouslySetInnerHTML={{ __html: data?.shortDescription }}
-          />
+          />   
         </div>
+
+
         <Swiper
           modules={[Pagination]}
           pagination={{ clickable: true, el: ".custom-pagination" }}
