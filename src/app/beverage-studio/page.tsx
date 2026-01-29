@@ -87,6 +87,7 @@ export default async function BeverageStudio() {
   return (
     <>
       {/* hero section */}
+
       <section
         className="relative w-full h-[400px] md:h-[480px] lg:h-[500px] overflow-hidden"
         style={{
