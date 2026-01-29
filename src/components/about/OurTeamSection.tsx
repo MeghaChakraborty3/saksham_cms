@@ -18,7 +18,7 @@ export default function OurTeamSection({ data }: OurTeamSectionProps) {
         return null;
     }
     return (
-        <section className="py-10 md:py-20 bg-soft-gold">
+        <section className="py-10 md:py-20 ">
             <div className="container">
                 <div className="text-center  2xl:max-w-5xl 4xl:max-w-6xl mx-auto pb-4">
                     <h2 className="sec-title">{data.title}</h2>
@@ -35,7 +35,7 @@ export default function OurTeamSection({ data }: OurTeamSectionProps) {
                     </Link>
                 </div>
 
-                <div className="pt-8 md:pt-15">
+                <div className="">
                     {data.image && (
                         <Image
                             src={data.image || '/assets/images/our_team.jpg'}

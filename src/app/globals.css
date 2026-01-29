@@ -1,9 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Prompt:wght@100;200;300;400;500;600;700;800;900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Satisfy&display=swap');
-/* @import url('https://db.onlinewebfonts.com/c/a85294b3636dbceb69b900282a917b43?family=Shelby+W05+Bold'); */
 @import url('https://fonts.googleapis.com/css2?family=Allura&display=swap');
-
-
 
 @import "tailwindcss";
 
@@ -66,10 +62,6 @@ body {
 }
 
 
-/* body.force-hover .group .dev-overlay-force {
-    opacity: 1 !important;
-} */
-
 body.loading {
     overflow: hidden;
 }
@@ -115,28 +107,6 @@ input[type="checkbox"] {
     font-style: normal;
 }
 
-
-
-@font-face {
-    font-family: 'Shelby';
-    src: url('/assets/fonts/minionPro/Shelby-W05-Bold.ttf') format('truetype');
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
-}
-
-.shelby-font {
-    font-family: "Shelby";
-}
-
-
-.allura-regular {
-    font-family: "Allura";
-    font-weight: 400;
-    font-style: normal;
-}
-
-
 @font-face {
     font-family: "Minion Pro";
     font-style: normal;
@@ -169,16 +139,14 @@ input[type="checkbox"] {
 }
 
 
-
 .font-minion {
     font-family: "Minion Pro", serif !important;
 }
 
 
 body {
-    /* font-family: "Prompt", sans-serif; */
     font-family: 'MinionPro', serif;
-    background-color: rgba(255, 255, 255, 1);
+    background-color: var(--color-white);
     margin: 0;
     padding: 0;
 
