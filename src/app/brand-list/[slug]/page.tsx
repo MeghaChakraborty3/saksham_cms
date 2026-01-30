@@ -51,12 +51,19 @@ export default async function BrandPage(props: { params: Promise<{ slug: string 
 
   console.log(brandRes, "brandRes");
 
+  const hasBrandVideo =
+    typeof brand?.video === "string" &&
+    brand.video.trim() !== "" &&
+    !brand.video.endsWith("/null") &&
+    !brand.video.includes("/null");
+
   return (
     <>
       <BrandBanner banners={brand?.banners || []} />
       <FilterBar categories={categoriesWithLogo || []} />
       <ProductImages sections={productSections[0]?.subsections || []} />
-      <BrandVideo brand={brand} />
+      {/* <BrandVideo brand={brand} /> */}
+      {hasBrandVideo && <BrandVideo brand={brand} />}
       {/* <BestSeller products={brandWiseProduct} /> */}
       <BestSeller
         products={brandWiseProduct.map((product: any) => ({

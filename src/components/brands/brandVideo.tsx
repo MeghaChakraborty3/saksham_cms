@@ -11,6 +11,9 @@ interface BrandVideoProps {
 }
 
 export default function BrandVideo({ brand }: BrandVideoProps) {
+
+    if (!brand?.video?.trim()) return null;
+
     const videoRef = useRef<HTMLVideoElement | null>(null);
     const [isPlaying, setIsPlaying] = useState(false);
     const [hovered, setHovered] = useState(false);
