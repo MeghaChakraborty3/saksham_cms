@@ -70,7 +70,7 @@ const Category = ({ data }: CategoryProps) => {
               ref={(el) => {
                 itemRefs.current[index] = el;
               }}
-              className="relative group overflow-hidden shadow-2xl"
+              className="relative group overflow-hidden shadow-2xl rounded-xl"
             >
               {/* Image */}
               {item.image && (
@@ -79,7 +79,7 @@ const Category = ({ data }: CategoryProps) => {
                   alt={item.title}
                   width={500}
                   height={500}
-                  className="w-full h-60 sm:h-80 md:h-100 lg:h-120 object-cover transition-transform duration-500 group-hover:scale-110"
+                  className="w-full h-60 sm:h-80 md:h-100 lg:h-120 object-cover transition-transform duration-500 group-hover:scale-110 "
                 />
               )}
               {/* Overlay */}
