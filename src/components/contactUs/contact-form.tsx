@@ -54,11 +54,11 @@ export default function ContactFrom() {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start text-drakgray">
             {/* Left helper column */}
             <div className="lg:sticky top-20">
-              <p className="mt-4 text-drakgray text-base md:text-xl 4xl:!text-22">
+              <p className="mt-4 text-drakgray text-base md:text-xl 4xl:text-22!">
                 We’d love to hear from you! Whether it’s feedback, appreciation,
                 or a concern— we are all ears. Write to us at
               </p>
-              <p className="mt-2 text-drakgray text-base md:text-xl 4xl:!text-22">
+              <p className="mt-2 text-drakgray text-base md:text-xl 4xl:text-22!">
                 info@sakshamimpex.com
               </p>
             </div>
@@ -104,7 +104,7 @@ export default function ContactFrom() {
                         />
                       </span>
 
-                      <span className="text-base md:text-lg  4xl:!text-22">
+                      <span className="text-base md:text-lg  4xl:text-22!">
                         I am a Distributor
                       </span>
                     </label>
@@ -174,7 +174,7 @@ export default function ContactFrom() {
                         />
                       </span>
 
-                      <span className="text-base md:text-lg  4xl:!text-22">
+                      <span className="text-base md:text-lg  4xl:text-22!">
                         Others
                       </span>
                     </label>
@@ -184,7 +184,7 @@ export default function ContactFrom() {
                     <button
                       type="button"
                       onClick={goToForm}
-                      className="inline-flex items-center gap-2 py-2 px-4 rounded-full border text-secondary text-base md:text-lg 4xl:!text-22 hover:bg-secondary hover:text-white transition cursor-pointer"
+                      className="inline-flex items-center gap-2 py-2 px-4 rounded-full border text-secondary text-base md:text-lg 4xl:text-22! hover:bg-secondary hover:text-white transition cursor-pointer"
                     >
                       NEXT <ArrowRight />
                     </button>
@@ -199,7 +199,7 @@ export default function ContactFrom() {
                   {option === "dist" && (
                     <div className="">
                       <div className="flex items-center justify-between">
-                        <h3 className="text-xl md:text-22 4xl:!text-2xl font-semibold">
+                        <h3 className="text-xl md:text-22 4xl:text-2xl! font-semibold">
                           Distributor Enquiry
                         </h3>
                       </div>
@@ -292,7 +292,7 @@ export default function ContactFrom() {
                         />
 
                         <div className="md:col-span-2 mt-4">
-                          <p className="text-sm md:text-base 4xl:!text-lg text-drakgray mb-2">
+                          <p className="text-sm md:text-base 4xl:text-lg! text-drakgray mb-2">
                             I declare that I have read the{" "}
                             <span className="text-secondary font-medium">
                               information
@@ -306,13 +306,13 @@ export default function ContactFrom() {
                               required
                               className="w-5 h-5 cursor-pointer border-2 border-primary rounded-sm"
                             />
-                            <label className="text-base md:text-lg  4xl:!text-22 font-semibold">
+                            <label className="text-base md:text-lg  4xl:text-22! font-semibold">
                               I HAVE READ AND ACCEPT{" "}
                               <span className="text-secondary">*</span>
                             </label>
                           </div>
 
-                          <p className="text-sm md:text-base 4xl:!text-lg text-drakgray mb-2">
+                          <p className="text-sm md:text-base 4xl:text-lg! text-drakgray mb-2">
                             I give my consent to the processing of my personal
                             data for marketing, commercial and promotional
                             purposes carried out through both automated
@@ -325,7 +325,7 @@ export default function ContactFrom() {
                               required
                               className="w-5 h-5 cursor-pointer border-2 border-primary rounded-sm"
                             />
-                            <label className="text-base md:text-lg  4xl:!text-22  font-semibold">
+                            <label className="text-base md:text-lg  4xl:text-22!  font-semibold">
                               I HAVE READ AND ACCEPT{" "}
                               <span className="text-secondary">*</span>
                             </label>
@@ -337,7 +337,7 @@ export default function ContactFrom() {
                         <button
                           type="button"
                           onClick={goToOptions}
-                          className="inline-flex items-center md:text-lg 4xl:!text-22 gap-2 text-primary cursor-pointer"
+                          className="inline-flex items-center md:text-lg 4xl:text-22! gap-2 text-primary cursor-pointer"
                         >
                           <ArrowLeft size={18} />
                           Previous
@@ -346,7 +346,7 @@ export default function ContactFrom() {
                         <div className="flex justify-end">
                           <button
                             type="button"
-                            className="py-2 px-8  text-base md:text-lg 4xl:!text-22 rounded-full border text-white bg-secondary  transition cursor-pointer"
+                            className="py-2 px-8  text-base md:text-lg 4xl:text-22 rounded-full border text-white bg-secondary  transition cursor-pointer"
                           >
                             Submit
                           </button>
@@ -460,7 +460,7 @@ export default function ContactFrom() {
                         />
 
                         <div className="md:col-span-2 mt-4">
-                          <p className="text-sm md:text-base 4xl:!text-lg text-drakgray mb-2">
+                          <p className="text-sm md:text-base 4xl:text-lg! text-drakgray mb-2">
                             I declare that I have read the{" "}
                             <span className="text-secondary font-medium">
                               information
@@ -505,7 +505,7 @@ export default function ContactFrom() {
                         <button
                           type="button"
                           onClick={goToOptions}
-                          className="inline-flex items-center md:text-lg 4xl:!text-22 gap-2 text-primary cursor-pointer"
+                          className="inline-flex items-center md:text-lg 4xl:text-22! gap-2 text-primary cursor-pointer"
                         >
                           <ArrowLeft size={18} />
                           Previous
@@ -514,7 +514,7 @@ export default function ContactFrom() {
                         <div className="flex justify-end">
                           <button
                             type="button"
-                            className="py-2 px-8  text-base md:text-lg 4xl:!text-22 rounded-full border text-white bg-secondary  transition cursor-pointer"
+                            className="py-2 px-8  text-base md:text-lg 4xl:text-22! rounded-full border text-white bg-secondary  transition cursor-pointer"
                           >
                             Submit
                           </button>
@@ -582,7 +582,7 @@ export default function ContactFrom() {
                         />
 
                         <div className="md:col-span-2 mt-4">
-                          <p className="text-sm md:text-base 4xl:!text-lg text-drakgray mb-2">
+                          <p className="text-sm md:text-base 4xl:text-lg! text-drakgray mb-2">
                             I declare that I have read the{" "}
                             <span className="text-secondary font-medium">
                               information
@@ -602,7 +602,7 @@ export default function ContactFrom() {
                             </label>
                           </div>
 
-                          <p className="text-sm md:text-base 4xl:!text-lg text-drakgray mb-2">
+                          <p className="text-sm md:text-base 4xl:text-lg! text-drakgray mb-2">
                             I give my consent to the processing of my personal
                             data for marketing, commercial and promotional
                             purposes carried out through both automated
@@ -627,7 +627,7 @@ export default function ContactFrom() {
                         <button
                           type="button"
                           onClick={goToOptions}
-                          className="inline-flex items-center md:text-lg 4xl:!text-22 gap-2 text-primary cursor-pointer"
+                          className="inline-flex items-center md:text-lg 4xl:text-22! gap-2 text-primary cursor-pointer"
                         >
                           <ArrowLeft size={18} />
                           Previous
@@ -636,7 +636,7 @@ export default function ContactFrom() {
                         <div className="flex justify-end">
                           <button
                             type="button"
-                            className="py-2 px-8  text-base md:text-lg 4xl:!text-22 rounded-full border text-white bg-secondary  transition cursor-pointer"
+                            className="py-2 px-8  text-base md:text-lg 4xl:text-22! rounded-full border text-white bg-secondary  transition cursor-pointer"
                           >
                             Submit
                           </button>

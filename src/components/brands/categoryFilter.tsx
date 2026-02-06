@@ -110,7 +110,7 @@ export default function FilterBar({ categories }: { categories: Category[] }) {
             <li>
               <Link
                 href="/"
-                className="inline-flex items-center text-base 4xl:text-xl px-2 py-2 whitespace-nowrap text-secondary hover:text-black font-medium"
+                className="inline-flex items-center text-base 4xl:text-xl! px-2 py-2 whitespace-nowrap text-secondary hover:text-black font-medium"
               >
                 Home
               </Link>
@@ -125,7 +125,7 @@ export default function FilterBar({ categories }: { categories: Category[] }) {
                                 >
                                     {cat.name}
                                 </Link> */}
-                <span className="inline-flex items-center text-base 4xl:text-xl px-2 py-2 whitespace-nowrap text-secondary hover:text-black font-medium cursor-not-allowed">
+                <span className="inline-flex items-center text-base 4xl:text-xl! px-2 py-2 whitespace-nowrap text-secondary hover:text-black font-medium cursor-not-allowed">
                   {cat.name}
                 </span>
               </li>

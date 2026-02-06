@@ -69,7 +69,7 @@ export default function RecipeLifeStyle({ sections }: RecipeLifeStyleProps) {
           <div className="mt-8 flex justify-center">
             <button
               onClick={handleLoadMore}
-              className="site_btn border-btn border-2"
+              className="site_btn border-btn border-2 md:px-10!"
             >
               Load more
             </button>

@@ -71,10 +71,10 @@ const Footer = ({ data }: FooterProps) => {
 
           {/* Quick Links */}
           <div>
-            <h2 className="text-lg sm:text-xl md:text-2xl font-semibold mb-3 md:mb-6">
+            <h2 className="text-lg sm:text-xl md:text-2xl 4xl:text-3xl! font-semibold mb-3 md:mb-6">
               {quickLinks?.title}
             </h2>
-            <ul className="space-y-1 text-base md:text-lg 4xl:text-xl">
+            <ul className="space-y-1 text-base md:text-lg 4xl:text-xl!">
               {quickLinks?.subsections?.map((link, idx) => (
                 <li key={idx} className="mb-2">
                   <Link href={link.cta || '#'}>{link.title}</Link>
@@ -85,12 +85,12 @@ const Footer = ({ data }: FooterProps) => {
 
           {/* Contacts */}
           <div>
-            <h2 className="text-lg sm:text-xl md:text-2xl font-semibold mb-3 md:mb-6">
+            <h2 className="text-lg sm:text-xl md:text-2xl 4xl:text-3xl! font-semibold mb-3 md:mb-6">
               {contacts?.title}
             </h2>
             {contacts?.shortDescription ? (
               <div
-                className="text-base md:text-lg 4xl:text-xl space-y-2"
+                className="text-base md:text-lg 4xl:text-xl! space-y-2"
                 dangerouslySetInnerHTML={{ __html: contacts.shortDescription }}
               />
             ) : (
@@ -100,10 +100,10 @@ const Footer = ({ data }: FooterProps) => {
 
           {/* Legal */}
           <div>
-            <h2 className="text-lg sm:text-xl md:text-2xl font-semibold mb-3 md:mb-6">
+            <h2 className="text-lg sm:text-xl md:text-2xl 4xl:text-3xl! font-semibold mb-3 md:mb-6">
               {legal?.title}
             </h2>
-            <ul className="space-y-1 text-base md:text-lg 4xl:text-xl">
+            <ul className="space-y-1 text-base md:text-lg 4xl:text-x!l">
               {legal?.subsections?.map((link, idx) => (
                 <li key={idx} className="mb-2">
                   <Link href={link.cta || '#'}>{link.title}</Link>
@@ -114,7 +114,7 @@ const Footer = ({ data }: FooterProps) => {
         </div>
 
         {/* Footer Bottom */}
-        <div className="border-t border-white pt-4 text-center text-base md:text-lg 4xl:text-xl">
+        <div className="border-t border-white pt-4 text-center text-base md:text-lg 4xl:text-xl!">
           <p className="text-white">© 2025 SAKSHAM - All Rights Reserved.</p>
           <Link className="text-white" href="#">
             Powered by BlueHorse
