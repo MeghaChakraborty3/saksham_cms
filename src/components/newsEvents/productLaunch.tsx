@@ -38,7 +38,7 @@ export default function ProductLaunch({ data }: { data: NewsEventSection | undef
                                 </h3>
 
                                 <p
-                                    className="text-base 4xl:text-xl text-black leading-relaxed mb-4 flex-1"
+                                    className="text-base 4xl:text-xl! text-black leading-relaxed mb-4 flex-1"
                                     dangerouslySetInnerHTML={{
                                         __html:
                                             launch.description?.slice(0, 120) +
