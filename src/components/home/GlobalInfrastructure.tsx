@@ -4,37 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 
-// interface GlobalCard {
-//   title: string;
-//   button: string;
-//   img: string;`
-//   link: string;
-//   size: string;
-// }
-
-// const golobCard: GlobalCard[] = [
-//   {
-//     title: "BEVERAGE STUDIO",
-//     button: "Book a Session",
-//     img: "/assets/images/beverage.png",
-//     link: "#",
-//     size: "col-span-1 row-span-1 md:row-span-2",
-//   },
-//   {
-//     title: "DISTRIBUTION CENTER",
-//     button: "View Locations",
-//     img: "/assets/images/distribution.png",
-//     link: "#",
-//     size: "col-span-1 row-span-1",
-//   },
-//   {
-//     title: "EXPERT ASSISTANCE",
-//     button: "Connect With Us",
-//     img: "/assets/images/assistance.jpg",
-//     link: "#",
-//     size: "col-span-1 row-span-1",
-//   },
-// ];
 
 interface GlobalProps {
   data: HomeSection | undefined;
@@ -110,14 +79,14 @@ export default function GlobalInfrastructure({ data }: GlobalProps) {
                 </div> */}
                 <div className="relative text-center z-10 p-6">
                   {/* Title */}
-                  <h3 className="text-lg md:text-xl font-bold mb-3 tracking-widest">
+                  <h3 className="text-lg md:text-xl 4xl:text-2xl! font-bold mb-3 tracking-widest">
                     {card.title}
                   </h3>
 
                   {/* Description under title */}
                   {card.description && (
                     <div
-                      className="text-sm md:text-base text-white/90 mb-6"
+                      className="text-sm md:text-base 4xl:text-xl! text-white/90 mb-6"
                       dangerouslySetInnerHTML={{ __html: card.description }}
                     />
                   )}

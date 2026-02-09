@@ -50,10 +50,10 @@ export default function ClientTestimonialSection({
                             )}
 
                             <div className="mt-4 md:mt-8">
-                                <div className="font-semibold text-xl md:text-2xl">
+                                <div className="font-semibold text-xl md:text-2xl 4xl:text-3xl!">
                                     {data[0]?.client_name}
                                 </div>
-                                <div className="text-sm md:text-base text-black">
+                                <div className="text-sm md:text-base 4xl:text-xl! text-black">
                                     {data[0].client_designation}
                                 </div>
                             </div>

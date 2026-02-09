@@ -37,7 +37,7 @@ export default function Navbar(props: any) {
       <div className="mx-auto container px-4">
         <div className="flex items-center justify-between relative">
           {/* Logo: LEFT-aligned */}
-          <div className="flex-shrink-0">
+          <div className="shrink-0">
             <Link href="/" aria-label="Home" onClick={() => setIsOpen(false)}>
               <Image
                 src="/assets/images/brand-logo.png"
@@ -45,7 +45,7 @@ export default function Navbar(props: any) {
                 width={160}
                 height={60}
                 priority
-                className="w-auto h-10 sm:h-15 4xl:!h-20"
+                className="w-auto h-10 sm:h-15 4xl:h-20!"
               />
             </Link>
           </div>
@@ -55,7 +55,7 @@ export default function Navbar(props: any) {
             {combinedLinks.map((link) => (
               <li
                 key={link.name}
-                className="hover:text-primary cursor-pointer text-base xl:text-lg 4xl:!text-22 font-medium"
+                className="hover:text-primary cursor-pointer text-base xl:text-lg 4xl:text-22! font-medium"
               >
                 <Link href={link.href}>{link.name}</Link>
               </li>

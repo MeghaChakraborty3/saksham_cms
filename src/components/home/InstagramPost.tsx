@@ -87,7 +87,7 @@ const InstagramPost = ({ data }: PostProps) => {
 
   return (
     <section
-      className="pt-10 mt-10 md:mt-20"
+      className="pt-10 "
       style={{
         background: 'linear-gradient(180deg, #C99B2B 0%, #8B5430 75%)',
       }}

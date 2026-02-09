@@ -1,24 +1,15 @@
-'use client';
+"use client";
 
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { Pagination } from 'swiper/modules';
-import 'swiper/css';
-import 'swiper/css/pagination';
-import Image from 'next/image';
-import { HomeSection } from '@/types/home.type';
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay, Pagination } from "swiper/modules";
+import "swiper/css";
+import "swiper/css/pagination";
+import Image from "next/image";
+import { HomeSection } from "@/types/home.type";
 
 interface BrandProps {
   data: HomeSection | undefined;
 }
-
-// const logos: Logo[] = [
-//   { id: 1, src: "/assets/images/teisseire.png", alt: "Teisseire" },
-//   { id: 2, src: "/assets/images/mutti.png", alt: "Mutti" },
-//   { id: 3, src: "/assets/images/montanini.png", alt: "Montanini" },
-//   { id: 4, src: "/assets/images/5stagioni.png", alt: "5 Stagioni" },
-//   { id: 5, src: "/assets/images/scotti.png", alt: "Scotti" },
-//   { id: 6, src: "/assets/images/scotti.png", alt: "Scotti" },
-// ];
 
 export default function OurBrands({ data }: BrandProps) {
   if (!data) {
@@ -33,19 +24,24 @@ export default function OurBrands({ data }: BrandProps) {
           <p
             className="sec-details"
             dangerouslySetInnerHTML={{ __html: data?.shortDescription }}
-          />   
+          />
         </div>
 
-
         <Swiper
-          modules={[Pagination]}
+          modules={[Pagination, Autoplay]}
           pagination={{ clickable: true, el: ".custom-pagination" }}
           spaceBetween={20}
           slidesPerView={3}
+          autoplay={{
+            delay: 2500,
+            disableOnInteraction: false,
+            pauseOnMouseEnter: true,
+          }}
+          loop={true}
           breakpoints={{
-            320: { slidesPerView: 3 },
-            640: { slidesPerView: 3 },
-            1024: { slidesPerView: 5 },
+            320: { slidesPerView: 2.5 },
+            640: { slidesPerView: 3.5 },
+            1024: { slidesPerView: 5.5 },
           }}
         >
           {data?.subsections?.map((logo) => (

@@ -126,7 +126,7 @@ export default function OurCatalogue({ data, action }: Props) {
                                         <button
                                             type="submit"
                                             disabled={loading || isSubmitting}
-                                            className="w-full rounded py-3 font-medium text-white bg-btn hover:shadow-md transition"
+                                            className="site_btn w-full!"
                                             style={{
                                                 boxShadow: "0 4px 8px rgba(201,139,43,0.18)",
                                                 opacity: loading ? 0.7 : 1,
@@ -145,7 +145,7 @@ export default function OurCatalogue({ data, action }: Props) {
             {/* 🔹 Success Popup */}
             {showPopup && (
                 <div className="fixed inset-0 flex items-center justify-center backdrop-blur-sm bg-white/30 z-50">
-                    <div className="bg-white rounded-lg shadow-lg p-6 w-[90%] sm:w-[400px] text-center">
+                    <div className="bg-white rounded-lg shadow-lg p-6 w-[90%] sm:w-100 text-center">
                         <div className="text-green-500 text-5xl mb-4">✓</div>
                         <h3 className="text-xl font-semibold mb-2">
                             Form Submitted Successfully!

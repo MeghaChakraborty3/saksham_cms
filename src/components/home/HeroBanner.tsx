@@ -59,7 +59,7 @@ const HeroBanner = async () => {
       <div className="container">
         <div className="flex flex-col justify-center h-auto md:min-h-[85vh] lg:max-w-[60%]">
           <h1
-            className="text-4xl md:text-6xl lg:text-7xl 2xl:text-[70px] 4xl:!text-8xl font-bold text-white tracking-[2px]"
+            className="text-4xl md:text-6xl lg:text-7xl 2xl:text-[70px] 4xl:text-8xl! font-bold text-white tracking-[2px]"
             dangerouslySetInnerHTML={{ __html: normalizeHeading(banner.description) }}
           />
           <div

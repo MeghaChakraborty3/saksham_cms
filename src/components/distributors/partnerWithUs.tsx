@@ -1,5 +1,4 @@
 import React from "react";
-// import { DistributorSection } from "@/app/distributors/page";
 import { DistributorSection } from
     "@/types/distributor.type";
 
@@ -19,7 +18,7 @@ export default function PartnerWithUs({ data }: { data: DistributorSection | und
             <div className="container relative z-10 text-center text-white">
                 {/* Dynamic Title */}
                 <div className="mb-8 md:mb-12">
-                    <h2 className="sec-title !text-white">
+                    <h2 className="sec-title text-white!">
                         {data?.title}
                     </h2>
                 </div>
@@ -31,11 +30,11 @@ export default function PartnerWithUs({ data }: { data: DistributorSection | und
                             key={index}
                             className="bg-black/50 border-2 border-btn rounded-lg p-6 text-left hover:bg-black/70 transition"
                         >
-                            <h3 className="text-lg md:text-xl font-medium tracking-wide mb-3 text-white">
+                            <h3 className="text-lg md:text-xl 4xl:text-2xl! font-medium tracking-wide mb-3 text-white">
                                 {card?.title}
                             </h3>
                             <p
-                                className="text-gray-200 text-sm md:text-base 4xl:text-xl leading-relaxed font-light"
+                                className="text-gray-200 text-sm md:text-base 4xl:text-xl! leading-relaxed font-light"
                                 dangerouslySetInnerHTML={{ __html: card?.description }}
                             />
                         </div>
