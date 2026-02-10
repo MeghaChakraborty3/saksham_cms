@@ -3,51 +3,97 @@
 import React from "react";
 import { useFormik } from "formik";
 import * as Yup from "yup";
+import { ArrowLeft } from "lucide-react";
 
-export default function ContactOthersForm() {
+type Props = {
+    fields: any[];
+    initialValues: any;
+    validationSchema: any;
+    goBack: () => void;
+    onSubmit: (values: any) => void;
+};
+
+export default function ContactOthersForm({
+    fields,
+    initialValues,
+    validationSchema,
+    onSubmit,
+    goBack
+}: Props) {
     const formik = useFormik({
-        initialValues: {
-            firstName: "",
-            lastName: "",
-            city: "",
-            address: "",
-            pincode: "",
-            contactNumber: "",
-            email: "",
-            query: "",
-        },
-
-        validationSchema: Yup.object({
-            firstName: Yup.string().required("Required"),
-            lastName: Yup.string().required("Required"),
-            city: Yup.string().required("Required"),
-            address: Yup.string().required("Required"),
-            pincode: Yup.string().required("Required"),
-            contactNumber: Yup.string().required("Required"),
-            email: Yup.string().email().required("Required"),
-            query: Yup.string().required("Required"),
-        }),
-
-        onSubmit(values) {
-            console.log("Others Submit:", values);
-        },
+        initialValues,
+        validationSchema,
+        enableReinitialize: true,
+        onSubmit,
     });
 
+    const ErrorText = ({ name }: { name: string }) =>
+        formik.touched[name] && formik.errors[name] ? (
+            <p className="text-red-500 text-sm">{(formik.errors as any)[name]}</p>
+        ) : null;
+
     return (
-        <form onSubmit={formik.handleSubmit} className="grid gap-4 mt-6">
-            <input name="firstName" placeholder="First Name" onChange={formik.handleChange} />
-            <input name="lastName" placeholder="Last Name" onChange={formik.handleChange} />
-            <input name="city" placeholder="City" onChange={formik.handleChange} />
-            <input name="address" placeholder="Address" onChange={formik.handleChange} />
-            <input name="pincode" placeholder="Pincode" onChange={formik.handleChange} />
-            <input name="contactNumber" placeholder="Contact Number" onChange={formik.handleChange} />
-            <input name="email" placeholder="Email" onChange={formik.handleChange} />
+        <form onSubmit={formik.handleSubmit} className="space-y-6 mt-6">
+            <h3 className="text-xl font-semibold">Other Enquiry</h3>
 
-            <textarea name="query" placeholder="Your Query" onChange={formik.handleChange} />
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {fields.map((field) => (
+                    <div key={field.name}>
+                        {field.type === "textarea" ? (
+                            <textarea
+                                name={field.name}
+                                placeholder={`${field.label} *`}
+                                value={formik.values[field.name]}
+                                onChange={formik.handleChange}
+                                onBlur={formik.handleBlur}
+                                className="p-3 pl-0 border-b border-gray outline-none w-full"
+                            />
+                        ) : (
+                            <input
+                                type={field.type || "text"}
+                                name={field.name}
+                                placeholder={`${field.label} *`}
+                                value={formik.values[field.name]}
+                                onChange={formik.handleChange}
+                                onBlur={formik.handleBlur}
+                                className="p-3 pl-0 border-b border-gray outline-none w-full"
+                            />
+                        )}
 
-            <button type="submit" className="bg-secondary text-white px-6 py-2 rounded-full">
-                Submit
-            </button>
+                        <ErrorText name={field.name} />
+                    </div>
+                ))}
+            </div>
+
+            <div className="flex items-center gap-3">
+                <input
+                    type="checkbox"
+                    name="accept"
+                    checked={formik.values.accept}
+                    onChange={formik.handleChange}
+                />
+                <label>
+                    I HAVE READ AND ACCEPT <span className="text-red-500">*</span>
+                </label>
+            </div>
+            <ErrorText name="accept" />
+
+            <div className="flex items-center justify-between pt-4">
+                <button
+                    type="button"
+                    onClick={goBack}
+                    className="inline-flex items-center gap-2 text-primary cursor-pointer"
+                >
+                    <ArrowLeft size={18} /> Previous
+                </button>
+
+                <button
+                    type="submit"
+                    className="py-2 px-8 text-white bg-secondary rounded-full"
+                >
+                    Submit
+                </button>
+            </div>
         </form>
     );
 }

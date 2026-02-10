@@ -15,7 +15,6 @@ import OtherImages from "@/components/brands/otherImages";
 import CategoryGrid from "@/components/brands/categoryGrid";
 import CategoryBanner from "@/components/brands/categoryBanner";
 
-
 export default async function BrandPage(props: { params: Promise<{ slug: string }> }) {
   const { slug } = await props.params;
   const [brandRes, productRes, categoryRes, brandWiseProductRes] = await Promise.all([
@@ -57,12 +56,34 @@ export default async function BrandPage(props: { params: Promise<{ slug: string 
     !brand.video.endsWith("/null") &&
     !brand.video.includes("/null");
 
+
+  const rawCategories = categories?.category_json || [];
+
+  const safeCategories =
+    rawCategories.length > 0
+      ? rawCategories.map((cat: any) => ({
+        ...cat,
+        brandLogo,
+      }))
+      : [
+        {
+          id: 0,
+          name: "",
+          slug: "",
+          brandLogo,
+        },
+      ];
+
   return (
     <>
       <BrandBanner banners={brand?.banners || []} />
-      <FilterBar categories={categoriesWithLogo || []} />
+
+      {/* <FilterBar categories={categoriesWithLogo || []} /> */}
+
+      <FilterBar categories={safeCategories} />
+
       <ProductImages sections={productSections[0]?.subsections || []} />
-      {/* <BrandVideo brand={brand} /> */}
+      {/* <BrandVideo bjnjrand={brand} /> */}
       {hasBrandVideo && <BrandVideo brand={brand} />}
       {/* <BestSeller products={brandWiseProduct} /> */}
       <BestSeller
