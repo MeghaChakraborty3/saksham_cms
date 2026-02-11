@@ -28,53 +28,46 @@ export default function DistributorContactForm({
 
   const ErrorText = ({ name }: { name: string }) =>
     formik.touched[name] && formik.errors[name] ? (
-      <p className="text-red-500 text-sm">{(formik.errors as any)[name]}</p>
+      <p className="text-red text-sm">{(formik.errors as any)[name]}</p>
     ) : null;
 
   return (
     <form onSubmit={formik.handleSubmit} className="space-y-6">
-      <h3 className="text-xl font-semibold">Distributor Enquiry</h3>
+      <h3 className="text-xl md:text-22 4xl:text-2xl! font-semibold">Distributor Enquiry</h3>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
-        {fields.map((field) => (
-          <div key={field.name}>
-            {field.type === "textarea" ? (
-              <textarea
-                name={field.name}
-                placeholder={`${field.label} *`}
-                value={formik.values[field.name]}
-                onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
-                className="p-3 pl-0 border-b border-gray outline-none w-full"
-              />
-            ) : field.type === "checkbox" ? (
-              <div className="flex items-center gap-2">
-                <input
-                  type="checkbox"
-                  name={field.name}
-                  checked={formik.values[field.name]}
-                  onChange={formik.handleChange}
-                />
-                <label>
-                  {field.label} <span className="text-red-500">*</span>
-                </label>
-              </div>
-            ) : (
-              <input
-                type={field.type || "text"}
-                name={field.name}
-                placeholder={`${field.label} *`}
-                value={formik.values[field.name]}
-                onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
-                className="p-3 pl-0 border-b border-gray outline-none w-full"
-              />
-            )}
+  {fields.map((field) => (
+    <div key={field.name}>
+      {field.type === "checkbox" ? (
+        <div className="flex items-center gap-2">
+          <input
+            type="checkbox"
+            name={field.name}
+            checked={formik.values[field.name]}
+            onChange={formik.handleChange}
+            onBlur={formik.handleBlur}
+          />
+          <label>
+            {field.label} <span className="text-red">*</span>
+          </label>
+        </div>
+      ) : (
+        <input
+          type={field.type || "text"}
+          name={field.name}
+          placeholder={`${field.label} *`}
+          value={formik.values[field.name]}
+          onChange={formik.handleChange}
+          onBlur={formik.handleBlur}
+          className="p-3 pl-0 border-b border-gray outline-none w-full"
+        />
+      )}
 
-            <ErrorText name={field.name} />
-          </div>
-        ))}
-      </div>
+      <ErrorText name={field.name} />
+    </div>
+  ))}
+</div>
+
 
       {/* Accept section */}
       <div className="md:col-span-2 mt-4 space-y-4">
@@ -94,11 +87,11 @@ export default function DistributorContactForm({
 
         <ErrorText name="accept" />
 
-        <div className="flex items-center justify-between pt-4">
+        <div className="flex items-center justify-between pt-4 text-base md:text-lg 4xl:text-2xl!">
           <button
             type="button"
             onClick={goBack}
-            className="inline-flex items-center gap-2 text-primary cursor-pointer"
+            className="inline-flex items-center  gap-2 text-primary cursor-pointer"
           >
             <ArrowLeft size={18} /> Previous
           </button>

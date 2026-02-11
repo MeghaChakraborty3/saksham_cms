@@ -28,16 +28,17 @@ export default function FoodServiceForm({
 
   const ErrorText = ({ name }: { name: string }) =>
     formik.touched[name] && formik.errors[name] ? (
-      <p className="text-red-500 text-sm">{(formik.errors as any)[name]}</p>
+      <p className="text-red text-sm">{(formik.errors as any)[name]}</p>
     ) : null;
 
   return (
     <form onSubmit={formik.handleSubmit} className="space-y-6">
-      <h3 className="text-xl font-semibold">Food Service Operator Enquiry</h3>
+      <h3 className="text-xl md:text-22 4xl:text-2xl! font-semibold">
+        Food Service Operator Enquiry
+      </h3>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
         {fields.map((field) => (
-
           <div key={field.name}>
             {field.type === "textarea" ? (
               <textarea
@@ -90,16 +91,16 @@ export default function FoodServiceForm({
           onChange={formik.handleChange}
         />
         <label>
-          I HAVE READ AND ACCEPT <span className="text-red-500">*</span>
+          I HAVE READ AND ACCEPT <span className="text-red">*</span>
         </label>
       </div>
       <ErrorText name="accept" />
 
-      <div className="flex items-center justify-between pt-4">
+      <div className="flex items-center justify-between pt-4 text-base md:text-lg 4xl:text-2xl!">
         <button
           type="button"
           onClick={goBack}
-          className="inline-flex items-center gap-2 text-primary cursor-pointer"
+          className="inline-flex items-center gap-2 text-primary  cursor-pointer"
         >
           <ArrowLeft size={18} /> Previous
         </button>
