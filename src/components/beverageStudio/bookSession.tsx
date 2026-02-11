@@ -187,7 +187,7 @@ export default function TestingSession({ uid }: { uid: string }) {
               <ErrorMessage
                 name={f.name}
                 component="div"
-                className="text-red-500 text-sm mt-1"
+                className="text-red text-sm mt-1"
               />
             </div>
           ))}
@@ -207,7 +207,7 @@ export default function TestingSession({ uid }: { uid: string }) {
             <ErrorMessage
               name={secondLast.name}
               component="div"
-              className="text-red-500 text-sm mt-1"
+              className="text-red text-sm mt-1"
             />
           </div>
 
@@ -216,7 +216,7 @@ export default function TestingSession({ uid }: { uid: string }) {
             <ErrorMessage
               name={last.name}
               component="div"
-              className="text-red-500 text-sm mt-1"
+              className="text-red text-sm mt-1"
             />
           </div>
         </div>
@@ -232,7 +232,7 @@ export default function TestingSession({ uid }: { uid: string }) {
             <ErrorMessage
               name={thirdLast.name}
               component="div"
-              className="text-red-500 text-sm mt-1"
+              className="text-red text-sm mt-1"
             />
           </div>
         </div>

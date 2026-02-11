@@ -46,11 +46,9 @@
 ::-webkit-scrollbar-thumb {
     background: #1a336e;
     border-radius: 5px;
+
 }
 
-::-webkit-scrollbar-thumb:hover {
-    background: #1a336e;
-}
 
 html,
 body {
@@ -77,9 +75,11 @@ body.loaded {
 
 
 ::placeholder {
-    color: var(--color-drakgray);
-    opacity: 1;
+  color: var(--color-darkgray);
+  opacity: 1;
+
 }
+
 
 select option {
     background-color: var(--color-gary);
@@ -334,9 +334,10 @@ body {
 
 
 @media(max-width:991px) {
-     .brands .custom-pagination {
+    .brands .custom-pagination {
         gap: 2px !important;
-     }
+    }
+
     .brands .swiper-pagination-bullet {
         width: 8px !important;
         height: 8px !important;

@@ -118,7 +118,7 @@ export default function OurCatalogue({ data, action }: Props) {
                                                 <ErrorMessage
                                                     name={field.name}
                                                     component="div"
-                                                    className="text-red-500 text-sm mt-1"
+                                                    className="text-red text-sm mt-1"
                                                 />
                                             </div>
                                         ))}

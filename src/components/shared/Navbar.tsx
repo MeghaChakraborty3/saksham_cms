@@ -76,22 +76,42 @@ export default function Navbar(props: any) {
       </div>
 
       {/* MOBILE MENU — PREVIOUS DESIGN (unchanged) */}
-      <div
-        className={`lg:hidden fixed left-0 h-full w-full bg-white shadow-lg transform transition-transform duration-300 ease-in-out z-40 ${
-          isOpen ? "translate-x-0" : "-translate-x-full"
-        }`}
-      >
-        <ul className="flex flex-col space-y-6 px-6 pt-10 text-secondary font-medium text-base md:text-22">
-          {[...menuLinksLeft, ...menuLinksRight].map((link) => (
-            <li key={link.name} className="hover:text-primary cursor-pointer">
-              {/* Close menu when a mobile link is clicked */}
-              <Link href={link.href} onClick={() => setIsOpen(false)}>
-                {link.name}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
+    {/* Overlay */}
+{isOpen && (
+  <div
+    className="fixed inset-0 bg-black/40 z-40"
+    onClick={() => setIsOpen(false)}
+  />
+)}
+
+{/* Right Drawer */}
+<div
+  className={`lg:hidden fixed top-0 right-0 h-full w-80 bg-white shadow-xl transform transition-transform duration-300 ease-in-out z-50 ${
+    isOpen ? "translate-x-0" : "translate-x-full"
+  }`}
+>
+  <div className="flex items-center justify-between p-6 border-b">
+    <span className="text-lg font-semibold">Menu</span>
+    <button onClick={() => setIsOpen(false)}>
+      <X size={24} />
+    </button>
+  </div>
+
+  <ul className="flex flex-col space-y-6 px-6 pt-8 text-secondary font-medium text-base">
+    {combinedLinks.map((link) => (
+      <li key={link.name}>
+        <Link
+          href={link.href}
+          onClick={() => setIsOpen(false)}
+          className="block hover:text-primary transition-colors"
+        >
+          {link.name}
+        </Link>
+      </li>
+    ))}
+  </ul>
+</div>
+
     </nav>
   );
 }

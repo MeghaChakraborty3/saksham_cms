@@ -88,18 +88,22 @@ export default function ContactForm({ formInfo }: any) {
   };
 
   return (
+    <>
+  
     <section ref={sectionRef} className="py-10 md:py-20">
       <div className="container mx-auto ">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 pb-5 md:pb-10">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 ">
           {/* Left Section */}
-          <div className="lg:sticky top-20">
-            <p className="mt-4 text-drakgray text-base md:text-xl 4xl:!text-22">
+          <div className="">
+           <div  className="lg:sticky top-20">
+             <p className="mt-4 text-drakgray text-base md:text-xl 4xl:text-22!">
               We’d love to hear from you! Whether it’s feedback, appreciation, or
               a concern— we are all ears. Write to us at
             </p>
-            <p className="mt-2 text-drakgray text-base md:text-xl 4xl:!text-22">
+            <p className="mt-2 text-drakgray text-base md:text-xl 4xl:text-22!">
               info@sakshamimpex.com
             </p>
+           </div>
           </div>
 
           {/* Right Section */}
@@ -107,7 +111,7 @@ export default function ContactForm({ formInfo }: any) {
             {/* ---- STEP 1: Radio Options ---- */}
             {view === "options" && (
               <>
-                <div className="space-y-2" ref={optionsRef}>
+                <div className="space-y-2 text-base md:text-lg 4xl:text-22!" ref={optionsRef}>
                   {/* Distributor */}
                   <label className="flex gap-4 py-4 border-b cursor-pointer">
                     <input
@@ -224,7 +228,7 @@ export default function ContactForm({ formInfo }: any) {
         </div>
       </div>
 
-      <Location />
+ 
 
       <SuccessPopup
         open={showSuccess}
@@ -232,5 +236,7 @@ export default function ContactForm({ formInfo }: any) {
       />
 
     </section>
+         <Location />
+           </>
   );
 }
