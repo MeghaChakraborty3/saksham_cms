@@ -186,7 +186,7 @@ export default function JoinSaksham({
                   <div className="w-full ">
                     <div className="flex flex-col lg:flex-row items-stretch gap-6">
                       <div className="w-full overflow-hidden ">
-                        <div className="relative w-full h-[220px] sm:h-[260px] md:h-[320px] lg:h-[420px]">
+                        <div className="relative w-full h-55 sm:h-65 md:h-80 lg:h-100">
                           <Image
                             src={s.leftImage}
                             alt={s.title ?? ""}
@@ -263,7 +263,7 @@ export default function JoinSaksham({
               </svg>
             </button>
 
-            <div className="min-w-[44px] text-sm md:text-base font-medium text-black text-center">
+            <div className="min-w-11 text-sm md:text-base font-medium text-black text-center">
               {currentIndex} / {total}
             </div>
 
@@ -310,7 +310,7 @@ export default function JoinSaksham({
               </svg>
             </button>
 
-            <div className="min-w-[44px] text-sm font-medium text-black text-center">
+            <div className="min-w-11 text-sm font-medium text-black text-center">
               {currentIndex} / {total}
             </div>
 

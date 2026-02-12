@@ -1,4 +1,7 @@
+import Hero from "@/components/career/Hero";
 import JoinSaksham from "@/components/career/JoinSaksham";
+import LifeSaksham from "@/components/career/LifeSaksham";
+import SakshamValue from "@/components/career/SakshamValue";
 import BelongStats from "@/components/shared/BelongState";
 import Image from "next/image";
 import Link from "next/link";
@@ -7,35 +10,16 @@ import React from "react";
 export default function Career() {
   return (
     <>
-      {/* herro section */}
+      <Hero />
 
-      <section className="bg-soft-gold py-10 md:py-20 ">
-        <div className="container">
-          <div className="max-w-4xl mx-auto text-center">
-            <h1 className="sec-title">
-              Join the Team Creating Flavourful Impact.
-            </h1>
-            <p className="sec-details pt-4 md:pt-10">
-              At Saksham, we’re more than a company—we’re crafting India’s first
-              Gourmet Food & Beverage platform where you can dream bigger,
-              innovate freely, grow as a team, and be the true recipe behind our
-              success.
-            </p>
-          </div>
-          <div className="mt-8 flex justify-center">
-            <Link href="" className="site_btn border-2 hover:border-btn ">
-              Search Open Role
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* join section */}
       <JoinSaksham />
+
+      <SakshamValue />
+      <LifeSaksham />
 
       {/* career section */}
 
-      <section className="bg-soft-gold  py-5 md:py-10">
+      {/* <section className="bg-soft-gold  py-5 md:py-10">
         <div className="container mx-auto px-6">
           <h2 className="sec-title">Wherever You Are In Your Career</h2>
           <div className="grid lg:grid-cols-12 gap-10 items-start  mt-4 md:mt-8 4xl:!mt-15">
@@ -74,10 +58,10 @@ export default function Career() {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* belong section */}
-      <section className=" bg-soft-gold py-5 md:py-10">
+      {/* <section className=" bg-soft-gold py-5 md:py-10">
         <div className="container mx-auto px-6 lg:px-12">
           <div className="max-w-4xl">
             <h2 className="sec-title">You Belong at Shaksham</h2>
@@ -89,9 +73,9 @@ export default function Career() {
             </p>
           </div>
 
-          {/* Blocks */}
+     
           <div className="mt-12 space-y-12">
-            {/* Block 1 (image left, text right) */}
+    
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
               <div className="lg:col-span-5  ">
                 <div className="flex flex-col gap-4 md:gap-10">
@@ -151,8 +135,8 @@ export default function Career() {
                         src="/assets/images/shakshaym-career.jpg"
                         alt="Community"
                         className="object-cover w-full h-70 4xl:!h-100"
-                    height={400} 
-              width={600}
+                        height={400}
+                        width={600}
                       />
                     </div>
                     <div>
@@ -246,7 +230,7 @@ export default function Career() {
               </div>
             </div>
 
-            {/* Block 2 (image left, text right) */}
+        
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
               <div className="lg:col-span-5  ">
                 <div className="flex flex-col gap-4 md:gap-10">
@@ -406,7 +390,7 @@ export default function Career() {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* belong number section */}
       <BelongStats />
