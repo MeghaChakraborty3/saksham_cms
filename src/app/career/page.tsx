@@ -1,4 +1,5 @@
 import Hero from "@/components/career/Hero";
+import JobDetails from "@/components/career/JobDetails";
 import JoinSaksham from "@/components/career/JoinSaksham";
 import LifeSaksham from "@/components/career/LifeSaksham";
 import SakshamValue from "@/components/career/SakshamValue";
@@ -392,6 +393,7 @@ export default function Career() {
         </div>
       </section> */}
 
+<JobDetails/>
       {/* belong number section */}
       <BelongStats />
     </>

@@ -52,13 +52,10 @@
 
 html,
 body {
-
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    scroll-behavior: smooth;
     -webkit-overflow-scrolling: touch;
 }
-
 
 body.loading {
     overflow: hidden;
@@ -75,8 +72,8 @@ body.loaded {
 
 
 ::placeholder {
-  color: var(--color-darkgray);
-  opacity: 1;
+    color: var(--color-darkgray);
+    opacity: 1;
 
 }
 

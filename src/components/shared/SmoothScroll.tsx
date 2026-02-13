@@ -13,7 +13,7 @@ interface LenisInstance {
       easing?: (t: number) => number;
       immediate?: boolean;
       lock?: boolean;
-    }
+    },
   ) => void;
   destroy: () => void;
   stop: () => void;
@@ -56,7 +56,7 @@ export default function SmoothScroll() {
           smooth: true,
           smoothTouch: true,
           touchMultiplier: 1.0,
-          wheelMultiplier: 0.7,
+          wheelMultiplier: 0.9,
 
           easing: (t: number) => {
             if (t < 0.5) {
@@ -99,7 +99,7 @@ export default function SmoothScroll() {
         }
         
         :target {
-          scroll-margin-top: 100px;
+          scroll-margin-top: 50px;
         }
       `;
         document.head.appendChild(style);

@@ -66,7 +66,7 @@ const features: FeatureItem[] = [
 ];
 
 export default function SakshamValue() {
-const swiperRef = useRef<SwiperType | null>(null);
+  const swiperRef = useRef<SwiperType | null>(null);
 
   return (
     <section className="py-10 md:py-20 bg-soft-gold">
@@ -121,10 +121,12 @@ const swiperRef = useRef<SwiperType | null>(null);
                 </h3>
 
                 {/* Points */}
-                <ul className="space-y-2 text-primary text-sm md:text-base 4xl:text-22!">
+                <ul className="space-y-2 text-primary text-sm md:text-base 4xl:text-22 list-disc pl-5">
                   {item.points.map((point, i) => (
-                    <li key={i} className="flex items-start gap-2 list-decimal">
-                      <span>{point}</span>
+                    <li key={i}>
+                      <div className="flex items-start gap-2">
+                        <span>{point}</span>
+                      </div>
                     </li>
                   ))}
                 </ul>
