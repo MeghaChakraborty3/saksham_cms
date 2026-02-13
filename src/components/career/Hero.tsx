@@ -12,7 +12,7 @@ export default function Hero() {
 
       <div className="container relative z-10">
         <div className="max-w-4xl mx-auto text-center text-white">
-          <h1 className="sec-title text-white!">
+          <h1 className="page-m-title text-white!">
             Join the Team Creating Flavourful Impact.
           </h1>
 
