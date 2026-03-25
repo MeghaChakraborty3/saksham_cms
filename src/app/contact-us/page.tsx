@@ -24,6 +24,7 @@ export default function ContactForm({ formInfo }: any) {
   let foodServiceOperatpor_uid = "f0a8423f-26ff-4ced-97ea-cbf7ecc723c1"
   let other_uid = "8d0750c6-fbc8-4409-8808-7a64b675edde"
 
+
   const getUid = () => {
     if (option === "dist") return distributor_uid;
     if (option === "fs") return foodServiceOperatpor_uid;
@@ -89,154 +90,154 @@ export default function ContactForm({ formInfo }: any) {
 
   return (
     <>
-  
-    <section ref={sectionRef} className="py-10 md:py-20">
-      <div className="container mx-auto ">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 ">
-          {/* Left Section */}
-          <div className="">
-           <div  className="lg:sticky top-20">
-             <p className="mt-4 text-drakgray text-base md:text-xl 4xl:text-22!">
-              We’d love to hear from you! Whether it’s feedback, appreciation, or
-              a concern— we are all ears. Write to us at
-            </p>
-            <p className="mt-2 text-drakgray text-base md:text-xl 4xl:text-22!">
-              info@sakshamimpex.com
-            </p>
-           </div>
-          </div>
 
-          {/* Right Section */}
-          <div className="lg:col-span-2">
-            {/* ---- STEP 1: Radio Options ---- */}
-            {view === "options" && (
-              <>
-                <div className="space-y-2 text-base md:text-lg 4xl:text-22!" ref={optionsRef}>
-                  {/* Distributor */}
-                  <label className="flex gap-4 py-4 border-b cursor-pointer">
-                    <input
-                      type="radio"
-                      name="contactType"
-                      checked={option === "dist"}
-                      onChange={() => setOption("dist")}
-                      className="hidden"
-                    />
-                    <span
-                      className={`w-7 h-7 border rounded-full flex items-center justify-center 
+      <section ref={sectionRef} className="py-10 md:py-20">
+        <div className="container mx-auto ">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 ">
+            {/* Left Section */}
+            <div className="">
+              <div className="lg:sticky top-20">
+                <p className="mt-4 text-drakgray text-base md:text-xl 4xl:text-22!">
+                  We’d love to hear from you! Whether it’s feedback, appreciation, or
+                  a concern— we are all ears. Write to us at
+                </p>
+                <p className="mt-2 text-drakgray text-base md:text-xl 4xl:text-22!">
+                  info@sakshamimpex.com
+                </p>
+              </div>
+            </div>
+
+            {/* Right Section */}
+            <div className="lg:col-span-2">
+              {/* ---- STEP 1: Radio Options ---- */}
+              {view === "options" && (
+                <>
+                  <div className="space-y-2 text-base md:text-lg 4xl:text-22!" ref={optionsRef}>
+                    {/* Distributor */}
+                    <label className="flex gap-4 py-4 border-b cursor-pointer">
+                      <input
+                        type="radio"
+                        name="contactType"
+                        checked={option === "dist"}
+                        onChange={() => setOption("dist")}
+                        className="hidden"
+                      />
+                      <span
+                        className={`w-7 h-7 border rounded-full flex items-center justify-center 
                       ${option === "dist" ? "border-secondary" : "border-primary"}`}
-                    >
-                      {option === "dist" && (
-                        <span className="w-3 h-3 bg-secondary rounded-full" />
-                      )}
-                    </span>
-                    <span>I am a Distributor</span>
-                  </label>
+                      >
+                        {option === "dist" && (
+                          <span className="w-3 h-3 bg-secondary rounded-full" />
+                        )}
+                      </span>
+                      <span>I am a Distributor</span>
+                    </label>
 
-                  {/* Food Service */}
-                  <label className="flex gap-4 py-4 border-b cursor-pointer">
-                    <input
-                      type="radio"
-                      name="contactType"
-                      checked={option === "fs"}
-                      onChange={() => setOption("fs")}
-                      className="hidden"
-                    />
-                    <span
-                      className={`w-7 h-7 border rounded-full flex items-center justify-center 
+                    {/* Food Service */}
+                    <label className="flex gap-4 py-4 border-b cursor-pointer">
+                      <input
+                        type="radio"
+                        name="contactType"
+                        checked={option === "fs"}
+                        onChange={() => setOption("fs")}
+                        className="hidden"
+                      />
+                      <span
+                        className={`w-7 h-7 border rounded-full flex items-center justify-center 
                       ${option === "fs" ? "border-secondary" : "border-primary"}`}
-                    >
-                      {option === "fs" && (
-                        <span className="w-3 h-3 bg-secondary rounded-full" />
-                      )}
-                    </span>
-                    <span>I am a Food Service Operator</span>
-                  </label>
+                      >
+                        {option === "fs" && (
+                          <span className="w-3 h-3 bg-secondary rounded-full" />
+                        )}
+                      </span>
+                      <span>I am a Food Service Operator</span>
+                    </label>
 
-                  {/* Others */}
-                  <label className="flex gap-4 py-4 border-b cursor-pointer">
-                    <input
-                      type="radio"
-                      name="contactType"
-                      checked={option === "oth"}
-                      onChange={() => setOption("oth")}
-                      className="hidden"
-                    />
-                    <span
-                      className={`w-7 h-7 border rounded-full flex items-center justify-center 
+                    {/* Others */}
+                    <label className="flex gap-4 py-4 border-b cursor-pointer">
+                      <input
+                        type="radio"
+                        name="contactType"
+                        checked={option === "oth"}
+                        onChange={() => setOption("oth")}
+                        className="hidden"
+                      />
+                      <span
+                        className={`w-7 h-7 border rounded-full flex items-center justify-center 
                       ${option === "oth" ? "border-secondary" : "border-primary"}`}
+                      >
+                        {option === "oth" && (
+                          <span className="w-3 h-3 bg-secondary rounded-full" />
+                        )}
+                      </span>
+                      <span>Others</span>
+                    </label>
+                  </div>
+
+                  <div className="flex justify-end pt-6">
+                    <button
+                      onClick={goToForm}
+                      className="py-2 px-4 border rounded-full text-secondary flex items-center gap-2 cursor-pointer"
                     >
-                      {option === "oth" && (
-                        <span className="w-3 h-3 bg-secondary rounded-full" />
-                      )}
-                    </span>
-                    <span>Others</span>
-                  </label>
-                </div>
+                      NEXT <ArrowRight />
+                    </button>
+                  </div>
+                </>
+              )}
 
-                <div className="flex justify-end pt-6">
-                  <button
-                    onClick={goToForm}
-                    className="py-2 px-4 border rounded-full text-secondary flex items-center gap-2 cursor-pointer"
-                  >
-                    NEXT <ArrowRight />
-                  </button>
-                </div>
-              </>
-            )}
-
-            {/* ---- STEP 2: Forms ---- */}
-            {/* {view === "form" && option === "dist" && (
+              {/* ---- STEP 2: Forms ---- */}
+              {/* {view === "form" && option === "dist" && (
               <DistributorContactForm goBack={goToOptions} />
             )} */}
 
-            {view === "form" && option === "dist" && validationSchema && (
-              <DistributorContactForm
-                fields={fields}
-                initialValues={initialValues}
-                validationSchema={validationSchema}
-                goBack={goToOptions}
-                onSubmit={handleSubmit}
-              />
-            )}
+              {view === "form" && option === "dist" && validationSchema && (
+                <DistributorContactForm
+                  fields={fields}
+                  initialValues={initialValues}
+                  validationSchema={validationSchema}
+                  goBack={goToOptions}
+                  onSubmit={handleSubmit}
+                />
+              )}
 
-            {/* {view === "form" && option === "fs" && (
+              {/* {view === "form" && option === "fs" && (
               <FoodServiceContactForm goBack={goToOptions} />
             )} */}
 
-            {view === "form" && option === "fs" && validationSchema && (
-              <FoodServiceContactForm
-                fields={fields}
-                initialValues={initialValues}
-                validationSchema={validationSchema}
-                goBack={goToOptions}
-                onSubmit={handleSubmit}
-              />
-            )}
+              {view === "form" && option === "fs" && validationSchema && (
+                <FoodServiceContactForm
+                  fields={fields}
+                  initialValues={initialValues}
+                  validationSchema={validationSchema}
+                  goBack={goToOptions}
+                  onSubmit={handleSubmit}
+                />
+              )}
 
-            {view === "form" && option === "oth" && validationSchema && (
-              <OthersForm
-                fields={fields}
-                initialValues={initialValues}
-                validationSchema={validationSchema}
-                goBack={goToOptions}
-                onSubmit={handleSubmit}
-              />
-            )}
+              {view === "form" && option === "oth" && validationSchema && (
+                <OthersForm
+                  fields={fields}
+                  initialValues={initialValues}
+                  validationSchema={validationSchema}
+                  goBack={goToOptions}
+                  onSubmit={handleSubmit}
+                />
+              )}
 
 
+            </div>
           </div>
         </div>
-      </div>
 
- 
 
-      <SuccessPopup
-        open={showSuccess}
-        onClose={handleClosePopup}
-      />
 
-    </section>
-         <Location />
-           </>
+        <SuccessPopup
+          open={showSuccess}
+          onClose={handleClosePopup}
+        />
+
+      </section>
+      <Location />
+    </>
   );
 }
